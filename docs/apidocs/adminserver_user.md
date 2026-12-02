@@ -614,9 +614,11 @@ network.manage /networkId (permission not needed for changing own user)
 
 **Path:** /jsonRpc/user.enableUser
 
+**Description:** Enables user in all networks.
+
 **Permissions:** 
 
-network.manage /networkId
+user.disable
 
 **Request:** 
 
@@ -644,9 +646,11 @@ network.manage /networkId
 
 **Path:** /jsonRpc/user.disableUser
 
+**Description:** Disables user in all networks.
+
 **Permissions:** 
 
-network.manage /networkId
+user.disable
 
 **Request:** 
 

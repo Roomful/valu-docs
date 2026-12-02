@@ -8,6 +8,7 @@
 |-----|-----|-----|
 | [pushNotification](#push-notification) | pushNotification | Push notification |
 | [voipPushNotification](#voip-push-notification) | pushNotification | VoIP push notification |
+| [silentPushNotification](#silent-push-notification) | pushNotification | Silent push notification |
 
 <br>
 
@@ -59,6 +60,29 @@
 ### VoIP push notification
 
 **Description:** Wakes CallKit for an incoming call. See [notification types](#notification-types) for notification inner data structure.
+
+**Data:** 
+
+<pre>
+{
+    "type": string
+    "network": {
+        "id": string
+        "fullName": string
+    }
+    "route": string
+    "timestamp": timestamp
+    "data": any
+}
+</pre>
+
+<br>
+
+<a name="silent-push-notification"></a>
+
+### Silent push notification
+
+**Description:** Background push (content-available only, no alert), sent directly through APNs to iOS. See [notification types](#notification-types) for notification inner data structure.
 
 **Data:** 
 

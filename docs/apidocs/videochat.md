@@ -48,6 +48,7 @@
 | [videochat:startLiveStreamOnly](#videochat-start-live-stream-only) | websocket | Videochat start live stream only |
 | [videochat:startRecording](#videochat-start-recording) | websocket | Videochat start recording |
 | [videochat:stopRecording](#videochat-stop-recording) | websocket | Videochat stop recording |
+| [videochat:setTranscriptionNote](#videochat-set-transcription-note) | websocket | Videochat set transcription note |
 | [videochat:setSettings](#videochat-set-settings) | websocket | Videochat set settings |
 | [videochat:deleteSettings](#videochat-delete-settings) | websocket | Videochat delete settings |
 | [videochat:getSettings](#videochat-get-settings) | websocket | Videochat get settings |
@@ -1865,6 +1866,39 @@ Videochat options:
 {
     "data": {
         "videochatId": string
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="videochat-set-transcription-note"></a>
+
+### Videochat set transcription note
+
+**Method:** websocket
+
+**Endpoint:** videochat:setTranscriptionNote
+
+**Description:** Videochat participant can call this api to add a note (e.g. a link) to the transcript of a recorded videochat. The note is placed in the transcript at the moment it was received.
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "videochatId": string
+        "identity": string <span color="#1b1ef7"> // videochat identity of the participant who adds the note</span>
+        "text": string <span color="#1b1ef7"> // note text (e.g. a link), added to the transcript at the current moment</span>
     }
     "event": { "id": string, "date": timestamp }
 }

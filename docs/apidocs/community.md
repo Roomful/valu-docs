@@ -50,7 +50,7 @@ Community API handles communities and community channels (posts and discussions)
 | ~~[community:setVoteForCommunityMessage](#set-vote-for-community-message)~~ | websocket | Set vote for community message |
 | [community:onChannelCreated](#on-community-channel-created-event) | websocketEvent | On community channel created event |
 | [community:onChannelDeleted](#on-community-channel-deleted-event) | websocketEvent | On community channel deleted event |
-| [community:onChannelUpdated](#on-community-channel-created-updated) | websocketEvent | On community channel created updated |
+| ~~[community:onChannelUpdated](#on-community-channel-created-updated)~~ | websocketEvent | On community channel created updated |
 | ~~[community:onChannelPostCreated](#on-community-channel-post-created-event)~~ | websocketEvent | On community channel post created event |
 | ~~[community:onChannelPostDeleted](#on-community-channel-post-deleted-event)~~ | websocketEvent | On community channel post deleted event |
 | ~~[community:onChannelPostUpdated](#on-community-channel-post-updated-event)~~ | websocketEvent | On community channel post updated event |
@@ -1016,9 +1016,9 @@ Community API handles communities and community channels (posts and discussions)
         "title": string
         "contentDirectoryId": string <span color="#1b1ef7"> // content directory id for the channel, attachments will belong there</span>
         "settings": {
-            "beneficiaryVerus": string <span color="#1b1ef7"> // identity name to receive donations</span>
-            "writePolicy": string <span color="#1b1ef7"> // who can post (All/Admin/Moderator)</span>
-            "joinPolicy": string <span color="#1b1ef7"> // who can join (OpenForAll)</span>
+            "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+            "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+            "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
         }
     }
     "event": { "id": string, "date": timestamp }
@@ -1034,7 +1034,12 @@ Community API handles communities and community channels (posts and discussions)
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -1063,9 +1068,9 @@ Community API handles communities and community channels (posts and discussions)
             "spawnLastMessageTs": timestamp <span color="#1b1ef7"> // timestamp of last message in spawned channels</span>
         }
         "settings": { <span color="#1b1ef7"> // community channel settings</span>
-            "beneficiaryVerus": string <span color="#1b1ef7"> // identity name to receive donations</span>
-            "writePolicy": string <span color="#1b1ef7"> // who can post (All/Admin/Moderator)</span>
-            "joinPolicy": string <span color="#1b1ef7"> // who can join (OpenForAll)</span>
+            "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+            "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+            "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
         }
     }
     "error": { "status": bool, "code": int, "message": string }
@@ -1121,9 +1126,9 @@ Community API handles communities and community channels (posts and discussions)
         "channelId": string
         "title": string
         "settings": {
-            "beneficiaryVerus": string <span color="#1b1ef7"> // identity name to receive donations</span>
-            "writePolicy": string <span color="#1b1ef7"> // who can post (All/Admin/Moderator)</span>
-            "joinPolicy": string <span color="#1b1ef7"> // who can join (OpenForAll)</span>
+            "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+            "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+            "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
         }
     }
     "event": { "id": string, "date": timestamp }
@@ -1171,7 +1176,12 @@ Community API handles communities and community channels (posts and discussions)
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -1239,7 +1249,12 @@ Community API handles communities and community channels (posts and discussions)
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -1268,9 +1283,9 @@ Community API handles communities and community channels (posts and discussions)
             "spawnLastMessageTs": timestamp <span color="#1b1ef7"> // timestamp of last message in spawned channels</span>
         }
         "settings": { <span color="#1b1ef7"> // community channel settings</span>
-            "beneficiaryVerus": string <span color="#1b1ef7"> // identity name to receive donations</span>
-            "writePolicy": string <span color="#1b1ef7"> // who can post (All/Admin/Moderator)</span>
-            "joinPolicy": string <span color="#1b1ef7"> // who can join (OpenForAll)</span>
+            "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+            "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+            "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
         }
         "communityRole": string <span color="#1b1ef7"> // Admin / Moderator / Participant</span>
     }
@@ -1325,6 +1340,7 @@ Community API handles communities and community channels (posts and discussions)
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -1548,6 +1564,7 @@ Community API handles communities and community channels (posts and discussions)
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -1703,6 +1720,7 @@ Community API handles communities and community channels (posts and discussions)
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -1858,6 +1876,7 @@ Community API handles communities and community channels (posts and discussions)
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -2087,7 +2106,12 @@ Community API handles communities and community channels (posts and discussions)
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -2116,9 +2140,9 @@ Community API handles communities and community channels (posts and discussions)
             "spawnLastMessageTs": timestamp <span color="#1b1ef7"> // timestamp of last message in spawned channels</span>
         }
         "settings": { <span color="#1b1ef7"> // community channel settings</span>
-            "beneficiaryVerus": string <span color="#1b1ef7"> // identity name to receive donations</span>
-            "writePolicy": string <span color="#1b1ef7"> // who can post (All/Admin/Moderator)</span>
-            "joinPolicy": string <span color="#1b1ef7"> // who can join (OpenForAll)</span>
+            "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+            "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+            "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
         }
     }
     "error": { "status": bool, "code": int, "message": string }
@@ -2155,7 +2179,9 @@ Community API handles communities and community channels (posts and discussions)
 
 **Event:** community:onChannelUpdated
 
-**Description:** Event is triggered when a new channels is created in a community.
+**<span color="red">DEPRECATED</span>** 
+
+**Description:** DEPRECATED, use `channel:onUpdated` instead.
 
 **Data:** 
 
@@ -2166,7 +2192,12 @@ Community API handles communities and community channels (posts and discussions)
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -2195,9 +2226,9 @@ Community API handles communities and community channels (posts and discussions)
             "spawnLastMessageTs": timestamp <span color="#1b1ef7"> // timestamp of last message in spawned channels</span>
         }
         "settings": { <span color="#1b1ef7"> // community channel settings</span>
-            "beneficiaryVerus": string <span color="#1b1ef7"> // identity name to receive donations</span>
-            "writePolicy": string <span color="#1b1ef7"> // who can post (All/Admin/Moderator)</span>
-            "joinPolicy": string <span color="#1b1ef7"> // who can join (OpenForAll)</span>
+            "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+            "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+            "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
         }
     }
     "error": { "status": bool, "code": int, "message": string }
@@ -2236,6 +2267,7 @@ Community API handles communities and community channels (posts and discussions)
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -2393,6 +2425,7 @@ Community API handles communities and community channels (posts and discussions)
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string

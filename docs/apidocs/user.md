@@ -467,10 +467,12 @@ X-Network-Id: networkId
     "data": {
         "settings": {
             "device_timezone": int
+            "device_timezone_name": string <span color="#1b1ef7"> // IANA timezone name, e.g. 'America/New_York'; preferred over device_timezone when present</span>
             "device_language": string
             "device_os": int
-            "device_push_token": string <span color="#1b1ef7"> // token for push notifications</span>
+            "device_push_token": string <span color="#1b1ef7"> // Firebase (FCM) registration token for push notifications sent via Firebase</span>
             "device_voip_token": string <span color="#1b1ef7"> // PushKit VoIP token for CallKit wake-up pushes (iOS only), separate from device_push_token</span>
+            "device_apns_token": string <span color="#1b1ef7"> // Raw APNs device token (iOS only) for silent background pushes sent directly through APNs, separate from device_push_token (which is an FCM token, not valid for direct APNs delivery)</span>
             "device_application": string <span color="#1b1ef7"> // roomful/texhibition/valuverse/valusocial</span>
             "device_environment": string <span color="#1b1ef7"> // production/development, defaults to production when empty</span>
         }
@@ -514,6 +516,7 @@ X-Network-Id: networkId
 {
     "data": {
         "timezone": int <span color="#1b1ef7"> // timezone offset in seconds from UTC</span>
+        "timezoneName": string <span color="#1b1ef7"> // IANA timezone name, e.g. 'America/New_York'; empty if no device has reported one</span>
     }
     "error": { "status": bool, "code": int, "message": string }
 }
@@ -1052,7 +1055,8 @@ If user wants to switch to a network with a new session, the ```requestNewSessio
     "data": {
         "accountId": string
         "networkId": string
-        "newSessionId": string
+        "newSessionId": string <span color="#1b1ef7"> // session token (credential)</span>
+        "newSessionRef": string <span color="#1b1ef7"> // session reference (not a credential)</span>
     }
     "error": { "status": bool, "code": int, "message": string }
 }
@@ -1775,7 +1779,8 @@ If user wants to switch to a network with a new session, the ```requestNewSessio
     "data": {
         "accountId": string
         "networkId": string
-        "newSessionId": string
+        "newSessionId": string <span color="#1b1ef7"> // session token (credential)</span>
+        "newSessionRef": string <span color="#1b1ef7"> // session reference (not a credential)</span>
     }
     "error": { "status": bool, "code": int, "message": string }
 }

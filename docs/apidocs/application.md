@@ -18,6 +18,7 @@
 | [application:cancelVersionReview](#cancel-application-version-review) | websocket | Cancel application version review |
 | [application:reviewVersion](#review-application-version) | websocket | Review application version |
 | [application:publishVersion](#publish-application-version) | websocket | Publish application version |
+| [application:unpublishVersion](#unpublish-application-version) | websocket | Unpublish application version |
 | [application:updatePublishedNetworks](#update-application-published-networks) | websocket | Update application published networks |
 | [application:setDefaultApplication](#set-default-application) | websocket | Set default application |
 | [application:removeDefaultApplication](#remove-default-application) | websocket | Remove default application |
@@ -508,6 +509,51 @@
 **Endpoint:** application:publishVersion
 
 **Description:** Makes an Approved version live, superseding whatever version was previously published. Either the app's own owner/admin or a system developer can publish.
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "applicationId": string
+        "version": string
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "applicationId": string
+        "version": string <span color="#1b1ef7"> // developer-supplied, e.g. v1.1.1 or v1.1.1#hash</span>
+        "status": string <span color="#1b1ef7"> // draft/inReview/approved/released/rejected</span>
+        "customParams": map[string]{ custom structure } <span color="#1b1ef7"> // client-defined data: icons, client/interface settings, permissions, etc</span>
+        "requestedNetworks": [ string ] <span color="#1b1ef7"> // developer's requested networks on submit; ['all'] or specific network ids</span>
+        "requestedExcludedNetworks": [ string ] <span color="#1b1ef7"> // excluded network ids, only meaningful alongside 'all'</span>
+        "approvedNetworks": [ string ] <span color="#1b1ef7"> // reviewer's approved networks, set on approval; may differ from requested</span>
+        "approvedExcludedNetworks": [ string ] <span color="#1b1ef7"> // excluded network ids, only meaningful alongside 'all'</span>
+        "submitComment": string <span color="#1b1ef7"> // developer's note to the reviewer, set on submit</span>
+        "created": timestamp
+        "updated": timestamp
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="unpublish-application-version"></a>
+
+### Unpublish application version
+
+**Method:** websocket
+
+**Endpoint:** application:unpublishVersion
+
+**Description:** Takes a live version down from the catalogue while keeping its approval, so releasing it again only needs a publishVersion call, not another review. Either the app's own owner/admin or a system developer can unpublish.
 
 **Request:** 
 

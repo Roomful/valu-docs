@@ -7,11 +7,14 @@
 | Endpoint | Method | Description |
 |-----|-----|-----|
 | [/api/v0/partnerRpc/resourceInfo.getResourceById](#get-resource-by-id) | jsonRpc | Get resource by id |
+| [/api/v0/partnerRpc/resourceInfo.getResourcesByIds](#get-resources-by-ids) | jsonRpc | Get resources by ids |
 | [/api/v0/partnerRpc/resourceInfo.getResourceUrl](#get-resource-url) | jsonRpc | Get resource url |
 | [/api/v0/partnerRpc/resourceInfo.updateResourceEnrichment](#update-resource-enrichment) | jsonRpc | Update resource enrichment |
 | [/api/v0/partnerRpc/resourceInfo.setBelongingIndexState](#set-belonging-index-state) | jsonRpc | Set belonging index state |
 | [/api/v0/partnerRpc/resourceInfo.fetchPendingJobs](#fetch-pending-jobs) | jsonRpc | Fetch pending jobs |
 | [/api/v0/partnerRpc/resourceInfo.completeJob](#complete-job) | jsonRpc | Complete job |
+| [/api/v0/partnerRpc/resourceInfo.getJobsByResource](#get-jobs-by-resource) | jsonRpc | Get jobs by resource |
+| [/api/v0/partnerRpc/resourceInfo.getJobsStats](#get-jobs-stats) | jsonRpc | Get jobs stats |
 | [/api/v0/partnerRpc/resourceInfo.checkUserCanViewBelonging](#check-user-can-view-belonging) | jsonRpc | Check user can view belonging |
 | [/api/v0/partnerRpc/resourceInfo.checkUserCanViewResource](#check-user-can-view-resource) | jsonRpc | Check user can view resource |
 | [/api/v0/partnerRpc/resourceInfo.searchBelonging](#search-belonging) | jsonRpc | Search belonging |
@@ -45,6 +48,39 @@
 {
     "data": {
         "resource": { <a href="#resource">resource structure</a> }
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="get-resources-by-ids"></a>
+
+### Get resources by ids
+
+**Method:** jsonRpc
+
+**HTTP Method:** POST
+
+**Path:** /api/v0/partnerRpc/resourceInfo.getResourcesByIds
+
+**Description:** API returns resources metadata by their ids (up to 100), in the order of the requested ids. Unknown or deleted ids are left out of the result without failing the request; duplicate ids are returned once.
+
+**Request:** 
+
+<pre>
+{
+    "resourceIds": [ string ]
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "resources": [{ <a href="#resource">resource structure</a> }]
     }
     "error": { "status": bool, "code": int, "message": string }
 }
@@ -185,6 +221,7 @@
             "payload": {
                 "resourceId": string
                 "networkId": string
+                "reason": string <span color="#1b1ef7"> // why this job was enqueued: belonging_changed | status_ready</span>
             }
             "attemptCount": int <span color="#1b1ef7"> // how many times this job has been leased so far, including this time</span>
         }]
@@ -221,6 +258,80 @@
 
 <pre>
 {
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="get-jobs-by-resource"></a>
+
+### Get jobs by resource
+
+**Method:** jsonRpc
+
+**HTTP Method:** POST
+
+**Path:** /api/v0/partnerRpc/resourceInfo.getJobsByResource
+
+**Description:** API returns every resource enrichment job ever created for a resource, in any status, without leasing them - so callers can inspect in-flight and historical processing outcomes.
+
+**Request:** 
+
+<pre>
+{
+    "resourceId": string
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "jobs": [{
+            "jobId": string
+            "status": string <span color="#1b1ef7"> // pending | leased | done | failed | dead_letter</span>
+            "attemptCount": int
+            "createdAt": timestamp
+            "leaseExpiresAt": timestamp <span color="#1b1ef7"> // nil unless the job is currently leased</span>
+            "completedAt": timestamp
+            "lastError": string <span color="#1b1ef7"> // the value passed to completeJob on failure</span>
+            "reason": string <span color="#1b1ef7"> // why the job was enqueued: belonging_changed | status_ready</span>
+        }]
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="get-jobs-stats"></a>
+
+### Get jobs stats
+
+**Method:** jsonRpc
+
+**HTTP Method:** POST
+
+**Path:** /api/v0/partnerRpc/resourceInfo.getJobsStats
+
+**Description:** API returns the current resource enrichment backlog size (pending + leased job counts) and the createdAt of its oldest job, for monitoring. Does not include historical completed/dead job totals. Counts can undercount when the backlog is very large: each bucket is scanned up to a fixed batch size, so a bucket holding more pending/leased jobs than that is only partially counted.
+
+**Request:** 
+
+<pre>
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "pendingCount": int
+        "leasedCount": int
+        "oldestPendingCreatedAt": timestamp
+    }
     "error": { "status": bool, "code": int, "message": string }
 }
 </pre>

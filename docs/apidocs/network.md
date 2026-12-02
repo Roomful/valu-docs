@@ -12,9 +12,13 @@
 | [network:searchTexhibitionNetworks](#search-texhibition-networks) | websocket | Search texhibition networks |
 | [network:getNetworkInfoForUser](#get-network-info-for-user) | websocket | Get network info for user |
 | [network:subscribe](#subscribe-to-network) | websocket | Subscribe to network |
+| [network:getParams](#get-network-params) | websocket | Get network params |
+| [network:setParam](#set-network-param) | websocket | Set network param |
+| [network:deleteParam](#delete-network-param) | websocket | Delete network param |
 | [network:switch](#switch-network) | websocket | Switch network |
 | [network:searchUserNetworks](#search-user-networks) | websocket | Search user networks |
 | [network:getNetworksForCountries](#get-networks-for-countries) | websocket | Get networks for countries |
+| [network:paramsUpdated](#broadcast-network-params-updated) | websocketEvent | Broadcast network params updated |
 | [network:subscriptionCreated](#network-subscription-created-event) | websocketEvent | Network subscription created event |
 | [network:subscriptionUpdated](#network-subscription-updated-event) | websocketEvent | Network subscription updated event |
 | [network:subscriptionRemoved](#network-subscription-removed-event) | websocketEvent | Network subscription removed event |
@@ -481,6 +485,127 @@
 
 <br>
 
+<a name="get-network-params"></a>
+
+### Get network params
+
+**Method:** websocket
+
+**Endpoint:** network:getParams
+
+**Description:** API returns network params - network-wide key/value settings managed by network admins. Omit `keys` to get all params. Available for anonymous users as well. All params are also returned in `network.params` of the public `init.client` response. 
+
+Params are **public**, they must never hold secrets.
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "networkId": string <span color="#1b1ef7"> // id of network, required</span>
+        "keys": [ string ] <span color="#1b1ef7"> // optional, list of param keys to return, all params are returned if empty</span>
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "params": map[string]{ any JSON } <span color="#1b1ef7"> // map of param key to its JSON value</span>
+        "updated": map[string]timestamp <span color="#1b1ef7"> // map of param key to time of its last update</span>
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="set-network-param"></a>
+
+### Set network param
+
+**Method:** websocket
+
+**Endpoint:** network:setParam
+
+**Description:** API creates or replaces a single network param, allowed for network admins only. Value could be any JSON (object, array, string, number, boolean), up to 64KB per key, up to 100 keys per network. Key must match `^[a-zA-Z0-9._-]{1,64}$`. Each feature should use its own key. 
+
+Event `network:paramsUpdated` is sent to every client connected to the network. 
+
+Params are **public**, they must never hold secrets. 
+
+Errors: 706 - missing networkId, invalid key, value or params limit exceeded; 704 - not a network admin; 7005 - unknown network.
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "networkId": string <span color="#1b1ef7"> // id of network, required</span>
+        "key": string <span color="#1b1ef7"> // param key, must match ^[a-zA-Z0-9._-]{1,64}$</span>
+        "value": { any JSON } <span color="#1b1ef7"> // param value, any JSON (object, array, string, number, boolean) up to 64KB</span>
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "key": string <span color="#1b1ef7"> // param key</span>
+        "value": { any JSON } <span color="#1b1ef7"> // param value (omitted when param is deleted)</span>
+        "updated": timestamp <span color="#1b1ef7"> // time of the param update (omitted when param is deleted)</span>
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="delete-network-param"></a>
+
+### Delete network param
+
+**Method:** websocket
+
+**Endpoint:** network:deleteParam
+
+**Description:** API deletes a single network param, allowed for network admins only. Event `network:paramsUpdated` with `value: null` is sent to every client connected to the network. 
+
+Errors: 706 - missing networkId or invalid key; 704 - not a network admin; 7005 - unknown network.
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "networkId": string <span color="#1b1ef7"> // id of network, required</span>
+        "key": string <span color="#1b1ef7"> // param key</span>
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "key": string <span color="#1b1ef7"> // param key</span>
+        "value": { any JSON } <span color="#1b1ef7"> // param value (omitted when param is deleted)</span>
+        "updated": timestamp <span color="#1b1ef7"> // time of the param update (omitted when param is deleted)</span>
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
 <a name="switch-network"></a>
 
 ### Switch network
@@ -511,7 +636,8 @@ If ```requestNewSessionId``` parameter provided - client will receive new sessio
 {
     "data": {
         "networkId": string
-        "sessionId": string <span color="#1b1ef7"> // sessionId is not empty only when requestNewSessionId is true</span>
+        "sessionId": string <span color="#1b1ef7"> // session token (credential), not empty only when requestNewSessionId is true</span>
+        "sessionRef": string <span color="#1b1ef7"> // session reference (not a credential), not empty only when requestNewSessionId is true</span>
     }
     "error": { "status": bool, "code": int, "message": string }
 }
@@ -583,6 +709,30 @@ If ```requestNewSessionId``` parameter provided - client will receive new sessio
                 "countryName": string
             }
         }]
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="broadcast-network-params-updated"></a>
+
+### Broadcast network params updated
+
+**Event:** network:paramsUpdated
+
+**Description:** Event is emitted to every client (including anonymous) connected to the network when a network param is set or deleted (`value` is `null` for deleted param).
+
+**Data:** 
+
+<pre>
+{
+    "data": {
+        "networkId": string <span color="#1b1ef7"> // id of network</span>
+        "key": string <span color="#1b1ef7"> // param key</span>
+        "value": { any JSON } <span color="#1b1ef7"> // new param value, null when param is deleted</span>
+        "updated": timestamp <span color="#1b1ef7"> // time of the update</span>
     }
     "error": { "status": bool, "code": int, "message": string }
 }

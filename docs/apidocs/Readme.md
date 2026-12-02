@@ -48,6 +48,7 @@
 - [Partner: ResourceInfo API](partner_resource_info.md)
 - [Partner: RoomInfo API](partner_room_info.md)
 - [Partner: RoomInvite API](partner_room_invite.md)
+- [Partner: TranscriptionInfo API](partner_transcription_info.md)
 - [Partner: UserInfo API](partner_user_info.md)
 - [Payment API](payment.md)
 - [Playground API](playground.md)

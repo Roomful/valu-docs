@@ -103,6 +103,7 @@
 | [verus:synchronizeClaimsAndEndorsements](#verus-synchronize-claims-and-endorsements) | websocket | Verus synchronize claims and endorsements |
 | [verus:getDeeplinkForAttestationProofsFromWallet](#verus-get-deeplink-for-attestation-proofs-from-wallet) | websocket | Verus get deeplink for attestation proofs from wallet |
 | [verus:getDeeplinkForAttestationValuesFromWallet](#verus-get-deeplink-for-attestation-values-from-wallet) | websocket | Verus get deeplink for attestation values from wallet |
+| [verus:valuAttestation](#valu-attestation) | websocket | Valu attestation |
 | ~~[verus:getDeeplinkForAttestation](#verus-get-deeplink-for-attestation)~~ | websocket | Verus get deeplink for attestation |
 | ~~[verus:getDeeplinkForAttestationProofs](#verus-get-deeplink-for-attestation-proofs)~~ | websocket | Verus get deeplink for attestation proofs |
 | [verus:getUserAttestation](#verus-get-user-attestation) | websocket | Verus get user attestation |
@@ -4189,6 +4190,35 @@ JSON body
         "challengeId": string
         "deepLink": string
     }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="valu-attestation"></a>
+
+### Valu attestation
+
+**Method:** websocket
+
+**Endpoint:** verus:valuAttestation
+
+**Description:** Endpoint has the same purpose as verus:getDeeplinkForAttestationProofsFromWallet - to get attestation proofs. However, it doesn't go to the wallet but receives data from user Valu application. Endpoint proxies data to crypto server and creates a challenge in order to receive validated attestation profs later by callback.
+
+**Request:** 
+
+<pre>
+{
+    "data": map[string]{ custom structure }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
     "error": { "status": bool, "code": int, "message": string }
 }
 </pre>

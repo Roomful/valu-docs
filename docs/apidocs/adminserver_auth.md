@@ -108,7 +108,8 @@ Session id could be set to header `X-Session-Id: {sessionId}` to authorize follo
 
 <pre>
 {
-    "sessionId": string
+    "sessionId": string <span color="#1b1ef7"> // session token (credential)</span>
+    "sessionRef": string <span color="#1b1ef7"> // session reference (not a credential)</span>
     "userId": string
     "preferredNetworkId": string <span color="#1b1ef7"> // network with the most powerful user role</span>
     "preferredNetworkName": string

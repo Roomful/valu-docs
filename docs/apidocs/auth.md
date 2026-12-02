@@ -8,6 +8,7 @@
 |-----|-----|-----|
 | ~~[/auth/signout](#logout)~~ | webRequest | Logout |
 | [/api/v1/auth/signout](#logout) | webRequest | Logout |
+| [/api/v1/auth/expire](#expire-session) | webRequest | Expire session |
 | ~~[/auth/isEmailVerified](#check-email-is-verified)~~ | webRequest | Check email is verified |
 | [/api/v1/auth/isEmailVerified](#check-email-is-verified) | webRequest | Check email is verified |
 | [/auth/link/openid-connect/{providerId}](#link-social-network-account-to-user-using-open-id-connect-oidc-protocol) | webRequest | Link social network account to user using Open Id Connect (OIDC) protocol |
@@ -39,6 +40,8 @@
 | [/api/v1/auth/signin](#regular-login) | webRequest | Regular login |
 | ~~[/auth/signup](#regular-registration)~~ | webRequest | Regular registration |
 | [/api/v1/auth/signup](#regular-registration) | webRequest | Regular registration |
+| [/api/v1/auth/sendRegistrationCode](#send-registration-code) | webRequest | Send registration code |
+| [/api/v1/auth/checkRegistrationCode](#check-registration-code) | webRequest | Check registration code |
 | ~~[/auth/registerByToken](#register-by-token)~~ | webRequest | Register by token |
 | [/api/v1/auth/registerByToken](#register-by-token) | webRequest | Register by token |
 | [/auth/requestPasswordRestore](#request-password-restore) | webRequest | Request password restore |
@@ -80,7 +83,7 @@
 
 **Headers:** 
 
-X-Session-Id: sessionId
+X-Session-Id: sessionToken
 
 **Request:** 
 
@@ -108,12 +111,51 @@ X-Session-Id: sessionId
 
 **Headers:** 
 
-X-Session-Id: sessionId
+X-Session-Id: sessionToken
 
 **Request:** 
 
 <pre>
 { empty }
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="expire-session"></a>
+
+### Expire session
+
+**HTTP Method:** POST
+
+**Path:** /api/v1/auth/expire
+
+**Description:** Api expires user session(s).
+
+* **userId** is empty or matches current user - session of current user is expired.
+* **userId** is another user - admin permissions are required.
+
+* **sessionRef** is empty - current session is expired.
+* **sessionRef** is `all` - all sessions of user are expired.
+* **sessionRef** is provided - session must belong to user.
+
+* **sessionId** is deprecated: session token (or `all`), used when **sessionRef** is empty.
+
+**Request:** 
+
+<pre>
+{
+    "userId": string <span color="#1b1ef7"> // user whose session should be expired, current user by default (requires admin permissions for other users)</span>
+    "sessionRef": string <span color="#1b1ef7"> // session reference to expire: empty - current session, 'all' - all sessions of user</span>
+    "sessionId": string <span color="#1b1ef7"> // deprecated, use sessionRef (session token or 'all')</span>
+}
 </pre>
 
 **Response:** 
@@ -672,6 +714,8 @@ sessionId: string
 
 * On failure, server redirects to **redirect_uri** with `error={error}` in query params.
 
+If **dpop_jkt** is provided, session is bound to client key: requests with the session token must carry DPoP proof of this key.
+
 Available providers:
 * `google`
 * `facebook`
@@ -693,6 +737,8 @@ networkId: string
 deviceId: string
 
 socialId: string (used only for ```epam.social``` provider)
+
+dpop_jkt: string (optional, RFC 9449 thumbprint of client DPoP key: session is bound to this key)
 
 **Request:** 
 
@@ -742,7 +788,8 @@ X-Device-Id: deviceId
 <pre>
 {
     "user_id": string
-    "session_token": string
+    "session_token": string <span color="#1b1ef7"> // session credential token</span>
+    "session_ref": string <span color="#1b1ef7"> // session reference (not a credential)</span>
     "is_new": bool
     "need_verification": bool
 }
@@ -953,7 +1000,8 @@ X-Device-Id: deviceId
 <pre>
 {
     "user_id": string
-    "session_token": string
+    "session_token": string <span color="#1b1ef7"> // session credential token</span>
+    "session_ref": string <span color="#1b1ef7"> // session reference (not a credential)</span>
     "is_new": bool
     "need_verification": bool
 }
@@ -993,7 +1041,8 @@ X-Socket-Id: socketId // send anonymousAuthorized event after login (alternative
 <pre>
 {
     "user_id": string
-    "session_token": string
+    "session_token": string <span color="#1b1ef7"> // session credential token</span>
+    "session_ref": string <span color="#1b1ef7"> // session reference (not a credential)</span>
     "is_new": bool
     "need_verification": bool
 }
@@ -1030,7 +1079,8 @@ X-Socket-Id: socketId // send anonymousAuthorized event after login (alternative
 {
     "data": {
         "user_id": string
-        "session_token": string
+        "session_token": string <span color="#1b1ef7"> // session credential token</span>
+        "session_ref": string <span color="#1b1ef7"> // session reference (not a credential)</span>
         "is_new": bool
         "need_verification": bool
     }
@@ -1066,7 +1116,8 @@ X-Network: networkId // Creates session within provided network
     "firstName": string
     "lastName": string
     "zipCode": string
-    "verificationToken": string
+    "verificationToken": string <span color="#1b1ef7"> // verification token (i.e. from email invitation), proves ownership of the email</span>
+    "verificationCode": string <span color="#1b1ef7"> // registration code sent to the email, proves ownership of the email</span>
     "companyName": string <span color="#1b1ef7"> // name of company that user represents</span>
     "companyTitle": string <span color="#1b1ef7"> // user title in the company</span>
 }
@@ -1077,7 +1128,8 @@ X-Network: networkId // Creates session within provided network
 <pre>
 {
     "user_id": string
-    "session_token": string
+    "session_token": string <span color="#1b1ef7"> // session credential token</span>
+    "session_ref": string <span color="#1b1ef7"> // session reference (not a credential)</span>
     "is_new": bool
     "need_verification": bool
 }
@@ -1093,7 +1145,21 @@ X-Network: networkId // Creates session within provided network
 
 **Path:** /api/v1/auth/signup
 
-**Description:** If verificationToken provided in request, api will try to register verified user. It will return error in case if verificationToken is invalid or mismatches with provided email.
+**Description:** Registers user by email and password. Email ownership is proven by one of (checked in this order): 
+
+ * verificationCode - registration code sent to the email (see /api/v1/auth/sendRegistrationCode). 
+
+ * verificationToken - email verification token of the same email (i.e. from email invitation); code step could be skipped then. 
+
+If neither is provided: user is not created. 
+
+ * Api returns ```1056: Email verification code is required``` error in case when server requires verified email, but neither verificationCode nor verificationToken provided. 
+
+ * Api returns ```1055: Invalid verification code``` error in case when verificationCode has invalid format. 
+
+ * Api returns ```1051: Verification token not found```, ```1052: Verification token is expired```, ```1053: Invalid verification token email``` or ```1054: Verification token is already used``` error in case when provided code or token is invalid. 
+
+ * Api returns ```705: Too frequent request``` error in case when user tries to register with code more than 5 times in 2 minutes.
 
 **Headers:** 
 
@@ -1109,7 +1175,8 @@ X-Network: networkId // Creates session within provided network
     "firstName": string
     "lastName": string
     "zipCode": string
-    "verificationToken": string
+    "verificationToken": string <span color="#1b1ef7"> // verification token (i.e. from email invitation), proves ownership of the email</span>
+    "verificationCode": string <span color="#1b1ef7"> // registration code sent to the email, proves ownership of the email</span>
     "companyName": string <span color="#1b1ef7"> // name of company that user represents</span>
     "companyTitle": string <span color="#1b1ef7"> // user title in the company</span>
 }
@@ -1121,10 +1188,80 @@ X-Network: networkId // Creates session within provided network
 {
     "data": {
         "user_id": string
-        "session_token": string
+        "session_token": string <span color="#1b1ef7"> // session credential token</span>
+        "session_ref": string <span color="#1b1ef7"> // session reference (not a credential)</span>
         "is_new": bool
         "need_verification": bool
     }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="send-registration-code"></a>
+
+### Send registration code
+
+**HTTP Method:** POST
+
+**Path:** /api/v1/auth/sendRegistrationCode
+
+**Description:** Api sends an email message with 6-digit code that confirms ownership of the email before registration. The code should be passed as verificationCode to /api/v1/auth/signup in order to register user with verified email. Registration code lives for 20 minutes and could be used only once. Repeated requests within 20 seconds are ignored. 
+
+ * Api returns ```1005: Invalid email``` error in case when invalid email provided. 
+
+ * Api returns ```1001: Email is already taken``` error in case when user with such email already exists.
+
+**Request:** 
+
+<pre>
+{
+    "email": string
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="check-registration-code"></a>
+
+### Check registration code
+
+**HTTP Method:** POST
+
+**Path:** /api/v1/auth/checkRegistrationCode
+
+**Description:** Api checks if provided registration code is valid for the email. The code is not consumed by the check. 
+
+ * Api returns ```705: Too frequent request``` error in case when user tries to check code more than 5 times in 2 minutes. 
+
+ * Api returns ```1051: Verification token not found``` error in case when invalid code provided. 
+
+ * Api returns ```1052: Verification token is expired``` error in case when code is expired. 
+
+ * Api returns ```1054: Verification token is already used``` error in case when code has already been used.
+
+**Request:** 
+
+<pre>
+{
+    "email": string
+    "code": string
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
     "error": { "status": bool, "code": int, "message": string }
 }
 </pre>
@@ -1157,7 +1294,8 @@ X-Network: networkId // Creates session within provided network
     "firstName": string
     "lastName": string
     "zipCode": string
-    "verificationToken": string
+    "verificationToken": string <span color="#1b1ef7"> // verification token (i.e. from email invitation), proves ownership of the email</span>
+    "verificationCode": string <span color="#1b1ef7"> // registration code sent to the email, proves ownership of the email</span>
     "companyName": string <span color="#1b1ef7"> // name of company that user represents</span>
     "companyTitle": string <span color="#1b1ef7"> // user title in the company</span>
 }
@@ -1168,7 +1306,8 @@ X-Network: networkId // Creates session within provided network
 <pre>
 {
     "user_id": string
-    "session_token": string
+    "session_token": string <span color="#1b1ef7"> // session credential token</span>
+    "session_ref": string <span color="#1b1ef7"> // session reference (not a credential)</span>
     "is_new": bool
     "need_verification": bool
 }
@@ -1184,7 +1323,7 @@ X-Network: networkId // Creates session within provided network
 
 **Path:** /api/v1/auth/registerByToken
 
-**Description:** If verificationToken provided in request, api will try to register verified user. It will return error in case if verificationToken is invalid or mismatches with provided email.
+**Description:** If verificationToken provided in request, api will try to register verified user. It will return error in case if verificationToken is invalid or mismatches with provided email. Registration logic (verificationCode, verificationToken) is the same as in /api/v1/auth/signup.
 
 **Headers:** 
 
@@ -1200,7 +1339,8 @@ X-Network: networkId // Creates session within provided network
     "firstName": string
     "lastName": string
     "zipCode": string
-    "verificationToken": string
+    "verificationToken": string <span color="#1b1ef7"> // verification token (i.e. from email invitation), proves ownership of the email</span>
+    "verificationCode": string <span color="#1b1ef7"> // registration code sent to the email, proves ownership of the email</span>
     "companyName": string <span color="#1b1ef7"> // name of company that user represents</span>
     "companyTitle": string <span color="#1b1ef7"> // user title in the company</span>
 }
@@ -1212,7 +1352,8 @@ X-Network: networkId // Creates session within provided network
 {
     "data": {
         "user_id": string
-        "session_token": string
+        "session_token": string <span color="#1b1ef7"> // session credential token</span>
+        "session_ref": string <span color="#1b1ef7"> // session reference (not a credential)</span>
         "is_new": bool
         "need_verification": bool
     }
@@ -1505,7 +1646,8 @@ map[string]{ custom structure }
 {
     "data": {
         "user_id": string
-        "session_token": string
+        "session_token": string <span color="#1b1ef7"> // session credential token</span>
+        "session_ref": string <span color="#1b1ef7"> // session reference (not a credential)</span>
         "is_new": bool
         "need_verification": bool
     }
@@ -1535,6 +1677,7 @@ map[string]{ custom structure }
         "publicKey": string <span color="#1b1ef7"> // public key to securely fetch scoped root key from Verus wallet using RSA encryption</span>
         "zAddress": string <span color="#1b1ef7"> // zAddress to securely fetch scoped root key from Verus wallet using zAddess encryption</span>
         "encVersion": string <span color="#1b1ef7"> // encryption version, like 'verus.v0'</span>
+        "loginProvider": string <span color="#1b1ef7"> // valu/verus</span>
         "networkId": string
     }
     "event": { "id": string, "date": timestamp }
@@ -1575,6 +1718,7 @@ map[string]{ custom structure }
         "publicKey": string <span color="#1b1ef7"> // public key to securely fetch scoped root key from Verus wallet using RSA encryption</span>
         "zAddress": string <span color="#1b1ef7"> // zAddress to securely fetch scoped root key from Verus wallet using zAddess encryption</span>
         "encVersion": string <span color="#1b1ef7"> // encryption version, like 'verus.v0'</span>
+        "loginProvider": string <span color="#1b1ef7"> // valu/verus</span>
         "networkId": string
     }
     "event": { "id": string, "date": timestamp }
@@ -1615,6 +1759,7 @@ map[string]{ custom structure }
         "publicKey": string <span color="#1b1ef7"> // public key to securely fetch scoped root key from Verus wallet using RSA encryption</span>
         "zAddress": string <span color="#1b1ef7"> // zAddress to securely fetch scoped root key from Verus wallet using zAddess encryption</span>
         "encVersion": string <span color="#1b1ef7"> // encryption version, like 'verus.v0'</span>
+        "loginProvider": string <span color="#1b1ef7"> // valu/verus</span>
         "networkId": string
     }
     "event": { "id": string, "date": timestamp }
@@ -1655,6 +1800,7 @@ map[string]{ custom structure }
         "publicKey": string <span color="#1b1ef7"> // public key to securely fetch scoped root key from Verus wallet using RSA encryption</span>
         "zAddress": string <span color="#1b1ef7"> // zAddress to securely fetch scoped root key from Verus wallet using zAddess encryption</span>
         "encVersion": string <span color="#1b1ef7"> // encryption version, like 'verus.v0'</span>
+        "loginProvider": string <span color="#1b1ef7"> // valu/verus</span>
     }
     "event": { "id": string, "date": timestamp }
 }
@@ -1864,7 +2010,8 @@ map[string]{ custom structure }
 <pre>
 {
     "data": {
-        "sessionId": string
+        "sessionId": string <span color="#1b1ef7"> // session token (credential)</span>
+        "sessionRef": string <span color="#1b1ef7"> // session reference (not a credential)</span>
         "isNew": bool
         "cypherData": string <span color="#1b1ef7"> // data from wallet encrypted for client public key or zAddress</span>
         "epk": string <span color="#1b1ef7"> // encryption epk, if used cypherData</span>

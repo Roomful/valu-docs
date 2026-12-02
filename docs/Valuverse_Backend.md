@@ -21,6 +21,6 @@
 
 #### Prerequisites:
 
-* Golang 1.23
+* Golang 1.24
 * Docker
 * Access to google cloud project

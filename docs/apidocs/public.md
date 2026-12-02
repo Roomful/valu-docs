@@ -322,6 +322,8 @@ seo html page
             "shareServerHost": string <span color="#1b1ef7"> // address of share server</span>
             "defaultApplicationId": string <span color="#1b1ef7"> // the network's default application, if one is set</span>
             "authApplicationId": string <span color="#1b1ef7"> // the network's default authentication application, if one is set</span>
+            "params": map[string]{ any JSON } <span color="#1b1ef7"> // network params (key/value settings managed by network admins, see network:getParams); public, never hold secrets</span>
+            "paramsUpdated": map[string]timestamp <span color="#1b1ef7"> // map of network param key to time of its last update</span>
         }
         "sessionNetworkId": string <span color="#1b1ef7"> // network id for current session</span>
         "room": {

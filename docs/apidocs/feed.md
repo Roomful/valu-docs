@@ -50,6 +50,7 @@
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string

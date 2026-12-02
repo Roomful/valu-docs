@@ -101,6 +101,7 @@ export default defineConfigWithTheme({
             {text: 'CMS Service API', link: '/cms-service'},
             {text: 'Valuverse Backend Server', link: '/Valuverse_Backend'},
             {text: 'Valuverse Backend API', link: '/apidocs/Readme'},
+            {text: 'Session Management', link: '/session-management'},
             {text: 'Gaming Architecture Overview', link: '/netcode'},
             {text: 'Gaming Backend Server', link: '/netcode-topology'},
             {text: 'Gaming Client Engine', link: '/netcode-client'},

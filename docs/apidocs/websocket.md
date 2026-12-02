@@ -9,6 +9,7 @@
 | [testVersionNotSupported](#test-version-not-supported) | websocket | Test version not supported |
 | [ping](#ping) | websocket | Ping |
 | [user:getInfo](#get-user-info) | websocket | Get user info |
+| [session:expired](#session-expired-event) | websocketEvent | Session expired event |
 | [invalidConnection](#invalid-connection-event) | websocketEvent | Invalid connection event |
 | [user_info](#user-info-event) | websocketEvent | User info event |
 
@@ -206,13 +207,34 @@
 
 <br>
 
+<a name="session-expired-event"></a>
+
+### Session expired event
+
+**Event:** session:expired
+
+**Description:** Event is emitted when user session is expired (logout, password change, etc.), socket is closed shortly after it.
+
+**Data:** 
+
+<pre>
+{
+    "data": {
+        "sessionRef": string
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
 <a name="invalid-connection-event"></a>
 
 ### Invalid connection event
 
 **Event:** invalidConnection
 
-**Description:** Event is automatically emitted when second socket connection is initiated for user session or network is reset
+**Description:** Event is automatically emitted when second socket connection is initiated for user session
 
 **Data:** 
 

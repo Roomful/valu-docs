@@ -28,6 +28,7 @@ Channel API handles textchat conversations between users.
 | [channel:getCountOfUnreadChannels](#get-count-of-unread-channels) | websocket | Get count of unread channels |
 | [channel:deleteSpawnChannel](#delete-spawn-channel) | websocket | Delete spawn channel |
 | [channel:updateTitle](#update-channel-title) | websocket | Update channel title |
+| [channel:updateSettings](#update-channel-settings) | websocket | Update channel settings |
 | [channel:setHighAlert](#set-channel-to-high-alert) | websocket | Set channel to high alert |
 | [channel:pin](#pin-channel) | websocket | Pin channel |
 | [channel:createMessage](#create-channel-message) | websocket | Create channel message |
@@ -36,6 +37,7 @@ Channel API handles textchat conversations between users.
 | [channel:deleteMessageAttachments](#delete-channel-message-attachments) | websocket | Delete channel message attachments |
 | [channel:blockMessage](#block-channel-message) | websocket | Block channel message |
 | [channel:unblockMessage](#unblock-channel-message) | websocket | Unblock channel message |
+| [channel:getMessageBlockInfo](#get-channel-message-block-info) | websocket | Get channel message block info |
 | ~~[channel:deleteMessage](#delete-channel-message)~~ | websocket | Delete channel message |
 | ~~[channel:restoreMessage](#restore-channel-message)~~ | websocket | Restore channel message |
 | [channel:updateMessageDeletedStatus](#update-channel-message-deleted-status) | websocket | Update channel message deleted status |
@@ -80,6 +82,7 @@ Channel API handles textchat conversations between users.
 | [channel:onSubChannelUpdated](#on-sub-channel-updated-event) | websocketEvent | On sub channel updated event |
 | ~~[channel:onEpochCreated](#on-channel-encryption-epoch-created-event)~~ | websocketEvent | On channel encryption epoch created event |
 | [channel:onLastEpochUpdated](#on-last-epoch-updated-event) | websocketEvent | On last epoch updated event |
+| [channel:onUpdated](#on-channel-updated-event) | websocketEvent | On channel updated event |
 
 <br>
 
@@ -125,6 +128,7 @@ limit: int
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -261,7 +265,12 @@ limit: int
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -326,7 +335,12 @@ limit: int
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -392,7 +406,12 @@ limit: int
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -457,7 +476,12 @@ limit: int
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -524,7 +548,12 @@ limit: int
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -591,7 +620,12 @@ limit: int
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -651,7 +685,12 @@ limit: int
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -716,7 +755,12 @@ limit: int
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -783,7 +827,12 @@ limit: int
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -843,7 +892,12 @@ limit: int
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -909,7 +963,12 @@ limit: int
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -985,7 +1044,12 @@ Channel source examples:
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -1050,7 +1114,12 @@ Channel source examples:
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -1134,7 +1203,12 @@ Filter could be one of the following:
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -1260,6 +1334,49 @@ Filter could be one of the following:
 
 <br>
 
+<a name="update-channel-settings"></a>
+
+### Update channel settings
+
+**Method:** websocket
+
+**Endpoint:** channel:updateSettings
+
+**Description:** Updates channel settings changeable by participants (e.g. encryptFiles). Only provided fields are updated.
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
+        "settings": { <span color="#1b1ef7"> // channel settings changeable by participants, fields not provided remain unchanged</span>
+            "encryptFiles": bool <span color="#1b1ef7"> // client hint to encrypt attached files by default</span>
+        }
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
+        "settings": { <span color="#1b1ef7"> // channel settings</span>
+            "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+            "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+            "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+            "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+        }
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
 <a name="set-channel-to-high-alert"></a>
 
 ### Set channel to high alert
@@ -1323,7 +1440,12 @@ Filter could be one of the following:
             "sourceString": string <span color="#1b1ef7"> // textchat channel belonging source</span>
             "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
             "title": string <span color="#1b1ef7"> // channel title</span>
-            "settings": map[string]{ custom structure } <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+            "settings": { <span color="#1b1ef7"> // channel settings, like permissions for community channel</span>
+                "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+                "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+                "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+                "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+            }
             "contentDirectoryId": string <span color="#1b1ef7"> // content directory resource id, for CMS</span>
             "options": [ string ] <span color="#1b1ef7"> // additional options for a channel, like 'events' or 'booth'</span>
             "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
@@ -1418,6 +1540,7 @@ Filter could be one of the following:
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -1633,7 +1756,7 @@ Filter could be one of the following:
 
 **Endpoint:** channel:blockMessage
 
-**Description:** Api blocks message in a textchat channel. Only channel manager in group channel can block message.
+**Description:** Api blocks message in a textchat channel. Channel moderators, network admins and super admins can block message. Optional reason code and note can be provided (if reason code is not provided, 'other' is used). Optional block level defines who can unblock the message: 1 - any channel moderator, 2 - only network admin or super admin. By default, the lowest level of the user is used (network admin who is also channel moderator blocks at moderator level). Blocking already blocked message updates its block reason (and block level, if requested).
 
 **Request:** 
 
@@ -1642,6 +1765,9 @@ Filter could be one of the following:
     "data": {
         "channelId": string
         "messageId": string
+        "blockLevel": int <span color="#1b1ef7"> // optional, 1 - moderator, 2 - network admin (default: the lowest level of the user)</span>
+        "reasonCode": string <span color="#1b1ef7"> // optional, one of: 'other' (default), 'spam', 'inappropriate', 'test'</span>
+        "reasonNote": string <span color="#1b1ef7"> // optional note, visible only to message author and moderators</span>
     }
     "event": { "id": string, "date": timestamp }
 }
@@ -1665,7 +1791,7 @@ Filter could be one of the following:
 
 **Endpoint:** channel:unblockMessage
 
-**Description:** Api unblock blocked message in a textchat channel. Only channel manager in group channel can unblock message.
+**Description:** Api unblock blocked message in a textchat channel. Channel moderators, network admins and super admins can unblock message. Message blocked by network admin or super admin can be unblocked only by network admin or super admin.
 
 **Request:** 
 
@@ -1683,6 +1809,48 @@ Filter could be one of the following:
 
 <pre>
 {
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="get-channel-message-block-info"></a>
+
+### Get channel message block info
+
+**Method:** websocket
+
+**Endpoint:** channel:getMessageBlockInfo
+
+**Description:** Api returns block details of a blocked message in a textchat channel. Available for message author, channel moderators, network admins and super admins. Id of blocking user is returned only to users who can unblock the message.
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "channelId": string
+        "messageId": string
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "channelId": string
+        "messageId": string
+        "blockLevel": int <span color="#1b1ef7"> // 1 - moderator, 2 - network admin (only network admin or higher can unblock)</span>
+        "reasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test'</span>
+        "reasonNote": string <span color="#1b1ef7"> // optional note</span>
+        "blockedBy": string <span color="#1b1ef7"> // blocking user id (visible to users who can unblock)</span>
+        "blocked": timestamp <span color="#1b1ef7"> // block timestamp</span>
+        "canUnblock": bool <span color="#1b1ef7"> // true if current user is allowed to unblock the message</span>
+    }
     "error": { "status": bool, "code": int, "message": string }
 }
 </pre>
@@ -1893,6 +2061,7 @@ Filter could be one of the following:
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -2072,6 +2241,7 @@ Field `event` could be one of:
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -2224,6 +2394,7 @@ Field `event` could be one of:
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -2391,6 +2562,7 @@ Optional filters:
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -2607,6 +2779,7 @@ Optional filters:
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -3511,6 +3684,7 @@ Api returns map of userId -> zAddress for all channel participants. If user does
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -3668,6 +3842,7 @@ Api returns map of userId -> zAddress for all channel participants. If user does
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -3800,6 +3975,7 @@ Api returns map of userId -> zAddress for all channel participants. If user does
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -3932,6 +4108,7 @@ Api returns map of userId -> zAddress for all channel participants. If user does
             "messageBody": string
             "messageTitle": string
             "isBlocked": bool
+            "blockReasonCode": string <span color="#1b1ef7"> // one of: 'other', 'spam', 'inappropriate', 'test' (empty if not blocked)</span>
             "isDeleted": bool
             "attachments": [{
                 "resourceId": string
@@ -4307,6 +4484,35 @@ Api returns map of userId -> zAddress for all channel participants. If user does
         "channelId": string
         "lastEpoch": int <span color="#1b1ef7"> // last encryption epoch number for a channel</span>
         "needNewEpoch": bool <span color="#1b1ef7"> // flag to point that channel encryption epoch should be changed on next message</span>
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="on-channel-updated-event"></a>
+
+### On channel updated event
+
+**Event:** channel:onUpdated
+
+**Description:** Event is triggered when channel info is updated (title, thumbnail, settings). Event contains actual values of all channel info fields, not only updated ones.
+
+**Data:** 
+
+<pre>
+{
+    "data": {
+        "channelId": string <span color="#1b1ef7"> // textchat channel id</span>
+        "title": string <span color="#1b1ef7"> // channel title, not returned for DIRECT channels</span>
+        "thumbnailId": string <span color="#1b1ef7"> // channel thumbnail resource id, not returned for DIRECT channels</span>
+        "settings": { <span color="#1b1ef7"> // channel settings</span>
+            "beneficiaryVerus": string <span color="#1b1ef7"> // BY COMMUNITY: identity name to receive donations</span>
+            "writePolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can post (All/Admin/Moderator)</span>
+            "joinPolicy": string <span color="#1b1ef7"> // BY COMMUNITY: who can join (OpenForAll)</span>
+            "encryptFiles": bool <span color="#1b1ef7"> // BY PARTICIPANTS: client hint to encrypt attached files by default</span>
+        }
     }
     "error": { "status": bool, "code": int, "message": string }
 }

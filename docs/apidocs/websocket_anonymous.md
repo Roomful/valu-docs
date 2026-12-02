@@ -46,7 +46,8 @@
 <pre>
 {
     "data": {
-        "sessionId": string
+        "sessionId": string <span color="#1b1ef7"> // session token (credential)</span>
+        "sessionRef": string <span color="#1b1ef7"> // session reference (not a credential)</span>
     }
     "error": { "status": bool, "code": int, "message": string }
 }

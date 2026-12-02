@@ -1613,6 +1613,7 @@ Belonging determines resource location in the system in a way `app:applicationId
 * `uploadSession:{userId}/{uploadSessionId}` - upload resource before assigning to final belonging;
 * `directory:{parentResourceId}`             - add resource to a directory.
 * `applicationPublic:{applicationId}`        - add resource to a public belonging of application.
+* `networkPublic:{networkId}`                - add resource to network public resources, managed by network admins and available for all (incl. anonymous users);
 * `app:{applicationId}:{belonging}`          - belongings listed above with application context.
 
 
@@ -2265,6 +2266,7 @@ Examples:
 * `community:{communityId}`           - community resources;
 * `directory:{parentResourceId}`      - directory resources.
 * `applicationPublic:{applicationId}` - public belonging of application.
+* `networkPublic:{networkId}`         - network public resources, listing is allowed for network admins only (networkId defaults to current network).
 * `app:{applicationId}:{belonging}`   - belongings listed above with application context.
 
 
