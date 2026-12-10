@@ -58,6 +58,8 @@ Here you’ll find:
 
 This site is that documentation. Apps are built and published in the **Developer Portal** inside Valu Social (or by the AI builder in Workspaces).
 
+**Building in Workspaces?** [Workspace Apps](/workspaces) is the planning page: what an app can call, its permissions, database, server functions, secrets, the AI proxy, the rate limits, and what a change costs.
+
 ---
 
 ### Start Here: the Valu API package
