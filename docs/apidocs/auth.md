@@ -15,56 +15,56 @@
 | [/auth/link/apple](#link-apple-account-to-user) | webRequest | Link Apple account to user |
 | [/auth/link/facebook](#link-facebook-account-to-user) | webRequest | Link Facebook account to user |
 | [/auth/link/verus/idLogin](#link-account-with-verus) | webRequest | Link account with Verus |
-| [/auth/link/verus/idLoginV2](#link-account-with-verus-v2-) | webRequest | Link account with Verus (v2) |
-| [/auth/link/verus/idLogin/testnet](#link-account-with-verus-testnet-) | webRequest | Link account with Verus (TESTNET) |
+| [/auth/link/verus/idLoginV2](#link-account-with-verus-v2) | webRequest | Link account with Verus (v2) |
+| [/auth/link/verus/idLogin/testnet](#link-account-with-verus-testnet) | webRequest | Link account with Verus (TESTNET) |
 | [/auth/link/verus/checkChallenge](#check-verus-challenge-for-link-account) | webRequest | Check Verus challenge for link account |
 | [/api/v1/auth/confirm/openid-connect/{providerId}](#confirm-account-using-open-id-connect-oidc-protocol) | webRequest | Confirm account using Open Id Connect (OIDC) protocol |
 | [/api/v1/auth/confirm/verus/checkChallenge](#check-verus-challenge-for-account-confirmation) | webRequest | Check Verus challenge for account confirmation |
 | [/api/v1/auth/confirm/apple](#confirm-account-using-apple-code) | webRequest | Confirm account using Apple code |
 | ~~[/auth/check](#check-if-user-is-authorized)~~ | webRequest | Check if user is authorized |
-| [/api/v1/auth/check](#check-if-user-is-authorized-v1-) | webRequest | Check if user is authorized (v1) |
+| [/api/v1/auth/check](#check-if-user-is-authorized-v1) | webRequest | Check if user is authorized (v1) |
 | [/api/v1/auth/info](#get-auth-info) | webRequest | Get auth info |
 | ~~[/auth/requestEmailVerification](#request-email-verification)~~ | webRequest | Request email verification |
-| [/api/v1/auth/requestEmailVerification](#request-email-verification-v1-) | webRequest | Request email verification (v1) |
+| [/api/v1/auth/requestEmailVerification](#request-email-verification-v1) | webRequest | Request email verification (v1) |
 | ~~[/auth/isEmailAvailable](#check-email-availability)~~ | webRequest | Check email availability |
-| [/api/v1/auth/isEmailAvailable](#check-email-availability-v1-) | webRequest | Check email availability (v1) |
+| [/api/v1/auth/isEmailAvailable](#check-email-availability-v1) | webRequest | Check email availability (v1) |
 | ~~[/auth/isEmailTaken](#check-email-is-taken)~~ | webRequest | Check email is taken |
-| [/api/v1/auth/isEmailTaken](#check-email-is-taken-v1-) | webRequest | Check email is taken (v1) |
+| [/api/v1/auth/isEmailTaken](#check-email-is-taken-v1) | webRequest | Check email is taken (v1) |
 | [/auth/getRedirectUrlForOP](#get-redirect-url-for-openid-provider-authorization) | webRequest | Get redirect url for OpenID Provider authorization |
 | [/auth/openid-connect/{providerId}](#authorize-user-using-open-id-connect-oidc-protocol) | webRequest | Authorize user using Open Id Connect (OIDC) protocol |
 | [/auth/apple](#authorize-using-apple-code) | webRequest | Authorize using Apple code |
 | [/auth/verus/idLogin](#authorize-user-with-verus) | webRequest | Authorize user with Verus |
-| [/auth/verus/idLoginV2](#authorize-user-with-verus-v2-) | webRequest | Authorize user with Verus (v2) |
-| [/auth/verus/idLogin/testnet](#authorize-user-with-verus-testnet-) | webRequest | Authorize user with Verus (TESTNET) |
-| [/auth/verus/idLogin/testnetExt](#authorize-user-with-verus-testnet-) | webRequest | Authorize user with Verus (TESTNET) |
+| [/auth/verus/idLoginV2](#authorize-user-with-verus-v2) | webRequest | Authorize user with Verus (v2) |
+| [/auth/verus/idLogin/testnet](#authorize-user-with-verus-testnet) | webRequest | Authorize user with Verus (TESTNET) |
+| [/auth/verus/idLogin/testnetExt](#authorize-user-with-verus-testnet) | webRequest | Authorize user with Verus (TESTNET) |
 | [/auth/verus/idLoginResponseMobile](#send-verus-login-response-from-mobile-to-crypto-server) | webRequest | Send Verus login response from mobile to crypto server |
-| [/auth/verus/idLoginResponseMobileTestnet](#send-verus-login-response-from-mobile-to-crypto-server-testnet-) | webRequest | Send Verus login response from mobile to crypto server (TESTNET) |
+| [/auth/verus/idLoginResponseMobileTestnet](#send-verus-login-response-from-mobile-to-crypto-server-testnet) | webRequest | Send Verus login response from mobile to crypto server (TESTNET) |
 | [/auth/verus/checkChallenge](#check-verus-challenge-for-authorization) | webRequest | Check Verus challenge for authorization |
 | ~~[/auth/signin](#regular-login)~~ | webRequest | Regular login |
-| [/api/v1/auth/signin](#regular-login-v1-) | webRequest | Regular login (v1) |
+| [/api/v1/auth/signin](#regular-login-v1) | webRequest | Regular login (v1) |
 | ~~[/auth/signup](#regular-registration)~~ | webRequest | Regular registration |
-| [/api/v1/auth/signup](#regular-registration-v1-) | webRequest | Regular registration (v1) |
+| [/api/v1/auth/signup](#regular-registration-v1) | webRequest | Regular registration (v1) |
 | [/api/v1/auth/sendRegistrationCode](#send-registration-code) | webRequest | Send registration code |
 | [/api/v1/auth/checkRegistrationCode](#check-registration-code) | webRequest | Check registration code |
 | ~~[/auth/registerByToken](#register-by-token)~~ | webRequest | Register by token |
-| [/api/v1/auth/registerByToken](#register-by-token-v1-) | webRequest | Register by token (v1) |
+| [/api/v1/auth/registerByToken](#register-by-token-v1) | webRequest | Register by token (v1) |
 | [/auth/requestPasswordRestore](#request-password-restore) | webRequest | Request password restore |
 | ~~[/auth/sendRestorePasswordCode](#send-restore-password-code)~~ | webRequest | Send restore password code |
-| [/api/v1/auth/sendRestorePasswordCode](#send-restore-password-code-v1-) | webRequest | Send restore password code (v1) |
+| [/api/v1/auth/sendRestorePasswordCode](#send-restore-password-code-v1) | webRequest | Send restore password code (v1) |
 | ~~[/auth/checkRestorePasswordCode](#check-restore-password-code)~~ | webRequest | Check restore password code |
-| [/api/v1/auth/checkRestorePasswordCode](#check-restore-password-code-v1-) | webRequest | Check restore password code (v1) |
+| [/api/v1/auth/checkRestorePasswordCode](#check-restore-password-code-v1) | webRequest | Check restore password code (v1) |
 | ~~[/auth/restorePasswordByCode](#restore-password-by-code)~~ | webRequest | Restore password by code |
-| [/api/v1/auth/restorePasswordByCode](#restore-password-by-code-v1-) | webRequest | Restore password by code (v1) |
+| [/api/v1/auth/restorePasswordByCode](#restore-password-by-code-v1) | webRequest | Restore password by code (v1) |
 | [/api/v1/auth/getOneTimeAuthToken](#get-one-time-auth-token) | webRequest | Get one time auth token |
 | [/api/v1/auth/checkOneTimeAuthToken/{token}](#check-one-time-auth-token) | webRequest | Check one time auth token |
 | [auth:verusIdLogin](#verus-id-login) | websocket | Verus ID Login |
-| [auth:verusIdLoginTestnet](#verus-id-login-valuverse-testnet-) | websocket | Verus ID Login (VALUVERSE TESTNET) |
-| [auth:verusIdLoginTestnetExt](#verus-id-login-verus-testnet-) | websocket | Verus ID Login (VERUS TESTNET) |
+| [auth:verusIdLoginTestnet](#verus-id-login-valuverse-testnet) | websocket | Verus ID Login (VALUVERSE TESTNET) |
+| [auth:verusIdLoginTestnetExt](#verus-id-login-verus-testnet) | websocket | Verus ID Login (VERUS TESTNET) |
 | [auth:verusLinkIdLogin](#link-verus-account-with-verus-id-login) | websocket | Link Verus account with Verus ID Login |
-| [auth:verusLinkIdLoginTestnet](#link-verus-account-with-verus-id-login-valuverse-testnet-) | websocket | Link Verus account with Verus ID Login (VALUVERSE TESTNET) |
-| [auth:verusLinkIdLoginTestnetExt](#link-verus-account-with-verus-id-login-verus-testnet-) | websocket | Link Verus account with Verus ID Login (VERUS TESTNET) |
+| [auth:verusLinkIdLoginTestnet](#link-verus-account-with-verus-id-login-valuverse-testnet) | websocket | Link Verus account with Verus ID Login (VALUVERSE TESTNET) |
+| [auth:verusLinkIdLoginTestnetExt](#link-verus-account-with-verus-id-login-verus-testnet) | websocket | Link Verus account with Verus ID Login (VERUS TESTNET) |
 | [auth:verusLinkPersonaAccount](#link-valuverse-persona-using-verus-id-login) | websocket | Link Valuverse persona using Verus ID Login |
-| [auth:verusSimulateVerusIdLoginResponse](#simulate-verus-id-login-response-valuverse-testnet-) | websocket | Simulate Verus Id login response (VALUVERSE TESTNET) |
+| [auth:verusSimulateVerusIdLoginResponse](#simulate-verus-id-login-response-valuverse-testnet) | websocket | Simulate Verus Id login response (VALUVERSE TESTNET) |
 | [auth:verusConfirmAccount](#confirm-account-with-verus-id-login) | websocket | Confirm account with Verus ID Login |
 | [auth:testChabadUniverseCredentials](#test-chabad-universe-credentials) | websocket | Test chabad universe credentials |
 | [auth:verusAuthSuccess](#verus-authorization-success-event) | websocketEvent | Verus authorization success event |
@@ -360,7 +360,7 @@ Redirect to provider authorization page
 
 <br>
 
-<a name="link-account-with-verus-v2-"></a>
+<a name="link-account-with-verus-v2"></a>
 
 ### Link account with Verus (v2)
 
@@ -393,7 +393,7 @@ Redirect to provider authorization page
 
 <br>
 
-<a name="link-account-with-verus-testnet-"></a>
+<a name="link-account-with-verus-testnet"></a>
 
 ### Link account with Verus (TESTNET)
 
@@ -594,7 +594,7 @@ Available providers:
 
 <br>
 
-<a name="check-if-user-is-authorized-v1-"></a>
+<a name="check-if-user-is-authorized-v1"></a>
 
 ### Check if user is authorized (v1)
 
@@ -679,7 +679,7 @@ Available providers:
 
 <br>
 
-<a name="request-email-verification-v1-"></a>
+<a name="request-email-verification-v1"></a>
 
 ### Request email verification (v1)
 
@@ -735,7 +735,7 @@ Available providers:
 
 <br>
 
-<a name="check-email-availability-v1-"></a>
+<a name="check-email-availability-v1"></a>
 
 ### Check email availability (v1)
 
@@ -792,7 +792,7 @@ Available providers:
 
 <br>
 
-<a name="check-email-is-taken-v1-"></a>
+<a name="check-email-is-taken-v1"></a>
 
 ### Check email is taken (v1)
 
@@ -984,7 +984,7 @@ X-Device-Id: deviceId
 
 <br>
 
-<a name="authorize-user-with-verus-v2-"></a>
+<a name="authorize-user-with-verus-v2"></a>
 
 ### Authorize user with Verus (v2)
 
@@ -1017,7 +1017,7 @@ X-Device-Id: deviceId
 
 <br>
 
-<a name="authorize-user-with-verus-testnet-"></a>
+<a name="authorize-user-with-verus-testnet"></a>
 
 ### Authorize user with Verus (TESTNET)
 
@@ -1050,7 +1050,7 @@ X-Device-Id: deviceId
 
 <br>
 
-<a name="authorize-user-with-verus-testnet-"></a>
+<a name="authorize-user-with-verus-testnet"></a>
 
 ### Authorize user with Verus (TESTNET)
 
@@ -1107,7 +1107,7 @@ X-Device-Id: deviceId
 
 <br>
 
-<a name="send-verus-login-response-from-mobile-to-crypto-server-testnet-"></a>
+<a name="send-verus-login-response-from-mobile-to-crypto-server-testnet"></a>
 
 ### Send Verus login response from mobile to crypto server (TESTNET)
 
@@ -1207,7 +1207,7 @@ X-Socket-Id: socketId // send anonymousAuthorized event after login (alternative
 
 <br>
 
-<a name="regular-login-v1-"></a>
+<a name="regular-login-v1"></a>
 
 ### Regular login (v1)
 
@@ -1322,7 +1322,7 @@ X-Network: networkId // Creates session within provided network
 
 <br>
 
-<a name="regular-registration-v1-"></a>
+<a name="regular-registration-v1"></a>
 
 ### Regular registration (v1)
 
@@ -1512,7 +1512,7 @@ X-Network: networkId // Creates session within provided network
 
 <br>
 
-<a name="register-by-token-v1-"></a>
+<a name="register-by-token-v1"></a>
 
 ### Register by token (v1)
 
@@ -1617,7 +1617,7 @@ X-Network: networkId // Creates session within provided network
 
 <br>
 
-<a name="send-restore-password-code-v1-"></a>
+<a name="send-restore-password-code-v1"></a>
 
 ### Send restore password code (v1)
 
@@ -1682,7 +1682,7 @@ X-Network: networkId // Creates session within provided network
 
 <br>
 
-<a name="check-restore-password-code-v1-"></a>
+<a name="check-restore-password-code-v1"></a>
 
 ### Check restore password code (v1)
 
@@ -1757,7 +1757,7 @@ X-Network: networkId // Creates session within provided network
 
 <br>
 
-<a name="restore-password-by-code-v1-"></a>
+<a name="restore-password-by-code-v1"></a>
 
 ### Restore password by code (v1)
 
@@ -1896,7 +1896,7 @@ map[string]{ custom structure }
 
 <br>
 
-<a name="verus-id-login-valuverse-testnet-"></a>
+<a name="verus-id-login-valuverse-testnet"></a>
 
 ### Verus ID Login (VALUVERSE TESTNET)
 
@@ -1937,7 +1937,7 @@ map[string]{ custom structure }
 
 <br>
 
-<a name="verus-id-login-verus-testnet-"></a>
+<a name="verus-id-login-verus-testnet"></a>
 
 ### Verus ID Login (VERUS TESTNET)
 
@@ -2018,7 +2018,7 @@ map[string]{ custom structure }
 
 <br>
 
-<a name="link-verus-account-with-verus-id-login-valuverse-testnet-"></a>
+<a name="link-verus-account-with-verus-id-login-valuverse-testnet"></a>
 
 ### Link Verus account with Verus ID Login (VALUVERSE TESTNET)
 
@@ -2057,7 +2057,7 @@ map[string]{ custom structure }
 
 <br>
 
-<a name="link-verus-account-with-verus-id-login-verus-testnet-"></a>
+<a name="link-verus-account-with-verus-id-login-verus-testnet"></a>
 
 ### Link Verus account with Verus ID Login (VERUS TESTNET)
 
@@ -2133,7 +2133,7 @@ map[string]{ custom structure }
 
 <br>
 
-<a name="simulate-verus-id-login-response-valuverse-testnet-"></a>
+<a name="simulate-verus-id-login-response-valuverse-testnet"></a>
 
 ### Simulate Verus Id login response (VALUVERSE TESTNET)
 

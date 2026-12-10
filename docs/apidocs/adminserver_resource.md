@@ -8,8 +8,8 @@
 |-----|-----|-----|
 | [/resource/{resourceId}](#read-resource) | webRequest | Read resource |
 | [/resource/thumbnail/{size}/{resourceId}](#read-resource-thumbnail) | webRequest | Read resource thumbnail |
-| [/resource/upload/link](#direct-upload-to-google-bucket-get-upload-link-) | webRequest | Direct upload to Google bucket (get upload link) |
-| [/resource/upload/link/complete](#direct-upload-to-google-bucket-complete-upload-link-) | webRequest | Direct upload to Google bucket (complete upload link) |
+| [/resource/upload/link](#direct-upload-to-google-bucket-get-upload-link) | webRequest | Direct upload to Google bucket (get upload link) |
+| [/resource/upload/link/complete](#direct-upload-to-google-bucket-complete-upload-link) | webRequest | Direct upload to Google bucket (complete upload link) |
 | [/resource/upload/remote/url](#remote-url-upload) | webRequest | Remote url upload |
 | [/resource/upload/remote/image](#remote-image-upload) | webRequest | Remote image upload |
 | [/asset/thumbnail/{assetId}](#read-asset-thumbnail) | webRequest | Read asset thumbnail |
@@ -71,7 +71,7 @@ Resource data
 
 <br>
 
-<a name="direct-upload-to-google-bucket-get-upload-link-"></a>
+<a name="direct-upload-to-google-bucket-get-upload-link"></a>
 
 ### Direct upload to Google bucket (get upload link)
 
@@ -107,7 +107,7 @@ Google bucket upload link
 
 <br>
 
-<a name="direct-upload-to-google-bucket-complete-upload-link-"></a>
+<a name="direct-upload-to-google-bucket-complete-upload-link"></a>
 
 ### Direct upload to Google bucket (complete upload link)
 

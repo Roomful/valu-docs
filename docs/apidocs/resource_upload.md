@@ -6,24 +6,24 @@
 
 | Endpoint | Method | Description |
 |-----|-----|-----|
-| [/api/v0/resource/upload/link](#direct-upload-to-google-bucket-get-upload-link-) | webRequest | Direct upload to Google bucket (get upload link) |
-| [/api/v0/resource/upload/link/complete](#direct-upload-to-google-bucket-complete-upload-link-) | webRequest | Direct upload to Google bucket (complete upload link) |
-| [/api/v0/resource/upload/thumbnail/link](#direct-thumbnail-upload-to-google-bucket-get-upload-link-) | webRequest | Direct thumbnail upload to Google bucket (get upload link) |
-| [/api/v0/resource/upload/thumbnail/link/complete](#direct-thumbnail-upload-to-google-bucket-complete-upload-link-) | webRequest | Direct thumbnail upload to Google bucket (complete upload link) |
+| [/api/v0/resource/upload/link](#direct-upload-to-google-bucket-get-upload-link) | webRequest | Direct upload to Google bucket (get upload link) |
+| [/api/v0/resource/upload/link/complete](#direct-upload-to-google-bucket-complete-upload-link) | webRequest | Direct upload to Google bucket (complete upload link) |
+| [/api/v0/resource/upload/thumbnail/link](#direct-thumbnail-upload-to-google-bucket-get-upload-link) | webRequest | Direct thumbnail upload to Google bucket (get upload link) |
+| [/api/v0/resource/upload/thumbnail/link/complete](#direct-thumbnail-upload-to-google-bucket-complete-upload-link) | webRequest | Direct thumbnail upload to Google bucket (complete upload link) |
 | [/api/v0/resource/upload/remote/url](#remote-url-upload) | webRequest | Remote url upload |
 | [/api/v0/resource/upload/remote/image](#remote-image-upload) | webRequest | Remote image upload |
-| [resource:getUploadLink](#direct-upload-websocket-) | websocket | Direct upload (websocket) |
-| [resource:getUploadLinkRegional](#direct-upload-via-regional-endpoint-websocket-) | websocket | Direct upload via regional endpoint (websocket) |
-| [resource:completeUploadLink](#complete-direct-upload-websocket-) | websocket | Complete direct upload (websocket) |
-| [resource:getUploadLinkForThumbnail](#direct-upload-of-thumbnail-websocket-) | websocket | Direct upload of thumbnail (websocket) |
-| [resource:getUploadLinkForThumbnailRegional](#direct-upload-of-thumbnail-via-regional-endpoint-websocket-) | websocket | Direct upload of thumbnail via regional endpoint (websocket) |
-| [resource:completeUploadLinkForThumbnail](#complete-direct-upload-of-thumbnail-websocket-) | websocket | Complete direct upload of thumbnail (websocket) |
+| [resource:getUploadLink](#direct-upload-websocket) | websocket | Direct upload (websocket) |
+| [resource:getUploadLinkRegional](#direct-upload-via-regional-endpoint-websocket) | websocket | Direct upload via regional endpoint (websocket) |
+| [resource:completeUploadLink](#complete-direct-upload-websocket) | websocket | Complete direct upload (websocket) |
+| [resource:getUploadLinkForThumbnail](#direct-upload-of-thumbnail-websocket) | websocket | Direct upload of thumbnail (websocket) |
+| [resource:getUploadLinkForThumbnailRegional](#direct-upload-of-thumbnail-via-regional-endpoint-websocket) | websocket | Direct upload of thumbnail via regional endpoint (websocket) |
+| [resource:completeUploadLinkForThumbnail](#complete-direct-upload-of-thumbnail-websocket) | websocket | Complete direct upload of thumbnail (websocket) |
 | [resource:createAndSubscribeToUploadSession](#create-and-subscribe-to-upload-session) | websocket | Create and subscribe to upload session |
 | [resource:resubscribeToUploadSession](#resubscribe-to-upload-session) | websocket | Resubscribe to upload session |
 
 <br>
 
-<a name="direct-upload-to-google-bucket-get-upload-link-"></a>
+<a name="direct-upload-to-google-bucket-get-upload-link"></a>
 
 ### Direct upload to Google bucket (get upload link)
 
@@ -61,7 +61,7 @@ Google bucket upload link
 
 <br>
 
-<a name="direct-upload-to-google-bucket-complete-upload-link-"></a>
+<a name="direct-upload-to-google-bucket-complete-upload-link"></a>
 
 ### Direct upload to Google bucket (complete upload link)
 
@@ -91,7 +91,7 @@ X-Resource-Id: resourceId
 
 <br>
 
-<a name="direct-thumbnail-upload-to-google-bucket-get-upload-link-"></a>
+<a name="direct-thumbnail-upload-to-google-bucket-get-upload-link"></a>
 
 ### Direct thumbnail upload to Google bucket (get upload link)
 
@@ -121,7 +121,7 @@ Google bucket upload link
 
 <br>
 
-<a name="direct-thumbnail-upload-to-google-bucket-complete-upload-link-"></a>
+<a name="direct-thumbnail-upload-to-google-bucket-complete-upload-link"></a>
 
 ### Direct thumbnail upload to Google bucket (complete upload link)
 
@@ -330,7 +330,7 @@ Resource field ```metadata.contentType``` will be one of: ```roomful#url```, ```
 
 <br>
 
-<a name="direct-upload-websocket-"></a>
+<a name="direct-upload-websocket"></a>
 
 ### Direct upload (websocket)
 
@@ -370,7 +370,7 @@ Resource field ```metadata.contentType``` will be one of: ```roomful#url```, ```
 
 <br>
 
-<a name="direct-upload-via-regional-endpoint-websocket-"></a>
+<a name="direct-upload-via-regional-endpoint-websocket"></a>
 
 ### Direct upload via regional endpoint (websocket)
 
@@ -404,7 +404,7 @@ Resource field ```metadata.contentType``` will be one of: ```roomful#url```, ```
 
 <br>
 
-<a name="complete-direct-upload-websocket-"></a>
+<a name="complete-direct-upload-websocket"></a>
 
 ### Complete direct upload (websocket)
 
@@ -444,7 +444,7 @@ Resource field ```metadata.contentType``` will be one of: ```roomful#url```, ```
 
 <br>
 
-<a name="direct-upload-of-thumbnail-websocket-"></a>
+<a name="direct-upload-of-thumbnail-websocket"></a>
 
 ### Direct upload of thumbnail (websocket)
 
@@ -481,7 +481,7 @@ Complete with [direct upload acknowledgment](#complete-direct-upload-of-thumbnai
 
 <br>
 
-<a name="direct-upload-of-thumbnail-via-regional-endpoint-websocket-"></a>
+<a name="direct-upload-of-thumbnail-via-regional-endpoint-websocket"></a>
 
 ### Direct upload of thumbnail via regional endpoint (websocket)
 
@@ -516,7 +516,7 @@ Complete with [direct upload acknowledgment](#complete-direct-upload-of-thumbnai
 
 <br>
 
-<a name="complete-direct-upload-of-thumbnail-websocket-"></a>
+<a name="complete-direct-upload-of-thumbnail-websocket"></a>
 
 ### Complete direct upload of thumbnail (websocket)
 

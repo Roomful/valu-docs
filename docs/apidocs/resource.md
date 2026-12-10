@@ -9,25 +9,25 @@
 | [/api/v0/resource/create](#create-resource-metadata) | webRequest | Create resource metadata |
 | [/api/v0/resource/metadata/{id}](#get-resource-metadata) | webRequest | Get resource metadata |
 | [/api/v0/resource/{id}](#read-resource) | webRequest | Read resource |
-| [/api/v0/resource/network/{networkId}/{id}](#read-resource-from-certain-network-) | webRequest | Read resource (from certain network) |
+| [/api/v0/resource/network/{networkId}/{id}](#read-resource-from-certain-network) | webRequest | Read resource (from certain network) |
 | [/api/v0/resource/proxy/{id}](#proxy-resource) | webRequest | Proxy resource |
 | [/api/v0/resource/proxy/youtube](#proxy-resource) | webRequest | Proxy resource |
 | [/api/v0/resource/thumbnail/{size}/{id}](#read-resource-thumbnail) | webRequest | Read resource thumbnail |
 | [/api/v0/resource/url/{id}](#get-direct-resource-url) | webRequest | Get direct resource url |
-| [/api/v0/resource/network/{networkId}/url/{id}](#get-direct-resource-url-from-certain-network-) | webRequest | Get direct resource url (from certain network) |
+| [/api/v0/resource/network/{networkId}/url/{id}](#get-direct-resource-url-from-certain-network) | webRequest | Get direct resource url (from certain network) |
 | [/api/v0/resource/thumbnail/url/{size}/{id}](#get-direct-thumbnail-url) | webRequest | Get direct thumbnail url |
 | [/api/v0/resource/thumbnail/user/{id}](#read-user-thumbnail) | webRequest | Read user thumbnail |
-| [/api/v0/resource/thumbnail/user/size/{size}/{id}](#read-user-thumbnail-with-size-) | webRequest | Read user thumbnail (with size) |
+| [/api/v0/resource/thumbnail/user/size/{size}/{id}](#read-user-thumbnail-with-size) | webRequest | Read user thumbnail (with size) |
 | [/api/v0/resource/thumbnail/user/url/{id}](#get-user-thumbnail-url) | webRequest | Get user thumbnail url |
-| [/api/v0/resource/thumbnail/user/url/size/{size}/{id}](#get-user-thumbnail-url-with-size-) | webRequest | Get user thumbnail url (with size) |
+| [/api/v0/resource/thumbnail/user/url/size/{size}/{id}](#get-user-thumbnail-url-with-size) | webRequest | Get user thumbnail url (with size) |
 | [/api/v0/resource/thumbnail/room/{id}](#read-room-thumbnail) | webRequest | Read room thumbnail |
-| [/api/v0/resource/thumbnail/room/size/{size}/{id}](#read-room-thumbnail-with-size-) | webRequest | Read room thumbnail (with size) |
+| [/api/v0/resource/thumbnail/room/size/{size}/{id}](#read-room-thumbnail-with-size) | webRequest | Read room thumbnail (with size) |
 | [/api/v0/resource/thumbnail/room/url/{id}](#get-room-thumbnail-url) | webRequest | Get room thumbnail url |
-| [/api/v0/resource/thumbnail/room/url/size/{size}/{id}](#get-room-thumbnail-url-with-size-) | webRequest | Get room thumbnail url (with size) |
+| [/api/v0/resource/thumbnail/room/url/size/{size}/{id}](#get-room-thumbnail-url-with-size) | webRequest | Get room thumbnail url (with size) |
 | [/api/v0/resource/thumbnail/network/{id}](#read-network-thumbnail) | webRequest | Read network thumbnail |
-| [/api/v0/resource/thumbnail/network/size/{size}/{id}](#read-network-thumbnail-with-size-) | webRequest | Read network thumbnail (with size) |
+| [/api/v0/resource/thumbnail/network/size/{size}/{id}](#read-network-thumbnail-with-size) | webRequest | Read network thumbnail (with size) |
 | [/api/v0/resource/thumbnail/network/url/{id}](#get-network-thumbnail-url) | webRequest | Get network thumbnail url |
-| [/api/v0/resource/thumbnail/network/url/size/{size}/{id}](#get-network-thumbnail-url-with-size-) | webRequest | Get network thumbnail url (with size) |
+| [/api/v0/resource/thumbnail/network/url/size/{size}/{id}](#get-network-thumbnail-url-with-size) | webRequest | Get network thumbnail url (with size) |
 | [/api/v0/resource/thumbnail/amazon/{id}](#read-amazon-thumbnail) | webRequest | Read Amazon thumbnail |
 | [/api/v0/resource/thumbnail/youtube/{id}](#read-youtube-thumbnail) | webRequest | Read Youtube thumbnail |
 | [/api/v0/resource/thumbnail/imdb/{id}](#read-imdb-thumbnail) | webRequest | Read Imdb thumbnail |
@@ -239,7 +239,7 @@ Resource data
 
 <br>
 
-<a name="read-resource-from-certain-network-"></a>
+<a name="read-resource-from-certain-network"></a>
 
 ### Read resource (from certain network)
 
@@ -381,7 +381,7 @@ Direct url to resource
 
 <br>
 
-<a name="get-direct-resource-url-from-certain-network-"></a>
+<a name="get-direct-resource-url-from-certain-network"></a>
 
 ### Get direct resource url (from certain network)
 
@@ -459,7 +459,7 @@ User thumbnail data
 
 <br>
 
-<a name="read-user-thumbnail-with-size-"></a>
+<a name="read-user-thumbnail-with-size"></a>
 
 ### Read user thumbnail (with size)
 
@@ -503,7 +503,7 @@ Direct url to user avatar resource
 
 <br>
 
-<a name="get-user-thumbnail-url-with-size-"></a>
+<a name="get-user-thumbnail-url-with-size"></a>
 
 ### Get user thumbnail url (with size)
 
@@ -547,7 +547,7 @@ Room thumbnail data
 
 <br>
 
-<a name="read-room-thumbnail-with-size-"></a>
+<a name="read-room-thumbnail-with-size"></a>
 
 ### Read room thumbnail (with size)
 
@@ -591,7 +591,7 @@ Direct url to room avatar resource
 
 <br>
 
-<a name="get-room-thumbnail-url-with-size-"></a>
+<a name="get-room-thumbnail-url-with-size"></a>
 
 ### Get room thumbnail url (with size)
 
@@ -635,7 +635,7 @@ Network thumbnail data
 
 <br>
 
-<a name="read-network-thumbnail-with-size-"></a>
+<a name="read-network-thumbnail-with-size"></a>
 
 ### Read network thumbnail (with size)
 
@@ -679,7 +679,7 @@ Direct url to network thumbnail resource
 
 <br>
 
-<a name="get-network-thumbnail-url-with-size-"></a>
+<a name="get-network-thumbnail-url-with-size"></a>
 
 ### Get network thumbnail url (with size)
 

@@ -13,7 +13,7 @@ Textchat API is deprecated. Use [Channel API](channel.md) instead .
 | ~~[textchat:getTextchatForRoom](#get-textchat-for-room)~~ | websocket | Get textchat for room |
 | ~~[textchat:getTextchatForProp](#get-textchat-for-prop)~~ | websocket | Get textchat for prop |
 | ~~[textchat:getTextchatForVideochat](#get-textchat-for-videochat)~~ | websocket | Get textchat for videochat |
-| ~~[textchat:getTextchatForUser](#get-textchat-for-user-direct-textchat-)~~ | websocket | Get textchat for user (direct textchat) |
+| ~~[textchat:getTextchatForUser](#get-textchat-for-user-direct-textchat)~~ | websocket | Get textchat for user (direct textchat) |
 | ~~[textchat:getLastMessage](#get-last-textchat-message)~~ | websocket | Get last textchat message |
 | ~~[textchat:listMessages](#list-textchat-messages)~~ | websocket | List textchat messages |
 | ~~[textchat:markTextchatAsRead](#mark-textchat-as-read)~~ | websocket | Mark textchat as read |
@@ -207,7 +207,7 @@ Api gets/creates textchat for videochat and subscribes socket to that textchat.
 
 <br>
 
-<a name="get-textchat-for-user-direct-textchat-"></a>
+<a name="get-textchat-for-user-direct-textchat"></a>
 
 ### Get textchat for user (direct textchat)
 

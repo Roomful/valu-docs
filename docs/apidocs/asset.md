@@ -41,8 +41,8 @@ Commands that fetch assets also recognise "compatibleAssetVersions" parameter or
 | [/api/v0/asset/prop/listOwn](#list-user-own-prop-assets) | webRequest | List user own prop assets |
 | [/api/v0/asset/style/listOwn](#list-user-own-style-assets) | webRequest | List user own style assets |
 | [/api/v0/asset/environment/listOwn](#list-user-own-environment-assets) | webRequest | List user own environment assets |
-| [/api/v0/asset/listPatchVersions](#list-patch-versions-for-asset-resources-and-their-creation-date-) | webRequest | List patch versions for asset resources and their creation date. |
-| [/api/v0/asset/restorePatchVersion](#restore-asset-resources-from-the-patch-) | webRequest | Restore asset resources from the patch. |
+| [/api/v0/asset/listPatchVersions](#list-patch-versions-for-asset-resources-and-their-creation-date) | webRequest | List patch versions for asset resources and their creation date. |
+| [/api/v0/asset/restorePatchVersion](#restore-asset-resources-from-the-patch) | webRequest | Restore asset resources from the patch. |
 | [/api/v0/asset/setOriginal](#set-asset-original-resource) | webRequest | Set asset original resource |
 | [/api/v0/asset/remove](#remove-asset) | webRequest | Remove asset |
 | [/api/v0/asset/metadata/{id}](#get-prop-asset-metadata) | webRequest | Get prop asset metadata |
@@ -56,12 +56,12 @@ Commands that fetch assets also recognise "compatibleAssetVersions" parameter or
 | [/api/v0/asset/url/{assetId}](#get-asset-resource-url-for-default-platform) | webRequest | Get asset resource url for default platform |
 | [/api/v0/asset/thumbnail/url/{id}](#get-asset-thumbnail-url) | webRequest | Get asset thumbnail url |
 | [/api/v0/asset/original/url/{id}](#get-asset-original-url) | webRequest | Get asset original url |
-| [/api/v0/asset/listSkinPatchVersions](#list-patch-versions-for-asset-resources-and-their-creation-date-) | webRequest | List patch versions for asset resources and their creation date. |
-| [/api/v0/asset/restoreSkinPatchVersion](#restore-asset-resources-from-the-patch-) | webRequest | Restore asset resources from the patch. |
-| [/api/v0/asset/upload/link](#direct-asset-upload-to-google-bucket-get-upload-link-) | webRequest | Direct asset upload to Google bucket (get upload link) |
-| [/api/v0/asset/upload/link/complete](#direct-asset-upload-to-google-bucket-complete-upload-link-) | webRequest | Direct asset upload to Google bucket (complete upload link) |
-| [/api/v0/asset/upload/thumbnail/link](#direct-asset-thumbnail-upload-to-google-bucket-get-upload-link-) | webRequest | Direct asset thumbnail upload to Google bucket (get upload link) |
-| [/api/v0/asset/upload/thumbnail/link/complete](#direct-asset-thumbnail-upload-to-google-bucket-complete-upload-link-) | webRequest | Direct asset thumbnail upload to Google bucket (complete upload link) |
+| [/api/v0/asset/listSkinPatchVersions](#list-patch-versions-for-asset-resources-and-their-creation-date) | webRequest | List patch versions for asset resources and their creation date. |
+| [/api/v0/asset/restoreSkinPatchVersion](#restore-asset-resources-from-the-patch) | webRequest | Restore asset resources from the patch. |
+| [/api/v0/asset/upload/link](#direct-asset-upload-to-google-bucket-get-upload-link) | webRequest | Direct asset upload to Google bucket (get upload link) |
+| [/api/v0/asset/upload/link/complete](#direct-asset-upload-to-google-bucket-complete-upload-link) | webRequest | Direct asset upload to Google bucket (complete upload link) |
+| [/api/v0/asset/upload/thumbnail/link](#direct-asset-thumbnail-upload-to-google-bucket-get-upload-link) | webRequest | Direct asset thumbnail upload to Google bucket (get upload link) |
+| [/api/v0/asset/upload/thumbnail/link/complete](#direct-asset-thumbnail-upload-to-google-bucket-complete-upload-link) | webRequest | Direct asset thumbnail upload to Google bucket (complete upload link) |
 | [asset:updateAssetParams](#update-asset-params) | websocket | Update asset params |
 | [asset:getPropAsset](#get-prop-asset) | websocket | Get prop asset |
 | [asset:getStyleAsset](#get-style-asset) | websocket | Get style asset |
@@ -69,9 +69,9 @@ Commands that fetch assets also recognise "compatibleAssetVersions" parameter or
 | [asset:searchProp](#search-prop-assets) | websocket | Search prop assets |
 | [asset:searchStyle](#search-style-assets) | websocket | Search style assets |
 | [asset:searchEnvironment](#search-environment-assets) | websocket | Search environment assets |
-| [asset:listProps](#list-prop-assets-websocket-) | websocket | List prop assets (websocket) |
-| [asset:listStyles](#list-style-assets-websocket-) | websocket | List style assets (websocket) |
-| [asset:listEnvironments](#list-environment-assets-websocket-) | websocket | List environment assets (websocket) |
+| [asset:listProps](#list-prop-assets-websocket) | websocket | List prop assets (websocket) |
+| [asset:listStyles](#list-style-assets-websocket) | websocket | List style assets (websocket) |
+| [asset:listEnvironments](#list-environment-assets-websocket) | websocket | List environment assets (websocket) |
 
 <br>
 
@@ -735,7 +735,7 @@ Commands that fetch assets also recognise "compatibleAssetVersions" parameter or
 
 <br>
 
-<a name="list-patch-versions-for-asset-resources-and-their-creation-date-"></a>
+<a name="list-patch-versions-for-asset-resources-and-their-creation-date"></a>
 
 ### List patch versions for asset resources and their creation date.
 
@@ -762,7 +762,7 @@ Commands that fetch assets also recognise "compatibleAssetVersions" parameter or
 
 <br>
 
-<a name="restore-asset-resources-from-the-patch-"></a>
+<a name="restore-asset-resources-from-the-patch"></a>
 
 ### Restore asset resources from the patch.
 
@@ -1109,7 +1109,7 @@ Commands that fetch assets also recognise "compatibleAssetVersions" parameter or
 
 <br>
 
-<a name="list-patch-versions-for-asset-resources-and-their-creation-date-"></a>
+<a name="list-patch-versions-for-asset-resources-and-their-creation-date"></a>
 
 ### List patch versions for asset resources and their creation date.
 
@@ -1137,7 +1137,7 @@ Commands that fetch assets also recognise "compatibleAssetVersions" parameter or
 
 <br>
 
-<a name="restore-asset-resources-from-the-patch-"></a>
+<a name="restore-asset-resources-from-the-patch"></a>
 
 ### Restore asset resources from the patch.
 
@@ -1163,7 +1163,7 @@ Commands that fetch assets also recognise "compatibleAssetVersions" parameter or
 
 <br>
 
-<a name="direct-asset-upload-to-google-bucket-get-upload-link-"></a>
+<a name="direct-asset-upload-to-google-bucket-get-upload-link"></a>
 
 ### Direct asset upload to Google bucket (get upload link)
 
@@ -1200,7 +1200,7 @@ Google bucket upload link
 
 <br>
 
-<a name="direct-asset-upload-to-google-bucket-complete-upload-link-"></a>
+<a name="direct-asset-upload-to-google-bucket-complete-upload-link"></a>
 
 ### Direct asset upload to Google bucket (complete upload link)
 
@@ -1229,7 +1229,7 @@ Google bucket upload link
 
 <br>
 
-<a name="direct-asset-thumbnail-upload-to-google-bucket-get-upload-link-"></a>
+<a name="direct-asset-thumbnail-upload-to-google-bucket-get-upload-link"></a>
 
 ### Direct asset thumbnail upload to Google bucket (get upload link)
 
@@ -1258,7 +1258,7 @@ Google bucket upload link
 
 <br>
 
-<a name="direct-asset-thumbnail-upload-to-google-bucket-complete-upload-link-"></a>
+<a name="direct-asset-thumbnail-upload-to-google-bucket-complete-upload-link"></a>
 
 ### Direct asset thumbnail upload to Google bucket (complete upload link)
 
@@ -1526,7 +1526,7 @@ Google bucket upload link
 
 <br>
 
-<a name="list-prop-assets-websocket-"></a>
+<a name="list-prop-assets-websocket"></a>
 
 ### List prop assets (websocket)
 
@@ -1567,7 +1567,7 @@ Google bucket upload link
 
 <br>
 
-<a name="list-style-assets-websocket-"></a>
+<a name="list-style-assets-websocket"></a>
 
 ### List style assets (websocket)
 
@@ -1605,7 +1605,7 @@ Google bucket upload link
 
 <br>
 
-<a name="list-environment-assets-websocket-"></a>
+<a name="list-environment-assets-websocket"></a>
 
 ### List environment assets (websocket)
 

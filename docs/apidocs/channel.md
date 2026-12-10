@@ -10,7 +10,7 @@ Channel API handles textchat conversations between users.
 
 | Endpoint | Method | Description |
 |-----|-----|-----|
-| [/api/v0/channel/listMessages/{channelId}](#list-channel-messages-web-request-) | webRequest | List channel messages (web request) |
+| [/api/v0/channel/listMessages/{channelId}](#list-channel-messages-web-request) | webRequest | List channel messages (web request) |
 | [channel:getDirectChannel](#get-direct-channel) | websocket | Get direct channel |
 | [channel:getChannelForRoom](#get-channel-for-room) | websocket | Get channel for room |
 | [channel:getChannelForProp](#get-channel-for-prop) | websocket | Get channel for prop |
@@ -86,7 +86,7 @@ Channel API handles textchat conversations between users.
 
 <br>
 
-<a name="list-channel-messages-web-request-"></a>
+<a name="list-channel-messages-web-request"></a>
 
 ### List channel messages (web request)
 

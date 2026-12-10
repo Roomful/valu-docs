@@ -14,8 +14,8 @@ Environments available in all networks.
 
 | Endpoint | Method | Description |
 |-----|-----|-----|
-| [/api/v0/asset/upload/environment/link](#direct-environment-resource-upload-to-google-bucket-get-upload-link-) | webRequest | Direct environment resource upload to Google bucket (get upload link) |
-| [/api/v0/asset/upload/environment/link/complete](#direct-environment-resource-upload-to-google-bucket-complete-upload-link-) | webRequest | Direct environment resource upload to Google bucket (complete upload link) |
+| [/api/v0/asset/upload/environment/link](#direct-environment-resource-upload-to-google-bucket-get-upload-link) | webRequest | Direct environment resource upload to Google bucket (get upload link) |
+| [/api/v0/asset/upload/environment/link/complete](#direct-environment-resource-upload-to-google-bucket-complete-upload-link) | webRequest | Direct environment resource upload to Google bucket (complete upload link) |
 | [/api/v0/asset/environment/{id}](#get-environment-resource-data) | webRequest | Get environment resource data |
 | [/api/v0/asset/environment/url/{id}](#get-environment-resource-url) | webRequest | Get environment resource url |
 | [/api/v0/asset/environment/thumbnail/{size}/{id}](#get-environment-thumbnail-data) | webRequest | Get environment thumbnail data |
@@ -29,7 +29,7 @@ Environments available in all networks.
 
 <br>
 
-<a name="direct-environment-resource-upload-to-google-bucket-get-upload-link-"></a>
+<a name="direct-environment-resource-upload-to-google-bucket-get-upload-link"></a>
 
 ### Direct environment resource upload to Google bucket (get upload link)
 
@@ -66,7 +66,7 @@ Google bucket upload link
 
 <br>
 
-<a name="direct-environment-resource-upload-to-google-bucket-complete-upload-link-"></a>
+<a name="direct-environment-resource-upload-to-google-bucket-complete-upload-link"></a>
 
 ### Direct environment resource upload to Google bucket (complete upload link)
 

@@ -14,22 +14,22 @@
 | [/api/v0/asset/updateSkin](#update-asset-skin) | webRequest | Update asset skin |
 | [/api/v0/asset/listSkins](#list-asset-skins) | webRequest | List asset skins |
 | [/api/v0/asset/deleteSkin](#delete-asset-skin) | webRequest | Delete asset skin |
-| [/api/v0/asset/skin/upload/link](#direct-asset-skin-upload-to-google-bucket-get-upload-link-) | webRequest | Direct asset skin upload to Google bucket (get upload link) |
-| [/api/v0/asset/skin/upload/link/complete](#direct-asset-skin-upload-to-google-bucket-complete-upload-link-) | webRequest | Direct asset skin upload to Google bucket (complete upload link) |
+| [/api/v0/asset/skin/upload/link](#direct-asset-skin-upload-to-google-bucket-get-upload-link) | webRequest | Direct asset skin upload to Google bucket (get upload link) |
+| [/api/v0/asset/skin/upload/link/complete](#direct-asset-skin-upload-to-google-bucket-complete-upload-link) | webRequest | Direct asset skin upload to Google bucket (complete upload link) |
 | [/api/v0/asset/{assetId}/skin/{skinId}/platform/{platform}](#get-asset-skin-resource-data-for-platform) | webRequest | Get asset skin resource data for platform |
 | [/api/v0/asset/{assetId}/skin/{skinId}/platform/{platform}/patch/{patchVersion}](#get-asset-skin-resource-data-for-platform-per-patch-version) | webRequest | Get asset skin resource data for platform per patch version |
 | [/api/v0/asset/{assetId}/skin/url/{skinId}/platform/{platform}](#get-asset-skin-resource-url-for-platform) | webRequest | Get asset skin resource url for platform |
 | [/api/v0/asset/{assetId}/skin/url/{skinId}/platform/{platform}/patch/{patchVersion}](#get-asset-skin-resource-url-for-platform-per-patch-version) | webRequest | Get asset skin resource url for platform per patch version |
-| [/api/v0/asset/upload/variant/thumbnail/link](#direct-asset-variant-thumbnail-upload-to-google-bucket-get-upload-link-) | webRequest | Direct asset variant thumbnail upload to Google bucket (get upload link) |
-| [/api/v0/asset/upload/variant/thumbnail/link/complete](#direct-asset-variant-thumbnail-upload-to-google-bucket-complete-upload-link-) | webRequest | Direct asset variant thumbnail upload to Google bucket (complete upload link) |
-| [/api/v0/asset/upload/skin/thumbnail/link](#direct-asset-skin-thumbnail-upload-to-google-bucket-get-upload-link-) | webRequest | Direct asset skin thumbnail upload to Google bucket (get upload link) |
-| [/api/v0/asset/upload/skin/thumbnail/link/complete](#direct-asset-skin-thumbnail-upload-to-google-bucket-complete-upload-link-) | webRequest | Direct asset skin thumbnail upload to Google bucket (complete upload link) |
+| [/api/v0/asset/upload/variant/thumbnail/link](#direct-asset-variant-thumbnail-upload-to-google-bucket-get-upload-link) | webRequest | Direct asset variant thumbnail upload to Google bucket (get upload link) |
+| [/api/v0/asset/upload/variant/thumbnail/link/complete](#direct-asset-variant-thumbnail-upload-to-google-bucket-complete-upload-link) | webRequest | Direct asset variant thumbnail upload to Google bucket (complete upload link) |
+| [/api/v0/asset/upload/skin/thumbnail/link](#direct-asset-skin-thumbnail-upload-to-google-bucket-get-upload-link) | webRequest | Direct asset skin thumbnail upload to Google bucket (get upload link) |
+| [/api/v0/asset/upload/skin/thumbnail/link/complete](#direct-asset-skin-thumbnail-upload-to-google-bucket-complete-upload-link) | webRequest | Direct asset skin thumbnail upload to Google bucket (complete upload link) |
 | [/api/v0/asset/skin/setOriginal](#set-asset-skin-original-resource) | webRequest | Set asset skin original resource |
 | [/api/v0/asset/skin/original/{assetId}/{skinId}](#get-asset-skin-original-data) | webRequest | Get asset skin original data |
 | [/api/v0/asset/skin/original/url/{assetId}/{skinId}](#get-asset-skin-original-url) | webRequest | Get asset skin original url |
-| [asset:listVariants](#list-asset-variants-runtime-) | websocket | List asset variants (runtime) |
-| [asset:listSkins](#list-asset-skins-runtime-) | websocket | List asset skins (runtime) |
-| [asset:listAssetVariantsAndSkins](#list-asset-variants-and-skins-runtime-) | websocket | List asset variants and skins (runtime) |
+| [asset:listVariants](#list-asset-variants-runtime) | websocket | List asset variants (runtime) |
+| [asset:listSkins](#list-asset-skins-runtime) | websocket | List asset skins (runtime) |
+| [asset:listAssetVariantsAndSkins](#list-asset-variants-and-skins-runtime) | websocket | List asset variants and skins (runtime) |
 
 <br>
 
@@ -347,7 +347,7 @@
 
 <br>
 
-<a name="direct-asset-skin-upload-to-google-bucket-get-upload-link-"></a>
+<a name="direct-asset-skin-upload-to-google-bucket-get-upload-link"></a>
 
 ### Direct asset skin upload to Google bucket (get upload link)
 
@@ -385,7 +385,7 @@ Google bucket upload link
 
 <br>
 
-<a name="direct-asset-skin-upload-to-google-bucket-complete-upload-link-"></a>
+<a name="direct-asset-skin-upload-to-google-bucket-complete-upload-link"></a>
 
 ### Direct asset skin upload to Google bucket (complete upload link)
 
@@ -501,7 +501,7 @@ Resource data
 
 <br>
 
-<a name="direct-asset-variant-thumbnail-upload-to-google-bucket-get-upload-link-"></a>
+<a name="direct-asset-variant-thumbnail-upload-to-google-bucket-get-upload-link"></a>
 
 ### Direct asset variant thumbnail upload to Google bucket (get upload link)
 
@@ -528,7 +528,7 @@ Google bucket upload link
 
 <br>
 
-<a name="direct-asset-variant-thumbnail-upload-to-google-bucket-complete-upload-link-"></a>
+<a name="direct-asset-variant-thumbnail-upload-to-google-bucket-complete-upload-link"></a>
 
 ### Direct asset variant thumbnail upload to Google bucket (complete upload link)
 
@@ -553,7 +553,7 @@ Google bucket upload link
 
 <br>
 
-<a name="direct-asset-skin-thumbnail-upload-to-google-bucket-get-upload-link-"></a>
+<a name="direct-asset-skin-thumbnail-upload-to-google-bucket-get-upload-link"></a>
 
 ### Direct asset skin thumbnail upload to Google bucket (get upload link)
 
@@ -580,7 +580,7 @@ Google bucket upload link
 
 <br>
 
-<a name="direct-asset-skin-thumbnail-upload-to-google-bucket-complete-upload-link-"></a>
+<a name="direct-asset-skin-thumbnail-upload-to-google-bucket-complete-upload-link"></a>
 
 ### Direct asset skin thumbnail upload to Google bucket (complete upload link)
 
@@ -677,7 +677,7 @@ Google bucket upload link
 
 <br>
 
-<a name="list-asset-variants-runtime-"></a>
+<a name="list-asset-variants-runtime"></a>
 
 ### List asset variants (runtime)
 
@@ -720,7 +720,7 @@ Google bucket upload link
 
 <br>
 
-<a name="list-asset-skins-runtime-"></a>
+<a name="list-asset-skins-runtime"></a>
 
 ### List asset skins (runtime)
 
@@ -753,7 +753,7 @@ Google bucket upload link
 
 <br>
 
-<a name="list-asset-variants-and-skins-runtime-"></a>
+<a name="list-asset-variants-and-skins-runtime"></a>
 
 ### List asset variants and skins (runtime)
 

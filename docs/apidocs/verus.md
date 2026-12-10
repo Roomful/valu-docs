@@ -11,22 +11,22 @@
 | [/verus/signDisclaimer/checkChallenge](#check-verus-challenge-for-sign-disclaimer) | webRequest | Check Verus challenge for sign disclaimer |
 | [/verus/purchaseContent](#purchase-content-with-verus) | webRequest | Purchase content with Verus |
 | [/verus/purchaseContent/checkChallenge](#check-verus-challenge-for-purchase-content) | webRequest | Check Verus challenge for purchase content |
-| [/verus/verusIdLoginResponse](#proxy-response-from-verus-to-crypto-server-) | webRequest | Proxy response from Verus to crypto server. |
-| [/verus/verusIdLoginResponseTestnet](#proxy-response-from-verus-to-crypto-server-testnet-) | webRequest | Proxy response from Verus to crypto server (Testnet). |
-| [/verus/getChallengeDeeplink](#get-verus-deeplink-by-challenge-id-) | webRequest | Get Verus deeplink by challenge id. |
-| [/verus/signMessageByUserResponse](#proxy-response-from-verus-to-crypto-server-) | webRequest | Proxy response from Verus to crypto server. |
-| [/verus/claimsSendResponse](#proxy-response-from-verus-to-crypto-server-) | webRequest | Proxy response from Verus to crypto server. |
-| [/verus/claimsSendResponseTestnet](#proxy-response-from-verus-to-crypto-server-testnet-) | webRequest | Proxy response from Verus to crypto server (Testnet). |
-| [/verus/createAndSignEndorsementResponse](#proxy-response-from-verus-to-crypto-server-) | webRequest | Proxy response from Verus to crypto server. |
-| [/verus/createAndSignEndorsementResponseTestnet](#proxy-response-from-verus-to-crypto-server-testnet-) | webRequest | Proxy response from Verus to crypto server (Testnet). |
-| [/verus/getClaimsData](#api-returns-claims-data-that-should-be-saved-by-verus-wallet-using-one-time-token-) | webRequest | Api returns claims data that should be saved by Verus wallet (using one time token). |
-| [/verus/getClaimsData/{challengeId}](#api-returns-claims-data-that-should-be-saved-by-verus-wallet-using-challengeid-) | webRequest | Api returns claims data that should be saved by Verus wallet (using challengeId). |
-| [/verus/getAttestationResponse](#proxy-response-from-verus-to-crypto-server-) | webRequest | Proxy response from Verus to crypto server. |
-| [/verus/getAttestationProofsResponse](#proxy-response-from-verus-to-crypto-server-) | webRequest | Proxy response from Verus to crypto server. |
-| [/verus/timelockResponse](#proxy-response-from-verus-to-crypto-server-) | webRequest | Proxy response from Verus to crypto server. |
-| [/verus/revokeResponse](#proxy-response-from-verus-to-crypto-server-) | webRequest | Proxy response from Verus to crypto server. |
-| [/verus/recoverResponse](#proxy-response-from-verus-to-crypto-server-) | webRequest | Proxy response from Verus to crypto server. |
-| [/agreement/{agreementType}?...queryParameters](#show-agreement-page-) | webRequest | Show agreement page. |
+| [/verus/verusIdLoginResponse](#proxy-response-from-verus-to-crypto-server) | webRequest | Proxy response from Verus to crypto server. |
+| [/verus/verusIdLoginResponseTestnet](#proxy-response-from-verus-to-crypto-server-testnet) | webRequest | Proxy response from Verus to crypto server (Testnet). |
+| [/verus/getChallengeDeeplink](#get-verus-deeplink-by-challenge-id) | webRequest | Get Verus deeplink by challenge id. |
+| [/verus/signMessageByUserResponse](#proxy-response-from-verus-to-crypto-server) | webRequest | Proxy response from Verus to crypto server. |
+| [/verus/claimsSendResponse](#proxy-response-from-verus-to-crypto-server) | webRequest | Proxy response from Verus to crypto server. |
+| [/verus/claimsSendResponseTestnet](#proxy-response-from-verus-to-crypto-server-testnet) | webRequest | Proxy response from Verus to crypto server (Testnet). |
+| [/verus/createAndSignEndorsementResponse](#proxy-response-from-verus-to-crypto-server) | webRequest | Proxy response from Verus to crypto server. |
+| [/verus/createAndSignEndorsementResponseTestnet](#proxy-response-from-verus-to-crypto-server-testnet) | webRequest | Proxy response from Verus to crypto server (Testnet). |
+| [/verus/getClaimsData](#api-returns-claims-data-that-should-be-saved-by-verus-wallet-using-one-time-token) | webRequest | Api returns claims data that should be saved by Verus wallet (using one time token). |
+| [/verus/getClaimsData/{challengeId}](#api-returns-claims-data-that-should-be-saved-by-verus-wallet-using-challengeid) | webRequest | Api returns claims data that should be saved by Verus wallet (using challengeId). |
+| [/verus/getAttestationResponse](#proxy-response-from-verus-to-crypto-server) | webRequest | Proxy response from Verus to crypto server. |
+| [/verus/getAttestationProofsResponse](#proxy-response-from-verus-to-crypto-server) | webRequest | Proxy response from Verus to crypto server. |
+| [/verus/timelockResponse](#proxy-response-from-verus-to-crypto-server) | webRequest | Proxy response from Verus to crypto server. |
+| [/verus/revokeResponse](#proxy-response-from-verus-to-crypto-server) | webRequest | Proxy response from Verus to crypto server. |
+| [/verus/recoverResponse](#proxy-response-from-verus-to-crypto-server) | webRequest | Proxy response from Verus to crypto server. |
+| [/agreement/{agreementType}?...queryParameters](#show-agreement-page) | webRequest | Show agreement page. |
 | [verus:getScopedRootKey](#get-scoped-root-key-from-verus-wallet) | websocket | Get scoped root key from Verus wallet |
 | [verus:createAlbum](#create-album-using-verus) | websocket | Create album using Verus |
 | [verus:listAlbumForSale](#list-album-for-sale-using-verus) | websocket | List album for sale using Verus |
@@ -391,7 +391,7 @@
 
 <br>
 
-<a name="proxy-response-from-verus-to-crypto-server-"></a>
+<a name="proxy-response-from-verus-to-crypto-server"></a>
 
 ### Proxy response from Verus to crypto server.
 
@@ -413,7 +413,7 @@ JSON body
 
 <br>
 
-<a name="proxy-response-from-verus-to-crypto-server-testnet-"></a>
+<a name="proxy-response-from-verus-to-crypto-server-testnet"></a>
 
 ### Proxy response from Verus to crypto server (Testnet).
 
@@ -435,7 +435,7 @@ JSON body
 
 <br>
 
-<a name="get-verus-deeplink-by-challenge-id-"></a>
+<a name="get-verus-deeplink-by-challenge-id"></a>
 
 ### Get Verus deeplink by challenge id.
 
@@ -461,7 +461,7 @@ JSON body
 
 <br>
 
-<a name="proxy-response-from-verus-to-crypto-server-"></a>
+<a name="proxy-response-from-verus-to-crypto-server"></a>
 
 ### Proxy response from Verus to crypto server.
 
@@ -483,7 +483,7 @@ JSON body
 
 <br>
 
-<a name="proxy-response-from-verus-to-crypto-server-"></a>
+<a name="proxy-response-from-verus-to-crypto-server"></a>
 
 ### Proxy response from Verus to crypto server.
 
@@ -505,7 +505,7 @@ JSON body
 
 <br>
 
-<a name="proxy-response-from-verus-to-crypto-server-testnet-"></a>
+<a name="proxy-response-from-verus-to-crypto-server-testnet"></a>
 
 ### Proxy response from Verus to crypto server (Testnet).
 
@@ -527,7 +527,7 @@ JSON body
 
 <br>
 
-<a name="proxy-response-from-verus-to-crypto-server-"></a>
+<a name="proxy-response-from-verus-to-crypto-server"></a>
 
 ### Proxy response from Verus to crypto server.
 
@@ -551,7 +551,7 @@ application/octet-stream body (serialized GenericResponse)
 
 <br>
 
-<a name="proxy-response-from-verus-to-crypto-server-testnet-"></a>
+<a name="proxy-response-from-verus-to-crypto-server-testnet"></a>
 
 ### Proxy response from Verus to crypto server (Testnet).
 
@@ -575,7 +575,7 @@ application/octet-stream body (serialized GenericResponse)
 
 <br>
 
-<a name="api-returns-claims-data-that-should-be-saved-by-verus-wallet-using-one-time-token-"></a>
+<a name="api-returns-claims-data-that-should-be-saved-by-verus-wallet-using-one-time-token"></a>
 
 ### Api returns claims data that should be saved by Verus wallet (using one time token).
 
@@ -601,7 +601,7 @@ JSON body
 
 <br>
 
-<a name="api-returns-claims-data-that-should-be-saved-by-verus-wallet-using-challengeid-"></a>
+<a name="api-returns-claims-data-that-should-be-saved-by-verus-wallet-using-challengeid"></a>
 
 ### Api returns claims data that should be saved by Verus wallet (using challengeId).
 
@@ -623,7 +623,7 @@ JSON body
 
 <br>
 
-<a name="proxy-response-from-verus-to-crypto-server-"></a>
+<a name="proxy-response-from-verus-to-crypto-server"></a>
 
 ### Proxy response from Verus to crypto server.
 
@@ -645,7 +645,7 @@ JSON body
 
 <br>
 
-<a name="proxy-response-from-verus-to-crypto-server-"></a>
+<a name="proxy-response-from-verus-to-crypto-server"></a>
 
 ### Proxy response from Verus to crypto server.
 
@@ -667,7 +667,7 @@ JSON body
 
 <br>
 
-<a name="proxy-response-from-verus-to-crypto-server-"></a>
+<a name="proxy-response-from-verus-to-crypto-server"></a>
 
 ### Proxy response from Verus to crypto server.
 
@@ -689,7 +689,7 @@ JSON body
 
 <br>
 
-<a name="proxy-response-from-verus-to-crypto-server-"></a>
+<a name="proxy-response-from-verus-to-crypto-server"></a>
 
 ### Proxy response from Verus to crypto server.
 
@@ -711,7 +711,7 @@ JSON body
 
 <br>
 
-<a name="proxy-response-from-verus-to-crypto-server-"></a>
+<a name="proxy-response-from-verus-to-crypto-server"></a>
 
 ### Proxy response from Verus to crypto server.
 
@@ -733,7 +733,7 @@ JSON body
 
 <br>
 
-<a name="show-agreement-page-"></a>
+<a name="show-agreement-page"></a>
 
 ### Show agreement page.
 
