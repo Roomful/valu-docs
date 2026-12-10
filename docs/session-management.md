@@ -159,6 +159,22 @@ Cache the latest `DPoP-Nonce` response header and put it into next proofs.
 | `401`, `WWW-Authenticate: DPoP error="invalid_dpop_proof"` | Proof is missing, invalid, replayed, or signed by another key | Check device clock and `htu`; if the key is lost, log in again |
 | `503` | Server can't verify proof uniqueness | Retry later with a new proof |
 
+**Refresh the nonce before every WebSocket upgrade.** A nonce is valid for at least 5 minutes after it
+is issued (at most 10). New nonces come only in HTTP response headers, and most WebSocket clients don't expose
+the response of a rejected upgrade: browsers never do, and many native socket.io / WebSocket libraries report only
+a generic connection error. Such a rejected upgrade (`use_dpop_nonce`) fails without status or headers, and retries
+with the same nonce fail the same way. A socket-only client (no REST calls) keeps a stale nonce, so its next upgrade
+(reconnect, network switch, app or tab resume) fails until some REST call brings a new one.
+This applies to every client, web and native, unless its socket library gives access to the status and headers
+of a rejected upgrade.
+
+* Store the time the nonce was received together with the nonce.
+* Before every WebSocket upgrade (first connect, connect after `network:switch`, socket.io automatic reconnects
+  in `reconnect_attempt`, manual reconnects): if the nonce is missing or older than 4 minutes, make one REST
+  request with a proof (e.g. `GET /api/v1/auth/check`) and wait for it; on `use_dpop_nonce` retry it once
+  with the new nonce. Then sign the upgrade proof with the fresh nonce.
+* If an upgrade fails without HTTP status, refresh the nonce over REST before the next attempt.
+
 ---
 
 ### Login flows
