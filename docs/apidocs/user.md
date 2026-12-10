@@ -10,7 +10,10 @@
 | [/api/v0/rpc/user.pluginPermissions](#plugin-permissions) | jsonRpc | Plugin permissions |
 | [/api/v0/rpc/user.setSocketRoute](#set-socket-route) | jsonRpc | Set socket route |
 | [user:editProfile](#edit-user-profile) | websocket | Edit user profile |
-| [user:changeEmail](#change-user-email) | websocket | Change user email |
+| ~~[user:changeEmail](#change-user-email)~~ | websocket | Change user email |
+| [user:sendEmailCode](#send-user-email-code) | websocket | Send user email code |
+| [user:setEmail](#set-user-email) | websocket | Set user email |
+| [user:confirmAccount](#confirm-account) | websocket | Confirm account |
 | [user:changePhone](#change-user-phone) | websocket | Change user phone |
 | [user:changePassword](#change-user-password) | websocket | Change user password |
 | [user:changeAvatar](#change-user-avatar) | websocket | Change user avatar |
@@ -248,6 +251,10 @@ X-Network-Id: networkId
 
 **Endpoint:** user:changeEmail
 
+**<span color="red">DEPRECATED</span>** 
+
+**Description:** Deprecated: email is set without confirmation of its ownership, use user:sendEmailCode and user:setEmail. Changes email of the user, new email is not verified (verification link is sent to it). If server requires email verification, user without email (i.e. authorized by Verus) gets error 1056: such user should set verified email by user:sendEmailCode and user:setEmail.
+
 **Request:** 
 
 <pre>
@@ -263,6 +270,107 @@ X-Network-Id: networkId
 
 <pre>
 {
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="send-user-email-code"></a>
+
+### Send user email code
+
+**Method:** websocket
+
+**Endpoint:** user:sendEmailCode
+
+**Description:** Sends verification code to the email, that user wants to set to his account (see user:setEmail). Email must not belong to another user (even if it is not verified). Code lasts for 20 minutes, it could be requested again not earlier than in 20 seconds.
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "email": string
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="set-user-email"></a>
+
+### Set user email
+
+**Method:** websocket
+
+**Endpoint:** user:setEmail
+
+**Description:** Sets verified email of user account: adds email (i.e. for user authorized by Verus, who has no email yet), replaces current email, or verifies current unverified email. Ownership of email is confirmed by verification code (see user:sendEmailCode) or verification token. If user info has ```confirmMethods```, account must be confirmed first by user:confirmAccount (protection from account takeover by somebody with temporary access to user session): error 1057 is returned if confirmation token is not provided, error 1058 if it is invalid or expired. Confirmation token is consumed on success: failed request (i.e. invalid code) could be repeated with the same token. Email must not belong to another user (even if it is not verified). Pending invitations sent to the email are transferred to the user.
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "email": string
+        "verificationCode": string <span color="#1b1ef7"> // Code sent to the email by user:sendEmailCode</span>
+        "verificationToken": string <span color="#1b1ef7"> // Email verification token (i.e. from email invitation), alternative to verificationCode</span>
+        "confirmationToken": string <span color="#1b1ef7"> // Account confirmation token (see user:confirmAccount), required if user info has confirmMethods</span>
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="confirm-account"></a>
+
+### Confirm account
+
+**Method:** websocket
+
+**Endpoint:** user:confirmAccount
+
+**Description:** Confirms that user session is used by account owner (re-authentication) before sensitive account changes (i.e. user:setEmail). Available methods are listed in ```confirmMethods``` of user info: if the list is empty, confirmation is not required. Returns single-use token, bound to current session, that lasts for 5 minutes. Error 1006 is returned if password is invalid (5 attempts are allowed within 2 minutes). Social methods (```verus```, ```google```, ```apple```) require authorization with social account linked to the user, so they are confirmed by separate requests, which return the same token: socket ```auth:verusConfirmAccount```, ```/api/v1/auth/confirm/openid-connect/{providerId}``` and ```/api/v1/auth/confirm/apple``` (native Apple authorization on iOS).
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "method": string <span color="#1b1ef7"> // Confirmation method: password (social methods are confirmed by web requests, see description)</span>
+        "password": string <span color="#1b1ef7"> // Current password of user (for password method)</span>
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "confirmationToken": string <span color="#1b1ef7"> // Single-use token, required for sensitive account changes</span>
+        "expiresIn": int <span color="#1b1ef7"> // Token lifetime in seconds</span>
+    }
     "error": { "status": bool, "code": int, "message": string }
 }
 </pre>
@@ -306,13 +414,16 @@ X-Network-Id: networkId
 
 **Endpoint:** user:changePassword
 
+**Description:** Changes user password: current password must be provided. User without password (i.e. authorized by Verus or social network) sets the first password: if user info has ```confirmMethods```, account must be confirmed first by user:confirmAccount (error 1057 is returned if confirmation token is not provided, error 1058 if it is invalid or expired).
+
 **Request:** 
 
 <pre>
 {
     "data": {
-        "password": string
+        "password": string <span color="#1b1ef7"> // Current password, empty if user has no password yet</span>
         "newPassword": string
+        "confirmationToken": string <span color="#1b1ef7"> // Account confirmation token (see user:confirmAccount), required to set the first password of user without password, if user info has confirmMethods</span>
     }
     "event": { "id": string, "date": timestamp }
 }

@@ -19,6 +19,7 @@
 | [/jsonRpc/network.listUserNetworks](#list-user-networks) | jsonRpc | List user networks |
 | [/jsonRpc/network.activateNetwork](#activate-network) | jsonRpc | Activate network |
 | [/jsonRpc/network.disableNetwork](#disable-network) | jsonRpc | Disable network |
+| [/jsonRpc/network.setNetworkName](#set-network-name) | jsonRpc | Set network name |
 | [/jsonRpc/network.setNetworkThumbnail](#set-network-thumbnail) | jsonRpc | Set network thumbnail |
 | [/jsonRpc/network.setNetworkSettings](#set-network-settings) | jsonRpc | Set network settings |
 | [/jsonRpc/network.setNetworkPluginSettings](#set-network-plugin-settings) | jsonRpc | Set network plugin settings |
@@ -607,6 +608,42 @@ all
 <pre>
 {
     "networkId": string
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "network": { <a href="#network-private">network private structure</a> }
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="set-network-name"></a>
+
+### Set network name
+
+**Method:** jsonRpc
+
+**HTTP Method:** POST
+
+**Path:** /jsonRpc/network.setNetworkName
+
+**Permissions:** 
+
+network.manage /networkId
+
+**Request:** 
+
+<pre>
+{
+    "networkId": string
+    "fullName": string <span color="#1b1ef7"> // new display name of network, required (1-100 characters, no control characters)</span>
 }
 </pre>
 

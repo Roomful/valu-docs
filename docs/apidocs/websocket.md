@@ -121,6 +121,7 @@
             "followersCount": int
             "email": string
             "emailVerified": bool
+            "confirmMethods": [ string ] <span color="#1b1ef7"> // methods to confirm account before sensitive changes (see user:confirmAccount), empty if confirmation is not required</span>
             "phoneNumber": string
             "permissions": {
                 "admin": bool
@@ -298,6 +299,7 @@
             "followersCount": int
             "email": string
             "emailVerified": bool
+            "confirmMethods": [ string ] <span color="#1b1ef7"> // methods to confirm account before sensitive changes (see user:confirmAccount), empty if confirmation is not required</span>
             "phoneNumber": string
             "permissions": {
                 "admin": bool

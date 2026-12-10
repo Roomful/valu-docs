@@ -76,6 +76,9 @@
 | [resource:createDirectory](#create-directory) | websocket | Create directory |
 | [resource:listParentDirectories](#list-parent-directories) | websocket | List parent directories |
 | [resource:getStreamSources](#get-stream-sources) | websocket | Get stream sources |
+| [resource:createShareToken](#create-resource-share-token) | websocket | Create resource share token |
+| [resource:listShareTokens](#list-resource-share-tokens) | websocket | List resource share tokens |
+| [resource:revokeShareToken](#revoke-resource-share-token) | websocket | Revoke resource share token |
 | ~~[sortingTable:addResources](#on-resources-added-to-user-sorting-table-event)~~ | websocketEvent | On resources added to user sorting table event |
 | ~~[sortingTable:deleteResources](#on-resources-deleted-from-user-sorting-table-event)~~ | websocketEvent | On resources deleted from user sorting table event |
 | ~~[resource:addedToUploadSession](#on-resources-added-to-upload-session-event)~~ | websocketEvent | On resources added to upload session event |
@@ -183,6 +186,10 @@
 
 **Path:** /api/v0/resource/metadata/{id}
 
+**Parameters:** 
+
+shareToken: optional resource share token (see resource:createShareToken)
+
 **Request:** 
 
 <pre>
@@ -214,6 +221,8 @@ Url parameter "response-content-disposition" sets Content-Disposition header in 
 
 **Parameters:** 
 
+shareToken: optional resource share token (see resource:createShareToken)
+
 response-content-disposition: string
 
 **Request:** 
@@ -244,6 +253,8 @@ Url parameter "response-content-disposition" sets Content-Disposition header in 
 
 **Parameters:** 
 
+shareToken: optional resource share token (see resource:createShareToken)
+
 response-content-disposition: string
 
 **Request:** 
@@ -269,6 +280,10 @@ Resource data
 **Path:** /api/v0/resource/proxy/{id}
 
 **Description:** Endpoint serves resource without redirection.
+
+**Parameters:** 
+
+shareToken: optional resource share token (see resource:createShareToken)
 
 **Request:** 
 
@@ -320,6 +335,10 @@ Youtube resource data
 
 **Description:** Parameter {size} could be skipped (/api/v0/resource/thumbnail/{id}) in this endpoint. In case if size is not provided, default thumbnail (512) is returned.
 
+**Parameters:** 
+
+shareToken: optional resource share token (see resource:createShareToken)
+
 **Request:** 
 
 <pre>
@@ -343,6 +362,10 @@ Resource thumbnail data
 **Path:** /api/v0/resource/url/{id}
 
 **Description:** Endpoint returns Google bucket url for resources that are stored by Valuverse.
+
+**Parameters:** 
+
+shareToken: optional resource share token (see resource:createShareToken)
 
 **Request:** 
 
@@ -368,6 +391,10 @@ Direct url to resource
 
 **Description:** Endpoint returns Google bucket url for resources that are stored by Valuverse.
 
+**Parameters:** 
+
+shareToken: optional resource share token (see resource:createShareToken)
+
 **Request:** 
 
 <pre>
@@ -391,6 +418,10 @@ Direct url to resource
 **Path:** /api/v0/resource/thumbnail/url/{size}/{id}
 
 **Description:** Endpoint returns Google bucket url for resource thumbnail. The {size} parameter is optional.
+
+**Parameters:** 
+
+shareToken: optional resource share token (see resource:createShareToken)
 
 **Request:** 
 
@@ -2499,6 +2530,119 @@ Examples:
         }
         "plugin": string <span color="#1b1ef7"> // https://streamlink.github.io/plugin_matrix.html</span>
     }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="create-resource-share-token"></a>
+
+### Create resource share token
+
+**Method:** websocket
+
+**Endpoint:** resource:createShareToken
+
+**Description:** API creates a token that gives access to view a resource regardless of its belonging. Only users who can edit the resource can create share tokens. Shared resource is available via /api/v0/resource/{resourceId}?shareToken={shareToken}
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "resourceId": string
+        "expires": timestamp <span color="#1b1ef7"> // optional; timestamp when the token expires, token never expires if not set</span>
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "token": {
+            "shareToken": string
+            "resourceId": string
+            "createdBy": string <span color="#1b1ef7"> // userId of the token creator</span>
+            "created": timestamp
+            "expires": timestamp <span color="#1b1ef7"> // timestamp when the token expires; zero value means the token never expires</span>
+        }
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="list-resource-share-tokens"></a>
+
+### List resource share tokens
+
+**Method:** websocket
+
+**Endpoint:** resource:listShareTokens
+
+**Description:** API returns all share tokens of a resource. Only users who can edit the resource can list share tokens.
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "resourceId": string
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "tokens": [{
+            "shareToken": string
+            "resourceId": string
+            "createdBy": string <span color="#1b1ef7"> // userId of the token creator</span>
+            "created": timestamp
+            "expires": timestamp <span color="#1b1ef7"> // timestamp when the token expires; zero value means the token never expires</span>
+        }]
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="revoke-resource-share-token"></a>
+
+### Revoke resource share token
+
+**Method:** websocket
+
+**Endpoint:** resource:revokeShareToken
+
+**Description:** API revokes a share token, so it no longer gives access to the resource.
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "resourceId": string
+        "shareToken": string
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
     "error": { "status": bool, "code": int, "message": string }
 }
 </pre>

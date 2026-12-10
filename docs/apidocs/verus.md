@@ -535,10 +535,12 @@ JSON body
 
 **Path:** /verus/createAndSignEndorsementResponse
 
+**Description:** Body is forwarded byte-for-byte to the crypto server; it is not parsed or validated.
+
 **Request:** 
 
 <pre>
-JSON body
+application/octet-stream body (serialized GenericResponse)
 </pre>
 
 **Response:** 
@@ -557,10 +559,12 @@ JSON body
 
 **Path:** /verus/createAndSignEndorsementResponseTestnet
 
+**Description:** Body is forwarded byte-for-byte to the crypto server; it is not parsed or validated.
+
 **Request:** 
 
 <pre>
-JSON body
+application/octet-stream body (serialized GenericResponse)
 </pre>
 
 **Response:** 

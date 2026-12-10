@@ -61,6 +61,9 @@
 {
     "email": string
     "password": string
+    "verificationCode": string <span color="#1b1ef7"> // Code sent to the email by sendRegistrationCode api, verifies email of user on login</span>
+    "verificationToken": string <span color="#1b1ef7"> // Email verification token (i.e. from email invitation), verifies email of user on login</span>
+    "requireEmailVerification": bool <span color="#1b1ef7"> // if true, verified email is required as if server requires it (for client development, until server enforces it)</span>
 }
 </pre>
 

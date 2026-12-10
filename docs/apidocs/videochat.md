@@ -74,14 +74,14 @@
 | [videochat:userInvitedToVideochat](#user-invited-to-videochat-event) | websocketEvent | User invited to videochat event |
 | [videochat:shareScreenStarted](#share-screen-started-event) | websocketEvent | Share screen started event |
 | [videochat:shareScreenStopped](#share-screen-stopped-event) | websocketEvent | Share screen stopped event |
-| [videochat:muteAll](#videochat-mute-all-event) | websocketEvent | Videochat mute all event |
-| [videochat:unmuteAll](#videochat-unmute-all-event) | websocketEvent | Videochat unmute all event |
-| [videochat:removeVideoStream](#remove-videochat-video-stream-event) | websocketEvent | Remove videochat video stream event |
-| [videochat:turnOffUserOption](#videochat-turn-off-option-event) | websocketEvent | Videochat turn off option event |
-| [videochat:liveStreamStarted](#videochat-live-stream-started-event) | websocketEvent | Videochat live stream started event |
-| [videochat:liveStreamStopped](#videochat-live-stream-stopped-event) | websocketEvent | Videochat live stream stopped event |
-| [videochat:recordingStarted](#videochat-recording-started-event) | websocketEvent | Videochat recording started event |
-| [videochat:recordingStopped](#videochat-recording-stopped-event) | websocketEvent | Videochat recording stopped event |
+| [videochat:muteAll](#mute-all-event) | websocketEvent | Mute all event |
+| [videochat:unmuteAll](#unmute-all-event) | websocketEvent | Unmute all event |
+| [videochat:removeVideoStream](#remove-video-stream-event) | websocketEvent | Remove video stream event |
+| [videochat:turnOffUserOption](#turn-off-user-option-event) | websocketEvent | Turn off user option event |
+| [videochat:liveStreamStarted](#live-stream-started-event) | websocketEvent | Live stream started event |
+| [videochat:liveStreamStopped](#live-stream-stopped-event) | websocketEvent | Live stream stopped event |
+| [videochat:recordingStarted](#recording-started-event) | websocketEvent | Recording started event |
+| [videochat:recordingStopped](#recording-stopped-event) | websocketEvent | Recording stopped event |
 | [videochat:propVideochatCountChanged](#prop-videochat-count-changed-event) | websocketEvent | Prop videochat count changed event |
 | [videochat:action](#videochat-action-event) | websocketEvent | Videochat action event |
 | [videochat:customDataUpdated](#videochat-custom-data-updated-event) | websocketEvent | Videochat custom data updated event |
@@ -2933,9 +2933,9 @@ Videochat options:
 
 <br>
 
-<a name="videochat-mute-all-event"></a>
+<a name="mute-all-event"></a>
 
-### Videochat mute all event
+### Mute all event
 
 **Event:** videochat:muteAll
 
@@ -2952,9 +2952,9 @@ Videochat options:
 
 <br>
 
-<a name="videochat-unmute-all-event"></a>
+<a name="unmute-all-event"></a>
 
-### Videochat unmute all event
+### Unmute all event
 
 **Event:** videochat:unmuteAll
 
@@ -2971,9 +2971,9 @@ Videochat options:
 
 <br>
 
-<a name="remove-videochat-video-stream-event"></a>
+<a name="remove-video-stream-event"></a>
 
-### Remove videochat video stream event
+### Remove video stream event
 
 **Event:** videochat:removeVideoStream
 
@@ -2993,9 +2993,9 @@ Videochat options:
 
 <br>
 
-<a name="videochat-turn-off-option-event"></a>
+<a name="turn-off-user-option-event"></a>
 
-### Videochat turn off option event
+### Turn off user option event
 
 **Event:** videochat:turnOffUserOption
 
@@ -3013,9 +3013,9 @@ Videochat options:
 
 <br>
 
-<a name="videochat-live-stream-started-event"></a>
+<a name="live-stream-started-event"></a>
 
-### Videochat live stream started event
+### Live stream started event
 
 **Event:** videochat:liveStreamStarted
 
@@ -3032,9 +3032,9 @@ Videochat options:
 
 <br>
 
-<a name="videochat-live-stream-stopped-event"></a>
+<a name="live-stream-stopped-event"></a>
 
-### Videochat live stream stopped event
+### Live stream stopped event
 
 **Event:** videochat:liveStreamStopped
 
@@ -3051,9 +3051,9 @@ Videochat options:
 
 <br>
 
-<a name="videochat-recording-started-event"></a>
+<a name="recording-started-event"></a>
 
-### Videochat recording started event
+### Recording started event
 
 **Event:** videochat:recordingStarted
 
@@ -3070,9 +3070,9 @@ Videochat options:
 
 <br>
 
-<a name="videochat-recording-stopped-event"></a>
+<a name="recording-stopped-event"></a>
 
-### Videochat recording stopped event
+### Recording stopped event
 
 **Event:** videochat:recordingStopped
 

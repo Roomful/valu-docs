@@ -18,14 +18,18 @@
 | [/auth/link/verus/idLoginV2](#link-account-with-verus-v2-) | webRequest | Link account with Verus (v2) |
 | [/auth/link/verus/idLogin/testnet](#link-account-with-verus-testnet-) | webRequest | Link account with Verus (TESTNET) |
 | [/auth/link/verus/checkChallenge](#check-verus-challenge-for-link-account) | webRequest | Check Verus challenge for link account |
+| [/api/v1/auth/confirm/openid-connect/{providerId}](#confirm-account-using-open-id-connect-oidc-protocol) | webRequest | Confirm account using Open Id Connect (OIDC) protocol |
+| [/api/v1/auth/confirm/verus/checkChallenge](#check-verus-challenge-for-account-confirmation) | webRequest | Check Verus challenge for account confirmation |
+| [/api/v1/auth/confirm/apple](#confirm-account-using-apple-code) | webRequest | Confirm account using Apple code |
 | ~~[/auth/check](#check-if-user-is-authorized)~~ | webRequest | Check if user is authorized |
-| [/api/v1/auth/check](#check-if-user-is-authorized) | webRequest | Check if user is authorized |
+| [/api/v1/auth/check](#check-if-user-is-authorized-v1-) | webRequest | Check if user is authorized (v1) |
+| [/api/v1/auth/info](#get-auth-info) | webRequest | Get auth info |
 | ~~[/auth/requestEmailVerification](#request-email-verification)~~ | webRequest | Request email verification |
-| [/api/v1/auth/requestEmailVerification](#request-email-verification) | webRequest | Request email verification |
+| [/api/v1/auth/requestEmailVerification](#request-email-verification-v1-) | webRequest | Request email verification (v1) |
 | ~~[/auth/isEmailAvailable](#check-email-availability)~~ | webRequest | Check email availability |
-| [/api/v1/auth/isEmailAvailable](#check-email-availability) | webRequest | Check email availability |
+| [/api/v1/auth/isEmailAvailable](#check-email-availability-v1-) | webRequest | Check email availability (v1) |
 | ~~[/auth/isEmailTaken](#check-email-is-taken)~~ | webRequest | Check email is taken |
-| [/api/v1/auth/isEmailTaken](#check-email-is-taken) | webRequest | Check email is taken |
+| [/api/v1/auth/isEmailTaken](#check-email-is-taken-v1-) | webRequest | Check email is taken (v1) |
 | [/auth/getRedirectUrlForOP](#get-redirect-url-for-openid-provider-authorization) | webRequest | Get redirect url for OpenID Provider authorization |
 | [/auth/openid-connect/{providerId}](#authorize-user-using-open-id-connect-oidc-protocol) | webRequest | Authorize user using Open Id Connect (OIDC) protocol |
 | [/auth/apple](#authorize-using-apple-code) | webRequest | Authorize using Apple code |
@@ -37,20 +41,20 @@
 | [/auth/verus/idLoginResponseMobileTestnet](#send-verus-login-response-from-mobile-to-crypto-server-testnet-) | webRequest | Send Verus login response from mobile to crypto server (TESTNET) |
 | [/auth/verus/checkChallenge](#check-verus-challenge-for-authorization) | webRequest | Check Verus challenge for authorization |
 | ~~[/auth/signin](#regular-login)~~ | webRequest | Regular login |
-| [/api/v1/auth/signin](#regular-login) | webRequest | Regular login |
+| [/api/v1/auth/signin](#regular-login-v1-) | webRequest | Regular login (v1) |
 | ~~[/auth/signup](#regular-registration)~~ | webRequest | Regular registration |
-| [/api/v1/auth/signup](#regular-registration) | webRequest | Regular registration |
+| [/api/v1/auth/signup](#regular-registration-v1-) | webRequest | Regular registration (v1) |
 | [/api/v1/auth/sendRegistrationCode](#send-registration-code) | webRequest | Send registration code |
 | [/api/v1/auth/checkRegistrationCode](#check-registration-code) | webRequest | Check registration code |
 | ~~[/auth/registerByToken](#register-by-token)~~ | webRequest | Register by token |
-| [/api/v1/auth/registerByToken](#register-by-token) | webRequest | Register by token |
+| [/api/v1/auth/registerByToken](#register-by-token-v1-) | webRequest | Register by token (v1) |
 | [/auth/requestPasswordRestore](#request-password-restore) | webRequest | Request password restore |
 | ~~[/auth/sendRestorePasswordCode](#send-restore-password-code)~~ | webRequest | Send restore password code |
-| [/api/v1/auth/sendRestorePasswordCode](#send-restore-password-code) | webRequest | Send restore password code |
+| [/api/v1/auth/sendRestorePasswordCode](#send-restore-password-code-v1-) | webRequest | Send restore password code (v1) |
 | ~~[/auth/checkRestorePasswordCode](#check-restore-password-code)~~ | webRequest | Check restore password code |
-| [/api/v1/auth/checkRestorePasswordCode](#check-restore-password-code) | webRequest | Check restore password code |
+| [/api/v1/auth/checkRestorePasswordCode](#check-restore-password-code-v1-) | webRequest | Check restore password code (v1) |
 | ~~[/auth/restorePasswordByCode](#restore-password-by-code)~~ | webRequest | Restore password by code |
-| [/api/v1/auth/restorePasswordByCode](#restore-password-by-code) | webRequest | Restore password by code |
+| [/api/v1/auth/restorePasswordByCode](#restore-password-by-code-v1-) | webRequest | Restore password by code (v1) |
 | [/api/v1/auth/getOneTimeAuthToken](#get-one-time-auth-token) | webRequest | Get one time auth token |
 | [/api/v1/auth/checkOneTimeAuthToken/{token}](#check-one-time-auth-token) | webRequest | Check one time auth token |
 | [auth:verusIdLogin](#verus-id-login) | websocket | Verus ID Login |
@@ -61,11 +65,14 @@
 | [auth:verusLinkIdLoginTestnetExt](#link-verus-account-with-verus-id-login-verus-testnet-) | websocket | Link Verus account with Verus ID Login (VERUS TESTNET) |
 | [auth:verusLinkPersonaAccount](#link-valuverse-persona-using-verus-id-login) | websocket | Link Valuverse persona using Verus ID Login |
 | [auth:verusSimulateVerusIdLoginResponse](#simulate-verus-id-login-response-valuverse-testnet-) | websocket | Simulate Verus Id login response (VALUVERSE TESTNET) |
+| [auth:verusConfirmAccount](#confirm-account-with-verus-id-login) | websocket | Confirm account with Verus ID Login |
 | [auth:testChabadUniverseCredentials](#test-chabad-universe-credentials) | websocket | Test chabad universe credentials |
 | [auth:verusAuthSuccess](#verus-authorization-success-event) | websocketEvent | Verus authorization success event |
 | [auth:verusAuthError](#verus-authorization-error-event) | websocketEvent | Verus authorization error event |
 | [auth:verusLinkSuccess](#verus-link-account-success-event) | websocketEvent | Verus link account success event |
 | [auth:verusLinkError](#verus-link-account-error-event) | websocketEvent | Verus link account error event |
+| [auth:verusConfirmAccountSuccess](#verus-account-confirmation-success-event) | websocketEvent | Verus account confirmation success event |
+| [auth:verusConfirmAccountError](#verus-account-confirmation-error-event) | websocketEvent | Verus account confirmation error event |
 
 <br>
 
@@ -445,6 +452,122 @@ Redirect to provider authorization page
 
 <br>
 
+<a name="confirm-account-using-open-id-connect-oidc-protocol"></a>
+
+### Confirm account using Open Id Connect (OIDC) protocol
+
+**HTTP Method:** POST
+
+**Path:** /api/v1/auth/confirm/openid-connect/{providerId}
+
+**Description:** Confirms that user session is used by account owner (see socket user:confirmAccount), if user info has ```google``` or ```apple``` in ```confirmMethods```. Endpoint returns ```authorizationUrl``` of provider. Client opens authorization url, provider is asked to authenticate user again:
+
+* Web: in popup (provider pages can't be opened in iframe). Popup should be opened synchronously by user action (i.e. open blank popup, then set its location to authorization url), otherwise browser could block it.
+
+* Mobile: in system browser session (```ASWebAuthenticationSession``` on iOS, Custom Tabs on Android), as Google blocks authorization in embedded web views. On iOS ```prefersEphemeralWebBrowserSession``` is recommended: user has to log in to provider again.
+
+* On success provider redirects to valuverse server (redirect url of ```/auth/link/openid-connect/{providerId}``` is used), which checks that social account is linked to the user and redirects to **redirectUrl** with `confirmationToken={token}&expiresIn={seconds}` in query params. Token is single-use and bound to current session, it lasts for 5 minutes.
+
+* On failure, server redirects to **redirectUrl** with `error={error}` in query params.
+
+Available providers:
+* `google`
+* `apple`
+
+
+
+**Request:** 
+
+<pre>
+{
+    "redirectUrl": string <span color="#1b1ef7"> // Client url, which is opened after authorization: web page (i.e. sso.html) or mobile app callback (custom scheme or universal/app link)</span>
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "authorizationUrl": string <span color="#1b1ef7"> // Url of provider authorization page, client opens it (i.e. in popup)</span>
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="check-verus-challenge-for-account-confirmation"></a>
+
+### Check Verus challenge for account confirmation
+
+**HTTP Method:** POST
+
+**Path:** /api/v1/auth/confirm/verus/checkChallenge
+
+**Description:** Returns account confirmation token after socket ```auth:verusConfirmAccount```, if user has authorized with Verus identity linked to the user (error 1043 otherwise). It is used if socket, which should receive ```auth:verusConfirmAccountSuccess``` event, has been reconnected (i.e. on mobile). Request waits up to 30 seconds for Verus authorization result. Token is single-use and bound to current session: challenge must be checked by the session, which created it.
+
+**Request:** 
+
+<pre>
+{
+    "challengeId": string
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "confirmationToken": string <span color="#1b1ef7"> // Single-use token, required for sensitive account changes</span>
+        "expiresIn": int <span color="#1b1ef7"> // Token lifetime in seconds</span>
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="confirm-account-using-apple-code"></a>
+
+### Confirm account using Apple code
+
+**HTTP Method:** POST
+
+**Path:** /api/v1/auth/confirm/apple
+
+**Description:** Confirms that user session is used by account owner (see socket user:confirmAccount) by native Apple authorization (iOS), if user info has ```apple``` in ```confirmMethods```. Apple account must be linked to the user. Returns single-use token, bound to current session.
+
+**Request:** 
+
+<pre>
+{
+    "appId": string
+    "code": [ byte ]
+    "idToken": [ byte ]
+    "user": {
+        "firstName": string
+        "lastName": string
+        "email": string
+    }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "confirmationToken": string <span color="#1b1ef7"> // Single-use token, required for sensitive account changes</span>
+        "expiresIn": int <span color="#1b1ef7"> // Token lifetime in seconds</span>
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
 <a name="check-if-user-is-authorized"></a>
 
 ### Check if user is authorized
@@ -471,9 +594,9 @@ Redirect to provider authorization page
 
 <br>
 
-<a name="check-if-user-is-authorized"></a>
+<a name="check-if-user-is-authorized-v1-"></a>
 
-### Check if user is authorized
+### Check if user is authorized (v1)
 
 **HTTP Method:** GET
 
@@ -491,6 +614,37 @@ Redirect to provider authorization page
 
 <pre>
 {
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="get-auth-info"></a>
+
+### Get auth info
+
+**HTTP Method:** GET
+
+**Path:** /api/v1/auth/info
+
+**Description:** Api returns session reference, user id and network id of the current session. All fields are empty if user is not authorized.
+
+**Request:** 
+
+<pre>
+{ empty }
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "sessionRef": string <span color="#1b1ef7"> // session reference (internal session id), empty if user is not authorized</span>
+        "userId": string <span color="#1b1ef7"> // authorized user id, empty if user is not authorized</span>
+        "networkId": string <span color="#1b1ef7"> // network id of the session, empty if user is not authorized</span>
+    }
     "error": { "status": bool, "code": int, "message": string }
 }
 </pre>
@@ -525,9 +679,9 @@ Redirect to provider authorization page
 
 <br>
 
-<a name="request-email-verification"></a>
+<a name="request-email-verification-v1-"></a>
 
-### Request email verification
+### Request email verification (v1)
 
 **HTTP Method:** POST
 
@@ -581,9 +735,9 @@ Redirect to provider authorization page
 
 <br>
 
-<a name="check-email-availability"></a>
+<a name="check-email-availability-v1-"></a>
 
-### Check email availability
+### Check email availability (v1)
 
 **HTTP Method:** POST
 
@@ -638,9 +792,9 @@ Redirect to provider authorization page
 
 <br>
 
-<a name="check-email-is-taken"></a>
+<a name="check-email-is-taken-v1-"></a>
 
-### Check email is taken
+### Check email is taken (v1)
 
 **HTTP Method:** POST
 
@@ -716,7 +870,7 @@ sessionId: string
 
 If **dpop_jkt** is provided, session is bound to client key: requests with the session token must carry DPoP proof of this key.
 
-Available providers:
+If network is provided (**networkId** parameter or `X-Network` header, header has priority), user is authorized (registered) and session is created within the network. Available providers:
 * `google`
 * `facebook`
 * `apple`
@@ -1019,7 +1173,7 @@ X-Device-Id: deviceId
 
 **<span color="red">DEPRECATED</span>** 
 
-**Description:** Api returns 400 HTTP error in case of login failure.
+**Description:** Api returns 400 HTTP error in case of login failure. Email verification logic (verificationCode, verificationToken, verified email requirement) is the same as in /api/v1/auth/signin.
 
 **Headers:** 
 
@@ -1033,6 +1187,9 @@ X-Socket-Id: socketId // send anonymousAuthorized event after login (alternative
 {
     "email": string
     "password": string
+    "verificationCode": string <span color="#1b1ef7"> // Code sent to the email by sendRegistrationCode api, verifies email of user</span>
+    "verificationToken": string <span color="#1b1ef7"> // Email verification token (i.e. from verification email), verifies email of user</span>
+    "requireEmailVerification": bool <span color="#1b1ef7"> // if true, verified email is required as if server requires it (for client development, until server enforces it)</span>
 }
 </pre>
 
@@ -1050,13 +1207,37 @@ X-Socket-Id: socketId // send anonymousAuthorized event after login (alternative
 
 <br>
 
-<a name="regular-login"></a>
+<a name="regular-login-v1-"></a>
 
-### Regular login
+### Regular login (v1)
 
 **HTTP Method:** POST
 
 **Path:** /api/v1/auth/signin
+
+**Description:** Logs user in by email and password. If email of the user is not verified, it is verified on login by one of: 
+
+ * verificationCode - code sent to the email (see /api/v1/auth/sendRegistrationCode). 
+
+ * verificationToken - email verification token of the same email (i.e. from verification email). 
+
+If verificationCode or verificationToken is provided, but invalid, user is not logged in. Code and token are ignored, if email is already verified. 
+
+If neither is provided and email is not verified: 
+
+ * If server requires verified email (meta server config "requireEmailVerification"), user is not logged in. Request could simulate the requirement for client development by ```requireEmailVerification: true```. 
+
+ * Otherwise (migration period), user is logged in with unverified email (need_verification: true in response). 
+
+ * Api returns ```1008: Invalid email or password``` error in case of wrong credentials (checked before code or token). 
+
+ * Api returns ```1056: Email verification code is required``` error in case when server requires verified email, but neither verificationCode nor verificationToken provided. 
+
+ * Api returns ```1055: Invalid verification code``` error in case when verificationCode has invalid format. 
+
+ * Api returns ```1051: Verification token not found```, ```1052: Verification token is expired```, ```1053: Invalid verification token email``` or ```1054: Verification token is already used``` error in case when provided code or token is invalid. 
+
+ * Api returns ```705: Too frequent request``` error in case when user tries to log in with code more than 5 times in 2 minutes.
 
 **Headers:** 
 
@@ -1070,6 +1251,9 @@ X-Socket-Id: socketId // send anonymousAuthorized event after login (alternative
 {
     "email": string
     "password": string
+    "verificationCode": string <span color="#1b1ef7"> // Code sent to the email by sendRegistrationCode api, verifies email of user</span>
+    "verificationToken": string <span color="#1b1ef7"> // Email verification token (i.e. from verification email), verifies email of user</span>
+    "requireEmailVerification": bool <span color="#1b1ef7"> // if true, verified email is required as if server requires it (for client development, until server enforces it)</span>
 }
 </pre>
 
@@ -1118,6 +1302,7 @@ X-Network: networkId // Creates session within provided network
     "zipCode": string
     "verificationToken": string <span color="#1b1ef7"> // verification token (i.e. from email invitation), proves ownership of the email</span>
     "verificationCode": string <span color="#1b1ef7"> // registration code sent to the email, proves ownership of the email</span>
+    "requireEmailVerification": bool <span color="#1b1ef7"> // if true, verified email is required as if server requires it (for client development, until server enforces it)</span>
     "companyName": string <span color="#1b1ef7"> // name of company that user represents</span>
     "companyTitle": string <span color="#1b1ef7"> // user title in the company</span>
 }
@@ -1137,9 +1322,9 @@ X-Network: networkId // Creates session within provided network
 
 <br>
 
-<a name="regular-registration"></a>
+<a name="regular-registration-v1-"></a>
 
-### Regular registration
+### Regular registration (v1)
 
 **HTTP Method:** POST
 
@@ -1152,6 +1337,8 @@ X-Network: networkId // Creates session within provided network
  * verificationToken - email verification token of the same email (i.e. from email invitation); code step could be skipped then. 
 
 If neither is provided: user is not created. 
+
+Until server requires verified email (meta server config "requireEmailVerification"), user with unverified email is created, unless request sets ```requireEmailVerification: true``` (simulates the requirement for client development). 
 
  * Api returns ```1056: Email verification code is required``` error in case when server requires verified email, but neither verificationCode nor verificationToken provided. 
 
@@ -1177,6 +1364,7 @@ X-Network: networkId // Creates session within provided network
     "zipCode": string
     "verificationToken": string <span color="#1b1ef7"> // verification token (i.e. from email invitation), proves ownership of the email</span>
     "verificationCode": string <span color="#1b1ef7"> // registration code sent to the email, proves ownership of the email</span>
+    "requireEmailVerification": bool <span color="#1b1ef7"> // if true, verified email is required as if server requires it (for client development, until server enforces it)</span>
     "companyName": string <span color="#1b1ef7"> // name of company that user represents</span>
     "companyTitle": string <span color="#1b1ef7"> // user title in the company</span>
 }
@@ -1207,11 +1395,17 @@ X-Network: networkId // Creates session within provided network
 
 **Path:** /api/v1/auth/sendRegistrationCode
 
-**Description:** Api sends an email message with 6-digit code that confirms ownership of the email before registration. The code should be passed as verificationCode to /api/v1/auth/signup in order to register user with verified email. Registration code lives for 20 minutes and could be used only once. Repeated requests within 20 seconds are ignored. 
+**Description:** Api sends an email message with 6-digit code that confirms ownership of the email. The code should be passed as verificationCode to: 
+
+ * /api/v1/auth/signup - to register user with verified email (there is no user with such email yet). 
+
+ * /api/v1/auth/signin - to verify email of existing user with unverified email on login. 
+
+Code lives for 20 minutes and could be used only once. Repeated requests within 20 seconds are ignored. 
 
  * Api returns ```1005: Invalid email``` error in case when invalid email provided. 
 
- * Api returns ```1001: Email is already taken``` error in case when user with such email already exists.
+ * Api returns ```1001: Email is already taken``` error in case when user with such email already exists and his email is verified.
 
 **Request:** 
 
@@ -1239,7 +1433,9 @@ X-Network: networkId // Creates session within provided network
 
 **Path:** /api/v1/auth/checkRegistrationCode
 
-**Description:** Api checks if provided registration code is valid for the email. The code is not consumed by the check. 
+**Description:** Api checks if provided registration code is valid for the email (for registration or login). The code is not consumed by the check. 
+
+ * Api returns ```1001: Email is already taken``` error in case when user with such email already exists and his email is verified. 
 
  * Api returns ```705: Too frequent request``` error in case when user tries to check code more than 5 times in 2 minutes. 
 
@@ -1296,6 +1492,7 @@ X-Network: networkId // Creates session within provided network
     "zipCode": string
     "verificationToken": string <span color="#1b1ef7"> // verification token (i.e. from email invitation), proves ownership of the email</span>
     "verificationCode": string <span color="#1b1ef7"> // registration code sent to the email, proves ownership of the email</span>
+    "requireEmailVerification": bool <span color="#1b1ef7"> // if true, verified email is required as if server requires it (for client development, until server enforces it)</span>
     "companyName": string <span color="#1b1ef7"> // name of company that user represents</span>
     "companyTitle": string <span color="#1b1ef7"> // user title in the company</span>
 }
@@ -1315,9 +1512,9 @@ X-Network: networkId // Creates session within provided network
 
 <br>
 
-<a name="register-by-token"></a>
+<a name="register-by-token-v1-"></a>
 
-### Register by token
+### Register by token (v1)
 
 **HTTP Method:** POST
 
@@ -1341,6 +1538,7 @@ X-Network: networkId // Creates session within provided network
     "zipCode": string
     "verificationToken": string <span color="#1b1ef7"> // verification token (i.e. from email invitation), proves ownership of the email</span>
     "verificationCode": string <span color="#1b1ef7"> // registration code sent to the email, proves ownership of the email</span>
+    "requireEmailVerification": bool <span color="#1b1ef7"> // if true, verified email is required as if server requires it (for client development, until server enforces it)</span>
     "companyName": string <span color="#1b1ef7"> // name of company that user represents</span>
     "companyTitle": string <span color="#1b1ef7"> // user title in the company</span>
 }
@@ -1419,9 +1617,9 @@ X-Network: networkId // Creates session within provided network
 
 <br>
 
-<a name="send-restore-password-code"></a>
+<a name="send-restore-password-code-v1-"></a>
 
-### Send restore password code
+### Send restore password code (v1)
 
 **HTTP Method:** POST
 
@@ -1484,9 +1682,9 @@ X-Network: networkId // Creates session within provided network
 
 <br>
 
-<a name="check-restore-password-code"></a>
+<a name="check-restore-password-code-v1-"></a>
 
-### Check restore password code
+### Check restore password code (v1)
 
 **HTTP Method:** POST
 
@@ -1559,9 +1757,9 @@ X-Network: networkId // Creates session within provided network
 
 <br>
 
-<a name="restore-password-by-code"></a>
+<a name="restore-password-by-code-v1-"></a>
 
-### Restore password by code
+### Restore password by code (v1)
 
 **HTTP Method:** POST
 
@@ -1965,6 +2163,46 @@ map[string]{ custom structure }
 
 <br>
 
+<a name="confirm-account-with-verus-id-login"></a>
+
+### Confirm account with Verus ID Login
+
+**Method:** websocket
+
+**Endpoint:** auth:verusConfirmAccount
+
+**Description:** Confirms that user session is used by account owner (see user:confirmAccount), if user info has ```verus``` in ```confirmMethods```. Endpoint returns deeplink that should be used for Verus authorization with Verus identity linked to the user. After Verus authorization is finished, server sends ```auth:verusConfirmAccountSuccess``` (with confirmation token) or ```auth:verusConfirmAccountError``` event. If socket is reconnected meanwhile (i.e. on mobile), confirmation token could be fetched by ```/api/v1/auth/confirm/verus/checkChallenge``` (by the same session).
+
+**Request:** 
+
+<pre>
+{
+    "data": {
+        "redirectUrl": string
+        "isMobile": bool
+        "publicKey": string <span color="#1b1ef7"> // public key to securely fetch scoped root key from Verus wallet using RSA encryption</span>
+        "zAddress": string <span color="#1b1ef7"> // zAddress to securely fetch scoped root key from Verus wallet using zAddess encryption</span>
+        "encVersion": string <span color="#1b1ef7"> // encryption version, like 'verus.v0'</span>
+        "loginProvider": string <span color="#1b1ef7"> // valu/verus</span>
+    }
+    "event": { "id": string, "date": timestamp }
+}
+</pre>
+
+**Response:** 
+
+<pre>
+{
+    "data": {
+        "challengeId": string
+        "deepLink": string
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
 <a name="test-chabad-universe-credentials"></a>
 
 ### Test chabad universe credentials
@@ -2069,6 +2307,46 @@ map[string]{ custom structure }
 **Event:** auth:verusLinkError
 
 **Description:** Event is emitted in case if Verus link account fails or challengeId verification fails.
+
+**Data:** 
+
+<pre>
+{
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="verus-account-confirmation-success-event"></a>
+
+### Verus account confirmation success event
+
+**Event:** auth:verusConfirmAccountSuccess
+
+**Description:** Event is emitted after user has authorized with Verus identity linked to the user (see ```auth:verusConfirmAccount```). Confirmation token is single-use and bound to current session.
+
+**Data:** 
+
+<pre>
+{
+    "data": {
+        "confirmationToken": string <span color="#1b1ef7"> // Single-use token, required for sensitive account changes</span>
+        "expiresIn": int <span color="#1b1ef7"> // Token lifetime in seconds</span>
+    }
+    "error": { "status": bool, "code": int, "message": string }
+}
+</pre>
+
+<br>
+
+<a name="verus-account-confirmation-error-event"></a>
+
+### Verus account confirmation error event
+
+**Event:** auth:verusConfirmAccountError
+
+**Description:** Event is emitted in case if Verus authorization fails or Verus identity is not linked to the user (error 1043).
 
 **Data:** 
 
