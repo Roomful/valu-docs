@@ -27,18 +27,24 @@
             />
           </svg>
 
-          <div
+          <!-- A block the scenario passes through is a button onto its own
+               step; click it again to reach its later visits. -->
+          <button
             v-for="n in diagram.nodes"
             :key="n.id"
+            type="button"
             class="ew-node"
             :class="[`tone-${n.tone}`, `shape-${n.shape}`, nodeClass[n.id], {stop: n.stop}]"
             :style="{left: `${n.x}px`, top: `${n.y}px`, width: `${n.w}px`, height: `${n.h}px`}"
+            :disabled="!paths.onNode.has(n.id)"
+            :aria-current="n.id === step.at ? 'step' : undefined"
+            @click="jumpTo(n.id)"
           >
             <span>
               <b>{{ n.title }}</b>
               <span v-if="n.subtitle" class="ew-node-sub">{{ n.subtitle }}</span>
             </span>
-          </div>
+          </button>
 
           <div
             v-for="b in diagram.branchLabels"
@@ -67,9 +73,11 @@
     <aside class="ew-side">
       <div class="ew-pick">
         <label :for="`${screen}-scenario`">Scenario</label>
-        <select :id="`${screen}-scenario`" v-model.number="scenarioIndex" class="ew-select">
-          <option v-for="(s, n) in screen_.scenarios" :key="s.id" :value="n">{{ s.title }}</option>
-        </select>
+        <div class="ew-select-wrap">
+          <select :id="`${screen}-scenario`" v-model.number="scenarioIndex" class="ew-select">
+            <option v-for="(s, n) in screen_.scenarios" :key="s.id" :value="n">{{ s.title }}</option>
+          </select>
+        </div>
         <span class="ew-pick-sub">{{ scenario.sub }}</span>
       </div>
 
@@ -225,6 +233,17 @@ function stop() {
 function go(n) {
   stop();
   index.value = Math.max(0, Math.min(steps.value.length - 1, n));
+}
+
+/**
+ * Clicking a block the scenario visits moves the narration to that block's
+ * step. A scenario can pass the same block twice (a retry loop, a reseal), so
+ * a click lands on its next visit after the current step and wraps around.
+ */
+function jumpTo(id) {
+  const visits = steps.value.reduce((at, s, n) => (s.at === id ? [...at, n] : at), []);
+  if (!visits.length) return;
+  go(visits.find(n => n > index.value) ?? visits[0]);
 }
 
 function toggle() {
