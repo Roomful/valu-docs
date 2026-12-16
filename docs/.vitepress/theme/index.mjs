@@ -4,11 +4,13 @@ import {VPCarbon} from "vitepress-carbon";
 import AppMenu from "./AppMenu.vue";
 import Mermaid from "./Mermaid.vue";
 import ApiPlayground from "./explorer/ApiPlayground.vue";
+import EncryptionWalkthrough from "./encryption/EncryptionWalkthrough.vue";
 import FunctionPlayground from "./explorer/FunctionPlayground.vue";
 import SessionOverview from "./explorer/SessionOverview.vue";
 import {getValu} from "./explorer/valuClient.mjs";
 import "./valu.css";
 import "./explorer/explorer.css";
+import "./encryption/encryption.css";
 
 export default {
   extends: VPCarbon,
@@ -22,6 +24,7 @@ export default {
     app.component('ApiPlayground', ApiPlayground);
     app.component('FunctionPlayground', FunctionPlayground);
     app.component('SessionOverview', SessionOverview);
+    app.component('EncryptionWalkthrough', EncryptionWalkthrough);
   },
   setup() {
     const {isDark} = useData();

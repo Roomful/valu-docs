@@ -65,6 +65,7 @@ export default defineConfigWithTheme({
       {text: 'Home', link: '/'},
       {text: 'Docs', link: '/valu-overview'},
       {text: 'API', link: '/valu-api'},
+      {text: 'Encryption', link: '/encryption/', activeMatch: '/encryption/'},
       // Shown only inside Valu Social (html.valu-framed).
       {text: 'Explorer', link: '/explorer/', activeMatch: '/explorer/'}
     ],
@@ -73,9 +74,21 @@ export default defineConfigWithTheme({
       provider: 'local'
     },
 
-    // Two sidebars: the Explorer is its own section, entered from the nav (shown
-    // only inside Valu Social, where its pages run valu-api's functions).
+    // Three sidebars. The Explorer is its own section, entered from the nav
+    // (shown only inside Valu Social, where its pages run valu-api's
+    // functions); Encryption is its own section too, one walkthrough per page.
     sidebar: {
+      '/encryption/': [
+        {
+          text: 'Encryption',
+          items: [
+            {text: 'How the keys work', link: '/encryption/'},
+            {text: '1 · Seed on launch', link: '/encryption/seed-on-launch'},
+            {text: '2 · Safe Seed', link: '/encryption/safe-seed'},
+            {text: '3 · Unlocking an epoch', link: '/encryption/unlocking-an-epoch'},
+          ]
+        }
+      ],
       '/explorer/': [
         {
           text: 'Explorer',

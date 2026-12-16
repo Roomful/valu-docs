@@ -1,0 +1,2058 @@
+{
+  "version": 1,
+  "source": "Scooprot encryption explainer canvas, 2026-12-16",
+  "playback": {
+    "stepMsDefault": 1500,
+    "stepMsMin": 800,
+    "stepMsMax": 2500
+  },
+  "screens": [
+    {
+      "id": "seed-on-launch",
+      "tab": "1 · Seed on launch",
+      "title": "Launch: getting the seed",
+      "diagram": {
+        "width": 672,
+        "height": 712,
+        "nodes": [
+          {
+            "id": "start",
+            "shape": "pill",
+            "tone": "start",
+            "x": 220,
+            "y": 40,
+            "w": 224,
+            "h": 44,
+            "title": "App starts · user signed in",
+            "subtitle": null,
+            "anchor": [
+              332,
+              40
+            ],
+            "stop": false
+          },
+          {
+            "id": "q1",
+            "shape": "box",
+            "tone": "question",
+            "x": 152,
+            "y": 108,
+            "w": 360,
+            "h": 64,
+            "title": "Is a seed stored on this device?",
+            "subtitle": "Read from local storage, which differs by platform",
+            "anchor": [
+              332,
+              108
+            ],
+            "stop": false
+          },
+          {
+            "id": "mob",
+            "shape": "box",
+            "tone": "neutral",
+            "x": 16,
+            "y": 216,
+            "w": 312,
+            "h": 72,
+            "title": "Mobile app",
+            "subtitle": "Ask the native keystore over the bridge (iOS Keychain · Android keystore)",
+            "anchor": [
+              172,
+              216
+            ],
+            "stop": false
+          },
+          {
+            "id": "web",
+            "shape": "box",
+            "tone": "neutral",
+            "x": 344,
+            "y": 216,
+            "w": 312,
+            "h": 72,
+            "title": "Web browser",
+            "subtitle": "Read the device vault (encrypted record in IndexedDB)",
+            "anchor": [
+              500,
+              216
+            ],
+            "stop": false
+          },
+          {
+            "id": "found",
+            "shape": "box",
+            "tone": "question",
+            "x": 192,
+            "y": 332,
+            "w": 280,
+            "h": 48,
+            "title": "Seed found?",
+            "subtitle": null,
+            "anchor": [
+              332,
+              332
+            ],
+            "stop": false
+          },
+          {
+            "id": "use",
+            "shape": "box",
+            "tone": "works",
+            "x": 16,
+            "y": 428,
+            "w": 312,
+            "h": 72,
+            "title": "Use it as the primary key",
+            "subtitle": "Derive the keys and continue. The seed source is not asked.",
+            "anchor": [
+              172,
+              428
+            ],
+            "stop": false
+          },
+          {
+            "id": "src",
+            "shape": "box",
+            "tone": "keyAction",
+            "x": 344,
+            "y": 428,
+            "w": 312,
+            "h": 112,
+            "title": "Request the seed from the seed source",
+            "subtitle": "An abstraction. The store asks it for a seed and does not care who answers. Today: our server  Soon: an actual wallet",
+            "anchor": [
+              500,
+              428
+            ],
+            "stop": false
+          },
+          {
+            "id": "got",
+            "shape": "box",
+            "tone": "works",
+            "x": 344,
+            "y": 588,
+            "w": 152,
+            "h": 116,
+            "title": "Seed received",
+            "subtitle": "Save it locally (vault on web, native keystore on mobile too), use it as the primary key",
+            "anchor": [
+              420,
+              588
+            ],
+            "stop": false
+          },
+          {
+            "id": "none",
+            "shape": "box",
+            "tone": "stop",
+            "x": 504,
+            "y": 588,
+            "w": 152,
+            "h": 116,
+            "title": "No seed yet",
+            "subtitle": "Source hands back an onboarding step instead (today: a QR deep link to the wallet)",
+            "anchor": [
+              580,
+              588
+            ],
+            "stop": true
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "from": [
+              332,
+              84
+            ],
+            "to": [
+              332,
+              107
+            ],
+            "head": true,
+            "ariaLabel": "From App starts to Is a seed stored on this device"
+          },
+          {
+            "id": "qd",
+            "from": [
+              332,
+              172
+            ],
+            "to": [
+              332,
+              196
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "ql",
+            "from": [
+              332,
+              196
+            ],
+            "to": [
+              172,
+              196
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "qr",
+            "from": [
+              332,
+              196
+            ],
+            "to": [
+              500,
+              196
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "am",
+            "from": [
+              172,
+              196
+            ],
+            "to": [
+              172,
+              215
+            ],
+            "head": true,
+            "ariaLabel": "To Mobile app: ask the native keystore"
+          },
+          {
+            "id": "aw",
+            "from": [
+              500,
+              196
+            ],
+            "to": [
+              500,
+              215
+            ],
+            "head": true,
+            "ariaLabel": "To Web browser: read the device vault"
+          },
+          {
+            "id": "mb",
+            "from": [
+              172,
+              288
+            ],
+            "to": [
+              172,
+              308
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "mh",
+            "from": [
+              172,
+              308
+            ],
+            "to": [
+              332,
+              308
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "wb",
+            "from": [
+              500,
+              288
+            ],
+            "to": [
+              500,
+              308
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "wh",
+            "from": [
+              500,
+              308
+            ],
+            "to": [
+              332,
+              308
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "fd",
+            "from": [
+              332,
+              308
+            ],
+            "to": [
+              332,
+              331
+            ],
+            "head": true,
+            "ariaLabel": "To Seed found"
+          },
+          {
+            "id": "yd",
+            "from": [
+              332,
+              380
+            ],
+            "to": [
+              332,
+              404
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "yl",
+            "from": [
+              332,
+              404
+            ],
+            "to": [
+              172,
+              404
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "yr",
+            "from": [
+              332,
+              404
+            ],
+            "to": [
+              500,
+              404
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "yy",
+            "from": [
+              172,
+              404
+            ],
+            "to": [
+              172,
+              427
+            ],
+            "head": true,
+            "ariaLabel": "From Seed found to Use it as the primary key, if yes"
+          },
+          {
+            "id": "yn",
+            "from": [
+              500,
+              404
+            ],
+            "to": [
+              500,
+              427
+            ],
+            "head": true,
+            "ariaLabel": "From Seed found to Request the seed from the seed source, if no"
+          },
+          {
+            "id": "sd",
+            "from": [
+              500,
+              540
+            ],
+            "to": [
+              500,
+              564
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "sl",
+            "from": [
+              500,
+              564
+            ],
+            "to": [
+              420,
+              564
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "sr",
+            "from": [
+              500,
+              564
+            ],
+            "to": [
+              580,
+              564
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "sa",
+            "from": [
+              420,
+              564
+            ],
+            "to": [
+              420,
+              587
+            ],
+            "head": true,
+            "ariaLabel": "From the seed source to Seed received"
+          },
+          {
+            "id": "sn",
+            "from": [
+              580,
+              564
+            ],
+            "to": [
+              580,
+              587
+            ],
+            "head": true,
+            "ariaLabel": "From the seed source to No seed yet"
+          }
+        ],
+        "branchLabels": [
+          {
+            "id": "l1",
+            "text": "YES",
+            "x": 136,
+            "y": 408,
+            "w": 32,
+            "color": "#15803D",
+            "followsEdge": "yy"
+          },
+          {
+            "id": "l2",
+            "text": "NO",
+            "x": 512,
+            "y": 408,
+            "w": 28,
+            "color": "#B91C1C",
+            "followsEdge": "yn"
+          }
+        ]
+      },
+      "stateLabels": {
+        "SLOT": {
+          "seed": [
+            "Seed stored",
+            "ok"
+          ],
+          "empty": [
+            "Empty",
+            "na"
+          ],
+          "na": [
+            "Not in a browser",
+            "na"
+          ],
+          "notread": [
+            "Not read on mobile",
+            "na"
+          ],
+          "notasked": [
+            "Not asked",
+            "na"
+          ],
+          "has": [
+            "Has a seed for you",
+            "srv"
+          ],
+          "nothing": [
+            "No seed for you yet",
+            "warn"
+          ],
+          "sent": [
+            "Sent it, encrypted",
+            "srv"
+          ],
+          "none": [
+            "Answered “none yet”",
+            "warn"
+          ],
+          "saved": [
+            "Seed saved just now",
+            "ok"
+          ],
+          "wait": [
+            "Nothing yet",
+            "na"
+          ],
+          "derived": [
+            "zAddress + viewing key",
+            "ok"
+          ],
+          "off": [
+            "Encryption off",
+            "warn"
+          ]
+        }
+      },
+      "scenarios": [
+        {
+          "id": "mobile-app-seed-in-keystore",
+          "title": "Mobile app · seed in keystore",
+          "sub": "The usual launch on a phone",
+          "init": {
+            "ks": "seed",
+            "vault": "notread",
+            "src": "notasked",
+            "mem": "wait",
+            "dv": "off"
+          },
+          "steps": [
+            {
+              "at": "start",
+              "title": "App starts, user signed in",
+              "body": "Before anything is encrypted, the TextChat crypto store needs the seed: the one secret every key is derived from. Guests skip all of this.",
+              "code": "CryptographyService.trySilentInit"
+            },
+            {
+              "at": "q1",
+              "via": [
+                "e0"
+              ],
+              "title": "Is a seed stored on this device?",
+              "body": "Local storage is checked first. Where it lives depends on the platform."
+            },
+            {
+              "at": "mob",
+              "via": [
+                "qd",
+                "ql",
+                "am"
+              ],
+              "title": "Mobile app: ask the native keystore",
+              "body": "Over the bridge, the native app answers from the iOS Keychain or the Android keystore.",
+              "code": "request-seed"
+            },
+            {
+              "at": "found",
+              "via": [
+                "mb",
+                "mh",
+                "fd"
+              ],
+              "title": "Seed found? Yes",
+              "body": "There is a seed on this device."
+            },
+            {
+              "at": "use",
+              "via": [
+                "yd",
+                "yl",
+                "yy"
+              ],
+              "title": "Use it as the primary key",
+              "body": "Sapling derivation turns the seed into the zAddress and the viewing key, and the store carries on. The seed source is not asked, even if it would now hand out a different key: that case is Safe Seed (tab 2).",
+              "set": {
+                "mem": "derived",
+                "dv": "on"
+              }
+            }
+          ]
+        },
+        {
+          "id": "web-browser-seed-in-vault",
+          "title": "Web browser · seed in vault",
+          "sub": "Returning visit on this device",
+          "init": {
+            "ks": "na",
+            "vault": "seed",
+            "src": "notasked",
+            "mem": "wait",
+            "dv": "off"
+          },
+          "steps": [
+            {
+              "at": "start",
+              "title": "App starts, user signed in",
+              "body": "Before anything is encrypted, the TextChat crypto store needs the seed: the one secret every key is derived from. Guests skip all of this.",
+              "code": "CryptographyService.trySilentInit"
+            },
+            {
+              "at": "q1",
+              "via": [
+                "e0"
+              ],
+              "title": "Is a seed stored on this device?",
+              "body": "Local storage is checked first. Where it lives depends on the platform."
+            },
+            {
+              "at": "web",
+              "via": [
+                "qd",
+                "qr",
+                "aw"
+              ],
+              "title": "Web browser: read the device vault",
+              "body": "The seed is an encrypted record in IndexedDB (StorageVault), bound to this device.",
+              "code": "StorageVault"
+            },
+            {
+              "at": "found",
+              "via": [
+                "wb",
+                "wh",
+                "fd"
+              ],
+              "title": "Seed found? Yes",
+              "body": "There is a seed on this device."
+            },
+            {
+              "at": "use",
+              "via": [
+                "yd",
+                "yl",
+                "yy"
+              ],
+              "title": "Use it as the primary key",
+              "body": "Sapling derivation turns the seed into the zAddress and the viewing key, and the store carries on. The seed source is not asked, even if it would now hand out a different key: that case is Safe Seed (tab 2).",
+              "set": {
+                "mem": "derived",
+                "dv": "on"
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty-device-source-has-a-seed",
+          "title": "Empty device · source has a seed",
+          "sub": "First launch in a browser",
+          "init": {
+            "ks": "na",
+            "vault": "empty",
+            "src": "has",
+            "mem": "wait",
+            "dv": "off"
+          },
+          "steps": [
+            {
+              "at": "start",
+              "title": "App starts, user signed in",
+              "body": "Before anything is encrypted, the TextChat crypto store needs the seed: the one secret every key is derived from. Guests skip all of this.",
+              "code": "CryptographyService.trySilentInit"
+            },
+            {
+              "at": "q1",
+              "via": [
+                "e0"
+              ],
+              "title": "Is a seed stored on this device?",
+              "body": "Local storage is checked first. Where it lives depends on the platform."
+            },
+            {
+              "at": "web",
+              "via": [
+                "qd",
+                "qr",
+                "aw"
+              ],
+              "title": "Web browser: read the device vault",
+              "body": "The seed is an encrypted record in IndexedDB (StorageVault), bound to this device.",
+              "code": "StorageVault"
+            },
+            {
+              "at": "found",
+              "via": [
+                "wb",
+                "wh",
+                "fd"
+              ],
+              "title": "Seed found? No",
+              "body": "Nothing is stored here, so this is the only case where the seed source is asked."
+            },
+            {
+              "at": "src",
+              "via": [
+                "yd",
+                "yr",
+                "yn"
+              ],
+              "title": "Request the seed from the seed source",
+              "body": "Today the source is our server: the store makes a one-shot RSA key pair, sends the public half, and gets the scoped root key back encrypted to it. Swapping in a wallet changes only what answers this one call.",
+              "code": "#fetchSeedFromServer",
+              "set": {
+                "src": "sent"
+              }
+            },
+            {
+              "at": "got",
+              "via": [
+                "sd",
+                "sl",
+                "sa"
+              ],
+              "title": "Seed received",
+              "body": "It is decrypted with the one-shot private key, saved to the device vault and used as the primary key. Next launch, the vault answers and the source is not asked.",
+              "code": "saveScopedRootKey",
+              "set": {
+                "vault": "saved",
+                "mem": "derived",
+                "dv": "on"
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty-phone-source-has-a-seed",
+          "title": "Empty phone · source has a seed",
+          "sub": "First launch in the mobile app",
+          "init": {
+            "ks": "empty",
+            "vault": "empty",
+            "src": "has",
+            "mem": "wait",
+            "dv": "off"
+          },
+          "steps": [
+            {
+              "at": "start",
+              "title": "App starts, user signed in",
+              "body": "Before anything is encrypted, the TextChat crypto store needs the seed: the one secret every key is derived from. Guests skip all of this.",
+              "code": "CryptographyService.trySilentInit"
+            },
+            {
+              "at": "q1",
+              "via": [
+                "e0"
+              ],
+              "title": "Is a seed stored on this device?",
+              "body": "Local storage is checked first. Where it lives depends on the platform."
+            },
+            {
+              "at": "mob",
+              "via": [
+                "qd",
+                "ql",
+                "am"
+              ],
+              "title": "Mobile app: ask the native keystore",
+              "body": "Over the bridge, the native app answers from the iOS Keychain or the Android keystore.",
+              "code": "request-seed"
+            },
+            {
+              "at": "found",
+              "via": [
+                "mb",
+                "mh",
+                "fd"
+              ],
+              "title": "Seed found? No",
+              "body": "Nothing is stored here, so this is the only case where the seed source is asked."
+            },
+            {
+              "at": "src",
+              "via": [
+                "yd",
+                "yr",
+                "yn"
+              ],
+              "title": "Request the seed from the seed source",
+              "body": "Today the source is our server: the store makes a one-shot RSA key pair, sends the public half, and gets the scoped root key back encrypted to it. Swapping in a wallet changes only what answers this one call.",
+              "code": "#fetchSeedFromServer",
+              "set": {
+                "src": "sent"
+              }
+            },
+            {
+              "at": "got",
+              "via": [
+                "sd",
+                "sl",
+                "sa"
+              ],
+              "title": "Seed received",
+              "body": "On mobile it is saved to the native keystore too, as well as the vault, then used as the primary key.",
+              "code": "save-seed",
+              "set": {
+                "ks": "saved",
+                "vault": "saved",
+                "mem": "derived",
+                "dv": "on"
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty-device-no-seed-yet",
+          "title": "Empty device · no seed yet",
+          "sub": "Not onboarded with the wallet",
+          "init": {
+            "ks": "na",
+            "vault": "empty",
+            "src": "nothing",
+            "mem": "wait",
+            "dv": "off"
+          },
+          "steps": [
+            {
+              "at": "start",
+              "title": "App starts, user signed in",
+              "body": "Before anything is encrypted, the TextChat crypto store needs the seed: the one secret every key is derived from. Guests skip all of this.",
+              "code": "CryptographyService.trySilentInit"
+            },
+            {
+              "at": "q1",
+              "via": [
+                "e0"
+              ],
+              "title": "Is a seed stored on this device?",
+              "body": "Local storage is checked first. Where it lives depends on the platform."
+            },
+            {
+              "at": "web",
+              "via": [
+                "qd",
+                "qr",
+                "aw"
+              ],
+              "title": "Web browser: read the device vault",
+              "body": "The seed is an encrypted record in IndexedDB (StorageVault), bound to this device.",
+              "code": "StorageVault"
+            },
+            {
+              "at": "found",
+              "via": [
+                "wb",
+                "wh",
+                "fd"
+              ],
+              "title": "Seed found? No",
+              "body": "Nothing is stored here, so this is the only case where the seed source is asked."
+            },
+            {
+              "at": "src",
+              "via": [
+                "yd",
+                "yr",
+                "yn"
+              ],
+              "title": "Request the seed from the seed source",
+              "body": "Today the source is our server: the store makes a one-shot RSA key pair, sends the public half, and gets the scoped root key back encrypted to it. Swapping in a wallet changes only what answers this one call.",
+              "code": "#fetchSeedFromServer"
+            },
+            {
+              "at": "none",
+              "via": [
+                "sd",
+                "sr",
+                "sn"
+              ],
+              "tokBad": true,
+              "title": "No seed yet",
+              "body": "The source hands back an onboarding step instead. Today that is a QR deep link to the wallet. Encryption stays off until then.",
+              "set": {
+                "src": "none",
+                "mem": "off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safe-seed",
+      "tab": "2 · Safe Seed",
+      "title": "Safe Seed: a new scope root key never replaces the old one silently",
+      "diagram": {
+        "width": 552,
+        "height": 712,
+        "nodes": [
+          {
+            "id": "recv",
+            "shape": "box",
+            "tone": "keyAction",
+            "x": 48,
+            "y": 80,
+            "w": 448,
+            "h": 64,
+            "title": "A scope root key is received from the seed source",
+            "subtitle": "Whatever is behind the abstraction: today our server, soon a wallet",
+            "anchor": [
+              272,
+              80
+            ],
+            "stop": false
+          },
+          {
+            "id": "qSaved",
+            "shape": "box",
+            "tone": "question",
+            "x": 96,
+            "y": 176,
+            "w": 352,
+            "h": 48,
+            "title": "Is a primary key already saved?",
+            "subtitle": null,
+            "anchor": [
+              272,
+              176
+            ],
+            "stop": false
+          },
+          {
+            "id": "save",
+            "shape": "box",
+            "tone": "works",
+            "x": 32,
+            "y": 272,
+            "w": 192,
+            "h": 72,
+            "title": "Save it as the primary",
+            "subtitle": "First key on this device",
+            "anchor": [
+              128,
+              272
+            ],
+            "stop": false
+          },
+          {
+            "id": "qSame",
+            "shape": "box",
+            "tone": "question",
+            "x": 304,
+            "y": 272,
+            "w": 192,
+            "h": 48,
+            "title": "Is it the same key?",
+            "subtitle": null,
+            "anchor": [
+              400,
+              272
+            ],
+            "stop": false
+          },
+          {
+            "id": "keep",
+            "shape": "box",
+            "tone": "works",
+            "x": 248,
+            "y": 368,
+            "w": 120,
+            "h": 72,
+            "title": "Keep it",
+            "subtitle": "Nothing changes",
+            "anchor": [
+              308,
+              368
+            ],
+            "stop": false
+          },
+          {
+            "id": "diff",
+            "shape": "box",
+            "tone": "fallback",
+            "x": 384,
+            "y": 368,
+            "w": 144,
+            "h": 128,
+            "title": "Saved primary goes into the secondary seeds array",
+            "subtitle": "Appended. Never removed.",
+            "anchor": [
+              456,
+              368
+            ],
+            "stop": false
+          },
+          {
+            "id": "newP",
+            "shape": "box",
+            "tone": "resultOnDevice",
+            "x": 384,
+            "y": 520,
+            "w": 144,
+            "h": 80,
+            "title": "Received key becomes the new primary",
+            "subtitle": null,
+            "anchor": [
+              456,
+              520
+            ],
+            "stop": false
+          }
+        ],
+        "edges": [
+          {
+            "id": "r1",
+            "from": [
+              272,
+              144
+            ],
+            "to": [
+              272,
+              175
+            ],
+            "head": true,
+            "ariaLabel": "From key received to Is a primary key already saved"
+          },
+          {
+            "id": "q1d",
+            "from": [
+              272,
+              224
+            ],
+            "to": [
+              272,
+              248
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "q1l",
+            "from": [
+              272,
+              248
+            ],
+            "to": [
+              128,
+              248
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "q1r",
+            "from": [
+              272,
+              248
+            ],
+            "to": [
+              400,
+              248
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "ns",
+            "from": [
+              128,
+              248
+            ],
+            "to": [
+              128,
+              271
+            ],
+            "head": true,
+            "ariaLabel": "To Save it as the primary, if no primary is saved"
+          },
+          {
+            "id": "ys",
+            "from": [
+              400,
+              248
+            ],
+            "to": [
+              400,
+              271
+            ],
+            "head": true,
+            "ariaLabel": "To Is it the same key, if a primary is saved"
+          },
+          {
+            "id": "s2d",
+            "from": [
+              400,
+              320
+            ],
+            "to": [
+              400,
+              344
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "s2l",
+            "from": [
+              400,
+              344
+            ],
+            "to": [
+              308,
+              344
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "s2r",
+            "from": [
+              400,
+              344
+            ],
+            "to": [
+              456,
+              344
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "sk",
+            "from": [
+              308,
+              344
+            ],
+            "to": [
+              308,
+              367
+            ],
+            "head": true,
+            "ariaLabel": "To Keep it, if the same key"
+          },
+          {
+            "id": "sd",
+            "from": [
+              456,
+              344
+            ],
+            "to": [
+              456,
+              367
+            ],
+            "head": true,
+            "ariaLabel": "To saved primary goes into the secondary seeds array, if different"
+          },
+          {
+            "id": "dn",
+            "from": [
+              456,
+              496
+            ],
+            "to": [
+              456,
+              519
+            ],
+            "head": true,
+            "ariaLabel": "To Received key becomes the new primary"
+          }
+        ],
+        "branchLabels": [
+          {
+            "id": "l1",
+            "text": "NO",
+            "x": 140,
+            "y": 252,
+            "w": 28,
+            "color": "#B91C1C",
+            "followsEdge": "ns"
+          },
+          {
+            "id": "l2",
+            "text": "YES",
+            "x": 412,
+            "y": 252,
+            "w": 32,
+            "color": "#15803D",
+            "followsEdge": "ys"
+          },
+          {
+            "id": "l3",
+            "text": "SAME",
+            "x": 256,
+            "y": 348,
+            "w": 40,
+            "color": "#15803D",
+            "followsEdge": "sk"
+          },
+          {
+            "id": "l4",
+            "text": "DIFFERENT",
+            "x": 468,
+            "y": 348,
+            "w": 64,
+            "color": "#B91C1C",
+            "followsEdge": "sd"
+          }
+        ]
+      },
+      "stateLabels": {
+        "VAL": {
+          "A": [
+            "key A",
+            "ok"
+          ],
+          "B": [
+            "key B",
+            "ok"
+          ],
+          "none": [
+            "—",
+            "na"
+          ],
+          "empty": [
+            "empty",
+            "na"
+          ]
+        },
+        "SECV": {
+          "A": [
+            "[ key A ]",
+            "amber"
+          ],
+          "none": [
+            "[ ] empty",
+            "na"
+          ]
+        }
+      },
+      "scenarios": [
+        {
+          "id": "first-key-on-this-device",
+          "title": "First key on this device",
+          "sub": "Nothing saved yet",
+          "init": {
+            "recv": "none",
+            "prim": "none",
+            "sec": "none",
+            "wv": "empty",
+            "wm": "none",
+            "wf": ""
+          },
+          "steps": [
+            {
+              "at": "recv",
+              "title": "A scope root key arrives from the seed source",
+              "body": "Key A arrives. Today it comes from our server, soon from a wallet; the logic below is the same either way.",
+              "set": {
+                "recv": "A"
+              }
+            },
+            {
+              "at": "qSaved",
+              "via": [
+                "r1"
+              ],
+              "title": "Is a primary key already saved?",
+              "body": "Nothing is saved on this device yet."
+            },
+            {
+              "at": "save",
+              "via": [
+                "q1d",
+                "q1l",
+                "ns"
+              ],
+              "title": "Save it as the primary",
+              "body": "Key A becomes the primary. The secondary seeds array stays empty.",
+              "set": {
+                "prim": "A",
+                "recv": "none"
+              }
+            },
+            {
+              "at": "save",
+              "title": "The web store gets the primary at launch",
+              "body": "Over the bridge, the web store receives key A and keeps it in its vault.",
+              "code": "request-seed / setSeed",
+              "set": {
+                "wv": "A",
+                "wf": "p"
+              }
+            },
+            {
+              "at": "save",
+              "title": "The primary seals new content",
+              "body": "New epochs, messages and files are always sealed to the primary key.",
+              "set": {
+                "wf": "pseal"
+              }
+            }
+          ]
+        },
+        {
+          "id": "same-key-arrives",
+          "title": "Same key arrives",
+          "sub": "Nothing changes",
+          "init": {
+            "recv": "none",
+            "prim": "A",
+            "sec": "none",
+            "wv": "A",
+            "wm": "none",
+            "wf": ""
+          },
+          "steps": [
+            {
+              "at": "recv",
+              "title": "A scope root key arrives from the seed source",
+              "body": "The source hands over key A, the key already saved.",
+              "set": {
+                "recv": "A"
+              }
+            },
+            {
+              "at": "qSaved",
+              "via": [
+                "r1"
+              ],
+              "title": "Is a primary key already saved?",
+              "body": "Yes: key A is saved as the primary."
+            },
+            {
+              "at": "qSame",
+              "via": [
+                "q1d",
+                "q1r",
+                "ys"
+              ],
+              "title": "Is it the same key?",
+              "body": "The received key is compared with the saved primary."
+            },
+            {
+              "at": "keep",
+              "via": [
+                "s2d",
+                "s2l",
+                "sk"
+              ],
+              "title": "Same key: keep it",
+              "body": "Nothing changes. The primary stays key A.",
+              "set": {
+                "recv": "none"
+              }
+            }
+          ]
+        },
+        {
+          "id": "different-key-arrives",
+          "title": "Different key arrives",
+          "sub": "Old primary moves to the secondary array",
+          "init": {
+            "recv": "none",
+            "prim": "A",
+            "sec": "none",
+            "wv": "A",
+            "wm": "none",
+            "wf": ""
+          },
+          "steps": [
+            {
+              "at": "recv",
+              "title": "A scope root key arrives from the seed source",
+              "body": "This time the source hands over key B, which differs from the saved key A.",
+              "set": {
+                "recv": "B"
+              }
+            },
+            {
+              "at": "qSaved",
+              "via": [
+                "r1"
+              ],
+              "title": "Is a primary key already saved?",
+              "body": "Yes: key A is saved as the primary."
+            },
+            {
+              "at": "qSame",
+              "via": [
+                "q1d",
+                "q1r",
+                "ys"
+              ],
+              "title": "Is it the same key?",
+              "body": "No. Key B is not key A."
+            },
+            {
+              "at": "diff",
+              "via": [
+                "s2d",
+                "s2r",
+                "sd"
+              ],
+              "title": "The saved primary goes into the secondary seeds array",
+              "body": "Key A is appended to the array. It is never removed.",
+              "set": {
+                "sec": "A"
+              }
+            },
+            {
+              "at": "newP",
+              "via": [
+                "dn"
+              ],
+              "title": "The received key becomes the new primary",
+              "body": "Key B is now the primary in the native keystore.",
+              "set": {
+                "prim": "B",
+                "recv": "none"
+              }
+            },
+            {
+              "at": "newP",
+              "title": "The web store gets the new primary at launch",
+              "body": "Over the bridge it receives key B and overwrites its vault value. The web keeps no list of older keys.",
+              "code": "request-seed / setSeed",
+              "set": {
+                "wv": "B",
+                "wf": "p"
+              }
+            },
+            {
+              "at": "newP",
+              "title": "Secondary keys only on demand",
+              "body": "When key B cannot unlock an epoch sealed under key A, the web asks for the secondary keys array and keeps it in memory only.",
+              "code": "request-secondary-seeds",
+              "set": {
+                "wm": "A",
+                "wf": "s"
+              }
+            },
+            {
+              "at": "newP",
+              "set": {
+                "wf": "sunl"
+              },
+              "title": "Unlock, then reseal",
+              "body": "Key A opens that epoch, and it is resealed to key B. Nothing is lost. Tab 3 walks through it step by step."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unlocking-an-epoch",
+      "tab": "3 · Unlocking an epoch",
+      "title": "Unlocking an epoch",
+      "diagram": {
+        "width": 640,
+        "height": 712,
+        "nodes": [
+          {
+            "id": "start",
+            "shape": "pill",
+            "tone": "start",
+            "x": 176,
+            "y": 40,
+            "w": 240,
+            "h": 44,
+            "title": "Epoch arrives · needs its key",
+            "subtitle": null,
+            "anchor": [
+              296,
+              40
+            ],
+            "stop": false
+          },
+          {
+            "id": "qP",
+            "shape": "box",
+            "tone": "question",
+            "x": 120,
+            "y": 112,
+            "w": 352,
+            "h": 48,
+            "title": "Can the primary key unlock it?",
+            "subtitle": null,
+            "anchor": [
+              296,
+              112
+            ],
+            "stop": false
+          },
+          {
+            "id": "okP",
+            "shape": "box",
+            "tone": "works",
+            "x": 16,
+            "y": 208,
+            "w": 240,
+            "h": 64,
+            "title": "Epoch unlocked",
+            "subtitle": "Done. Nothing else to do.",
+            "anchor": [
+              136,
+              208
+            ],
+            "stop": false
+          },
+          {
+            "id": "qS",
+            "shape": "box",
+            "tone": "question",
+            "x": 310,
+            "y": 208,
+            "w": 304,
+            "h": 88,
+            "title": "Can any key in the secondary keys array unlock it?",
+            "subtitle": "Try each secondary key in turn",
+            "anchor": [
+              462,
+              208
+            ],
+            "stop": false
+          },
+          {
+            "id": "okS",
+            "shape": "box",
+            "tone": "works",
+            "x": 296,
+            "y": 344,
+            "w": 152,
+            "h": 64,
+            "title": "Unlock with that secondary key",
+            "subtitle": null,
+            "anchor": [
+              372,
+              344
+            ],
+            "stop": false
+          },
+          {
+            "id": "locked",
+            "shape": "box",
+            "tone": "stop",
+            "x": 480,
+            "y": 344,
+            "w": 144,
+            "h": 96,
+            "title": "Epoch stays locked",
+            "subtitle": "Content shows as undecryptable",
+            "anchor": [
+              552,
+              344
+            ],
+            "stop": true
+          },
+          {
+            "id": "reseal",
+            "shape": "box",
+            "tone": "keyAction",
+            "x": 296,
+            "y": 432,
+            "w": 152,
+            "h": 112,
+            "title": "Reseal the epoch to the primary key",
+            "subtitle": "Next time the primary unlocks it directly",
+            "anchor": [
+              372,
+              432
+            ],
+            "stop": false
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "from": [
+              296,
+              84
+            ],
+            "to": [
+              296,
+              111
+            ],
+            "head": true,
+            "ariaLabel": "From Epoch arrives to Can the primary key unlock it"
+          },
+          {
+            "id": "d",
+            "from": [
+              296,
+              160
+            ],
+            "to": [
+              296,
+              184
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "l",
+            "from": [
+              296,
+              184
+            ],
+            "to": [
+              136,
+              184
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "r",
+            "from": [
+              296,
+              184
+            ],
+            "to": [
+              462,
+              184
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "y",
+            "from": [
+              136,
+              184
+            ],
+            "to": [
+              136,
+              207
+            ],
+            "head": true,
+            "ariaLabel": "To Epoch unlocked, if yes"
+          },
+          {
+            "id": "n",
+            "from": [
+              462,
+              184
+            ],
+            "to": [
+              462,
+              207
+            ],
+            "head": true,
+            "ariaLabel": "To Can any secondary key unlock it, if no"
+          },
+          {
+            "id": "sd",
+            "from": [
+              462,
+              296
+            ],
+            "to": [
+              462,
+              320
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "sl",
+            "from": [
+              462,
+              320
+            ],
+            "to": [
+              372,
+              320
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "sr",
+            "from": [
+              462,
+              320
+            ],
+            "to": [
+              552,
+              320
+            ],
+            "head": false,
+            "ariaLabel": null
+          },
+          {
+            "id": "so",
+            "from": [
+              372,
+              320
+            ],
+            "to": [
+              372,
+              343
+            ],
+            "head": true,
+            "ariaLabel": "To Unlock with that secondary key, if one can"
+          },
+          {
+            "id": "sx",
+            "from": [
+              552,
+              320
+            ],
+            "to": [
+              552,
+              343
+            ],
+            "head": true,
+            "ariaLabel": "To Epoch stays locked, if none can"
+          },
+          {
+            "id": "rs",
+            "from": [
+              372,
+              408
+            ],
+            "to": [
+              372,
+              431
+            ],
+            "head": true,
+            "ariaLabel": "From Unlock with that secondary key to Reseal the epoch to the primary key"
+          }
+        ],
+        "branchLabels": [
+          {
+            "id": "l1",
+            "text": "YES",
+            "x": 148,
+            "y": 188,
+            "w": 32,
+            "color": "#15803D",
+            "followsEdge": "y"
+          },
+          {
+            "id": "l2",
+            "text": "NO",
+            "x": 474,
+            "y": 188,
+            "w": 28,
+            "color": "#B91C1C",
+            "followsEdge": "n"
+          },
+          {
+            "id": "l3",
+            "text": "ONE CAN",
+            "x": 300,
+            "y": 324,
+            "w": 60,
+            "color": "#15803D",
+            "followsEdge": "so"
+          },
+          {
+            "id": "l4",
+            "text": "NONE CAN",
+            "x": 564,
+            "y": 324,
+            "w": 72,
+            "color": "#B91C1C",
+            "followsEdge": "sx"
+          }
+        ]
+      },
+      "stateLabels": {
+        "KEY": {
+          "idle": [
+            "not tried",
+            ""
+          ],
+          "fail": [
+            "no match",
+            "warn"
+          ],
+          "match": [
+            "opens it",
+            "ok"
+          ]
+        },
+        "POUCH": {
+          "primary": [
+            "zs1…7KQ",
+            "our primary",
+            "ok"
+          ],
+          "older": [
+            "zs1…M9P",
+            "an older key",
+            "amber"
+          ],
+          "unknown": [
+            "zs1…X4D",
+            "unknown key",
+            "warn"
+          ],
+          "resealed": [
+            "zs1…7KQ",
+            "primary, resealed",
+            "ok"
+          ]
+        }
+      },
+      "scenarios": [
+        {
+          "id": "sealed-to-our-primary",
+          "title": "Sealed to our primary",
+          "sub": "The normal case",
+          "init": {
+            "pouch": "primary",
+            "p": "idle",
+            "s1": "idle",
+            "s2": "idle",
+            "pr": 0,
+            "bad": 0,
+            "nest": "off"
+          },
+          "steps": [
+            {
+              "at": "start",
+              "title": "Epoch arrives, needs its key",
+              "body": "Every channel epoch holds a copy of its key sealed to us: our pouch. The server keeps one per member and can open none of them.",
+              "code": "getContextFromEpochChain",
+              "set": {
+                "pr": 1
+              }
+            },
+            {
+              "at": "qP",
+              "via": [
+                "e0"
+              ],
+              "title": "Can the primary key unlock it? Yes",
+              "body": "The pouch was sealed to our primary zAddress, so the primary viewing key is the one to use. It is always tried first.",
+              "set": {
+                "p": "match",
+                "pr": 2
+              }
+            },
+            {
+              "at": "okP",
+              "via": [
+                "d",
+                "l",
+                "y"
+              ],
+              "title": "Epoch unlocked",
+              "body": "Sapling note decryption opens the pouch. The epoch zAddress and viewing key become the encryption context. Done, nothing else to do.",
+              "code": "ChannelEncryptionContext.setEpochData",
+              "set": {
+                "pr": 5,
+                "nest": "on"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sealed-to-an-older-key",
+          "title": "Sealed to an older key",
+          "sub": "A secondary key opens it, then reseal",
+          "init": {
+            "pouch": "older",
+            "p": "idle",
+            "s1": "idle",
+            "s2": "idle",
+            "pr": 0,
+            "bad": 0,
+            "nest": "off"
+          },
+          "steps": [
+            {
+              "at": "start",
+              "title": "Epoch arrives, needs its key",
+              "body": "Every channel epoch holds a copy of its key sealed to us: our pouch. The server keeps one per member and can open none of them.",
+              "code": "getContextFromEpochChain",
+              "set": {
+                "pr": 1
+              }
+            },
+            {
+              "at": "qP",
+              "via": [
+                "e0"
+              ],
+              "title": "Can the primary key unlock it? No",
+              "body": "The pouch was sealed to an address that is not our current primary, so the primary viewing key does not match.",
+              "set": {
+                "p": "fail",
+                "pr": 2
+              }
+            },
+            {
+              "at": "qS",
+              "via": [
+                "d",
+                "r",
+                "n"
+              ],
+              "title": "Try each secondary key in turn",
+              "body": "The web fetches the secondary keys array from the native app and picks the key whose derived address matches the pouch’s owner.",
+              "code": "findSecondaryKey",
+              "set": {
+                "s1": "fail",
+                "s2": "match"
+              }
+            },
+            {
+              "at": "okS",
+              "via": [
+                "sd",
+                "sl",
+                "so"
+              ],
+              "title": "Unlock with that secondary key",
+              "body": "Secondary #2 decrypts the pouch, and the epoch is readable right away.",
+              "set": {
+                "pr": 5,
+                "nest": "on"
+              }
+            },
+            {
+              "at": "reseal",
+              "via": [
+                "rs"
+              ],
+              "title": "Reseal the epoch to the primary key",
+              "body": "In the background, the epoch key is re-encrypted to the primary address, test-decrypted, and our copy on the server replaced. Once per epoch per session, our own copy only. Next time the primary unlocks it directly.",
+              "code": "resealEpochToPrimary",
+              "set": {
+                "pouch": "resealed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "no-key-matches",
+          "title": "No key matches",
+          "sub": "Epoch stays locked",
+          "init": {
+            "pouch": "unknown",
+            "p": "idle",
+            "s1": "idle",
+            "s2": "idle",
+            "pr": 0,
+            "bad": 0,
+            "nest": "off"
+          },
+          "steps": [
+            {
+              "at": "start",
+              "title": "Epoch arrives, needs its key",
+              "body": "Every channel epoch holds a copy of its key sealed to us: our pouch. The server keeps one per member and can open none of them.",
+              "code": "getContextFromEpochChain",
+              "set": {
+                "pr": 1
+              }
+            },
+            {
+              "at": "qP",
+              "via": [
+                "e0"
+              ],
+              "title": "Can the primary key unlock it? No",
+              "body": "The pouch was sealed to an address that is not our current primary, so the primary viewing key does not match.",
+              "set": {
+                "p": "fail",
+                "pr": 2
+              }
+            },
+            {
+              "at": "qS",
+              "via": [
+                "d",
+                "r",
+                "n"
+              ],
+              "title": "Try each secondary key in turn",
+              "body": "Each earlier primary is tried. None of them is the address this pouch was sealed to.",
+              "code": "findSecondaryKey",
+              "set": {
+                "s1": "fail",
+                "s2": "fail"
+              }
+            },
+            {
+              "at": "locked",
+              "via": [
+                "sd",
+                "sr",
+                "sx"
+              ],
+              "tokBad": true,
+              "title": "Epoch stays locked",
+              "body": "Its content shows as undecryptable: “can’t decrypt this message”, with the reason. The ciphertext is fine; what is missing is the epoch viewing key.",
+              "set": {
+                "bad": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "desktop-browser-older-key",
+          "title": "Desktop browser, older key",
+          "sub": "No native app, no secondary keys",
+          "init": {
+            "pouch": "older",
+            "p": "idle",
+            "s1": "idle",
+            "s2": "idle",
+            "sec": "empty",
+            "pr": 0,
+            "bad": 0,
+            "nest": "off"
+          },
+          "steps": [
+            {
+              "at": "start",
+              "title": "Epoch arrives, needs its key",
+              "body": "Every channel epoch holds a copy of its key sealed to us: our pouch. The server keeps one per member and can open none of them.",
+              "code": "getContextFromEpochChain",
+              "set": {
+                "pr": 1
+              }
+            },
+            {
+              "at": "qP",
+              "via": [
+                "e0"
+              ],
+              "title": "Can the primary key unlock it? No",
+              "body": "The pouch was sealed to an address that is not our current primary, so the primary viewing key does not match.",
+              "set": {
+                "p": "fail",
+                "pr": 2
+              }
+            },
+            {
+              "at": "qS",
+              "via": [
+                "d",
+                "r",
+                "n"
+              ],
+              "title": "No secondary keys to try",
+              "body": "A plain desktop browser has no native app to ask, so the secondary keys array is empty."
+            },
+            {
+              "at": "locked",
+              "via": [
+                "sd",
+                "sr",
+                "sx"
+              ],
+              "tokBad": true,
+              "title": "Epoch stays locked here, for now",
+              "body": "Once the mobile app, which keeps the older key, opens this epoch, it is resealed to the primary. After that this browser opens it with the primary key.",
+              "set": {
+                "bad": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
