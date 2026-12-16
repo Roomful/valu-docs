@@ -76,16 +76,26 @@ export default defineConfigWithTheme({
 
     // Three sidebars. The Explorer is its own section, entered from the nav
     // (shown only inside Valu Social, where its pages run valu-api's
-    // functions); Encryption is its own section too, one walkthrough per page.
+    // functions); Encryption is its own section too, in two groups: where the
+    // scope root key comes from, then what is done with it.
     sidebar: {
       '/encryption/': [
+        {text: 'How the keys work', link: '/encryption/'},
         {
-          text: 'Encryption',
+          text: 'Scope root key storage',
           items: [
-            {text: 'How the keys work', link: '/encryption/'},
             {text: '1 · Seed on launch', link: '/encryption/seed-on-launch'},
             {text: '2 · Safe Seed', link: '/encryption/safe-seed'},
             {text: '3 · Unlocking an epoch', link: '/encryption/unlocking-an-epoch'},
+          ]
+        },
+        {
+          text: 'How encryption works',
+          items: [
+            {text: '1 · From the seed to the zAddress', link: '/encryption/derivation'},
+            {text: '2 · Unlocking a pouch', link: '/encryption/pouches'},
+            {text: '3 · Unlocking a message', link: '/encryption/messages'},
+            {text: '4 · Every key at a glance', link: '/encryption/key-reference'},
           ]
         }
       ],

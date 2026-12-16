@@ -973,3 +973,370 @@
     animation: none !important;
   }
 }
+
+/* ── how encryption works (EncryptionDiagram.vue) ────────────────────────────
+ *
+ * The second half of the section: the hand-off's four pages, drawn as flowing
+ * HTML rather than a fixed canvas, so the chains wrap on a narrow screen. The
+ * five tones are the hand-off's legend, re-expressed in the palette above.
+ */
+
+.ed-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ew-neutral-bd);
+  background: var(--ew-neutral-bg);
+  color: var(--ew-text);
+}
+
+.ed-card.tone-secret {
+  background: var(--ew-fallback-bg);
+  border-color: var(--ew-fallback-bd);
+}
+
+.ed-card.tone-public {
+  background: var(--ew-key-bg);
+  border-color: var(--ew-key-bd);
+}
+
+.ed-card.tone-ciphertext {
+  background: var(--ew-surface-2);
+  border-color: var(--ew-neutral-bd);
+}
+
+.ed-card.tone-operation {
+  background: var(--ew-start-bg);
+  border-color: var(--ew-start-bd);
+  color: var(--ew-start-fg);
+}
+
+.ed-card.tone-result {
+  background: var(--ew-works-bg);
+  border-color: var(--ew-works-bd);
+}
+
+/* The one question in the set: a box you leave by one of three answers. */
+.ed-card.tone-choice {
+  background: var(--ew-surface);
+  border-style: dashed;
+  border-color: var(--ew-line);
+}
+
+.encryption-page .ed-card-title {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: normal;
+  color: inherit;
+}
+
+.encryption-page .ed-card-title.code,
+.encryption-page .ed-card-title code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+}
+
+.encryption-page .ed-card-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: inherit;
+  opacity: 0.92;
+}
+
+.encryption-page .ed-card code {
+  padding: 0 4px;
+  border-radius: 5px;
+  font-size: 12px;
+  background: rgb(127 127 127 / 18%);
+  color: inherit;
+}
+
+.encryption-page .ed-card a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ed-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.ed-card.tone-secret .ed-badge {
+  color: var(--ew-fallback-bd);
+}
+
+.ed-card.tone-public .ed-badge {
+  color: var(--ew-key-bd);
+}
+
+.ed-card.tone-result .ed-badge {
+  color: var(--ew-works-bd);
+}
+
+.ed-card.tone-ciphertext .ed-badge {
+  color: var(--ew-muted);
+}
+
+/* ── chains ──────────────────────────────────────────────────────────────── */
+
+.ed-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.ed-chain > .ed-card,
+.ed-chain > .ed-stack {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.ed-chain.compact > .ed-card,
+.ed-chain.compact > .ed-stack {
+  flex-basis: 150px;
+}
+
+.ed-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ed-stack > .ed-card {
+  height: 100%;
+}
+
+.ed-arrow {
+  flex: 0 0 auto;
+  display: inline-flex;
+  color: var(--ew-line);
+}
+
+/* Upright once the chain has wrapped to one card per row. */
+@media (max-width: 640px) {
+  .ed-chain {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ed-arrow {
+    justify-content: center;
+    transform: rotate(90deg);
+  }
+}
+
+/* ── numbered steps ──────────────────────────────────────────────────────── */
+
+.encryption-page .ed-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.encryption-page .ed-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+}
+
+.ed-step > .ed-card {
+  flex: 1;
+  min-width: 0;
+}
+
+.ed-step-no {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: var(--ew-start-bg);
+  border: 1.5px solid var(--ew-start-bd);
+  color: var(--ew-start-fg);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* The step after this one follows from it: a short connector down the gap. */
+.encryption-page .ed-step:not(:last-child) {
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.encryption-page .ed-step:not(:last-child)::after {
+  content: '↓';
+  position: absolute;
+  left: 13px;
+  bottom: -4px;
+  transform: translateX(-50%);
+  color: var(--ew-line);
+  font-size: 15px;
+}
+
+/* ── ladder ──────────────────────────────────────────────────────────────── */
+
+.ed-ladder {
+  display: flex;
+  flex-direction: column;
+  margin: 24px 0;
+}
+
+.ed-rung {
+  padding: 6px 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ew-muted);
+}
+
+/* ── cards and table ─────────────────────────────────────────────────────── */
+
+.ed-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.ed-table-wrap {
+  margin: 24px 0;
+  overflow-x: auto;
+}
+
+.encryption-page .ed-table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.encryption-page .ed-table th,
+.encryption-page .ed-table td {
+  padding: 10px 12px;
+  border: 1px solid var(--ew-border);
+  text-align: left;
+  vertical-align: top;
+  background: transparent;
+}
+
+.encryption-page .ed-table thead th {
+  background: var(--ew-start-bg);
+  border-color: var(--ew-start-bd);
+  color: var(--ew-start-fg);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.encryption-page .ed-table tbody tr:nth-child(2n) {
+  background: var(--ew-surface-2);
+}
+
+.encryption-page .ed-table tbody th {
+  min-width: 130px;
+  font-weight: 700;
+  color: var(--ew-text);
+}
+
+.encryption-page .ed-table code {
+  padding: 0 4px;
+  border-radius: 5px;
+  font-size: 12px;
+  background: rgb(127 127 127 / 18%);
+}
+
+.ed-kind {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ew-neutral-bd);
+  background: var(--ew-neutral-bg);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ew-text);
+}
+
+.ed-kind.tone-secret {
+  background: var(--ew-fallback-bg);
+  border-color: var(--ew-fallback-bd);
+}
+
+.ed-kind.tone-public {
+  background: var(--ew-key-bg);
+  border-color: var(--ew-key-bd);
+}
+
+/* ── legend ──────────────────────────────────────────────────────────────── */
+
+.encryption-page .ed-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ew-muted);
+}
+
+.encryption-page .ed-legend li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+}
+
+.ed-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  border: 1.5px solid var(--ew-neutral-bd);
+  background: var(--ew-neutral-bg);
+}
+
+.ed-swatch.tone-secret {
+  background: var(--ew-fallback-bg);
+  border-color: var(--ew-fallback-bd);
+}
+
+.ed-swatch.tone-public {
+  background: var(--ew-key-bg);
+  border-color: var(--ew-key-bd);
+}
+
+.ed-swatch.tone-ciphertext {
+  background: var(--ew-surface-2);
+}
+
+.ed-swatch.tone-operation {
+  background: var(--ew-start-bg);
+  border-color: var(--ew-line);
+}
+
+.ed-swatch.tone-result {
+  background: var(--ew-works-bg);
+  border-color: var(--ew-works-bd);
+}

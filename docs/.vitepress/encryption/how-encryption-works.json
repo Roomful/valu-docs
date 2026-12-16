@@ -1,0 +1,210 @@
+{
+  "_comment": "Scooprot (TextChat CryptographyService) - how encryption works. Transcribed from the four-page design hand-off; one entry per diagram block, read by theme/encryption/EncryptionDiagram.vue. Body text takes **bold**, `code` and [links](/path).",
+
+  "legend": [
+    {"tone": "secret", "text": "secret, stays on the device"},
+    {"tone": "public", "text": "public, may be published"},
+    {"tone": "ciphertext", "text": "ciphertext, stored on the server"},
+    {"tone": "operation", "text": "operation on the device"},
+    {"tone": "result", "text": "result"}
+  ],
+
+  "blocks": {
+    "derivation.main": {
+      "kind": "chain",
+      "items": [
+        {
+          "badge": "SECRET",
+          "tone": "secret",
+          "title": "Seed",
+          "body": "32 random bytes, kept as hex. Comes from the device store or, the first time, from the seed source (see [Seed on launch](/encryption/seed-on-launch)). Never sent to the chat server."
+        },
+        {
+          "tone": "operation",
+          "title": "Sapling key derivation",
+          "body": "Runs inside the Verus / Zcash Sapling WebAssembly module on the device (`z_getencryptionaddress`, account 0, encryption index 0). Pure math, no network, same answer every time."
+        },
+        {
+          "stack": [
+            {
+              "badge": "PUBLIC",
+              "tone": "public",
+              "title": "zAddress",
+              "body": "The user's shielded address. Published to the server as the user's address, so other people and the store itself can seal things **to** it. Anyone may know it; knowing it opens nothing."
+            },
+            {
+              "badge": "SECRET",
+              "tone": "secret",
+              "title": "Viewing key (FVK)",
+              "body": "Opens anything that was sealed to the zAddress. Stays in memory on the device, recomputed from the seed at every launch. It can read but never spend."
+            }
+          ]
+        }
+      ]
+    },
+
+    "derivation.epochPair": {
+      "kind": "chain",
+      "compact": true,
+      "items": [
+        {"tone": "secret", "title": "Creator's seed + a random salt"},
+        {"tone": "operation", "title": "Sapling derivation"},
+        {
+          "stack": [
+            {"tone": "public", "title": "Epoch zAddress"},
+            {"tone": "secret", "title": "Epoch viewing key"}
+          ]
+        }
+      ]
+    },
+
+    "pouches.steps": {
+      "kind": "steps",
+      "items": [
+        {
+          "badge": "FROM THE SERVER",
+          "tone": "ciphertext",
+          "title": "Fetch epoch N of the channel, as stored for me",
+          "body": "The record holds the epoch's public **zAddress** and **my pouch**: the epoch viewing key sealed to my zAddress, kept as `vkCypher` (ciphertext) + `vkEpk` (the one-time public key used to seal it), labelled with the `ownerZAddress` it was sealed to."
+        },
+        {
+          "tone": "choice",
+          "title": "Which viewing key opens it?",
+          "body": "Sealed to my primary zAddress → my primary viewing key. Sealed to an older address → the matching key from the secondary keys array, and the pouch is resealed to the primary afterwards ([Safe Seed](/encryption/safe-seed)). No key matches → the epoch stays locked."
+        },
+        {
+          "tone": "operation",
+          "title": "Open the pouch: Sapling note decryption (format `verus_v1`)",
+          "body": "`decrypt(vkCypher, vkEpk)` with my viewing key. The viewing key and vkEpk agree on a shared secret, which unwraps the ciphertext. Everything happens on the device."
+        },
+        {
+          "badge": "RESULT",
+          "tone": "result",
+          "title": "Encryption context for (channel, epoch N)",
+          "body": "= the epoch's zAddress (to seal new content) + the epoch's viewing key (to open content). Cached in memory for the session and reused for every message and file of that epoch; the pouch is opened once, not per message."
+        }
+      ]
+    },
+
+    "pouches.nesting": {
+      "kind": "ladder",
+      "items": [
+        {"tone": "secret", "title": "User viewing key", "sub": "from the seed, [page 1](/encryption/derivation)"},
+        {"tone": "ciphertext", "title": "Channel epoch pouch", "sub": "sealed to the user's zAddress"},
+        {"tone": "secret", "title": "Channel epoch viewing key"},
+        {"tone": "ciphertext", "title": "Resource (file) pouch", "sub": "sealed to the channel epoch's zAddress"},
+        {"tone": "secret", "title": "Resource viewing key", "sub": "opens the file bytes, [page 3](/encryption/messages)"}
+      ],
+      "labels": ["opens", "yields", "opens", "yields"]
+    },
+
+    "messages.fields": {
+      "kind": "cards",
+      "items": [
+        {"tone": "ciphertext", "code": true, "title": "messageBody", "body": "the ciphertext, packed as `ciphertext.nonce.tag`"},
+        {"tone": "public", "code": true, "title": "encryptionEpk", "body": "the sender's one-time public key for this message"},
+        {"tone": "public", "code": true, "title": "encryptionEpoch", "body": "which channel epoch it was sealed to"},
+        {"tone": "public", "code": true, "title": "encryptionVersion", "body": "`verus_v2`: Sapling key agreement + ChaCha20-Poly1305"}
+      ]
+    },
+
+    "messages.receiving": {
+      "kind": "chain",
+      "items": [
+        {"tone": "ciphertext", "title": "Encrypted message arrives", "body": "with the four fields above"},
+        {"tone": "secret", "title": "Epoch viewing key", "body": "from the cached context for (channel, `encryptionEpoch`); open the pouch first if it is not cached yet ([page 2](/encryption/pouches))"},
+        {"tone": "operation", "title": "Sapling key agreement", "body": "epoch viewing key + `encryptionEpk` → the same 32-byte symmetric key the sender had"},
+        {"tone": "operation", "title": "ChaCha20-Poly1305 open", "body": "symmetric key + nonce; the tag proves nothing was altered"},
+        {"badge": "RESULT", "tone": "result", "title": "Plain text", "body": "shown in the chat"}
+      ]
+    },
+
+    "messages.sending": {
+      "kind": "chain",
+      "items": [
+        {"tone": "result", "title": "Plain text", "body": "typed by the sender"},
+        {"tone": "public", "title": "Epoch zAddress", "body": "from the channel's current context"},
+        {"tone": "operation", "title": "Sapling key agreement", "body": "a fresh one-time key pair against the epoch zAddress → 32-byte symmetric key + the public half (epk)"},
+        {"tone": "operation", "title": "ChaCha20-Poly1305 seal", "body": "random 12-byte nonce, 16-byte tag"},
+        {"tone": "ciphertext", "title": "Sent to the server", "body": "ciphertext, `epk`, epoch, version. The one-time private key is discarded."}
+      ]
+    },
+
+    "reference.table": {
+      "kind": "table",
+      "columns": ["Thing", "Kind", "Made from", "Where it lives", "What it does"],
+      "rows": [
+        {
+          "thing": "Seed",
+          "kind": "secret",
+          "from": "32 random bytes, issued once by the seed source",
+          "lives": "Device store (native keystore on mobile, device vault on web). Never on the chat server.",
+          "does": "Derives the user's zAddress and viewing key. Encrypts nothing itself."
+        },
+        {
+          "thing": "User zAddress",
+          "kind": "public",
+          "from": "Seed, through Sapling derivation",
+          "lives": "Published to the server as the user's address",
+          "does": "Other members seal epoch viewing keys to it when they create an epoch (that makes your pouch)."
+        },
+        {
+          "thing": "User viewing key",
+          "kind": "secret",
+          "from": "Seed, same derivation",
+          "lives": "Device memory, recomputed every launch",
+          "does": "Opens any pouch sealed to the user's zAddress."
+        },
+        {
+          "thing": "Secondary keys",
+          "kind": "secret",
+          "from": "Earlier seeds, kept by the native app",
+          "lives": "Native keystore; handed to the web store on request",
+          "does": "Open pouches sealed to an older zAddress, after which the pouch is resealed to the primary ([Safe Seed](/encryption/safe-seed))."
+        },
+        {
+          "thing": "Epoch zAddress",
+          "kind": "public",
+          "from": "Creator's seed + random salt, same derivation",
+          "lives": "Server, on the epoch record (`targetZAddress`)",
+          "does": "Messages and files of the epoch are sealed to it. Resource pouches are sealed to a channel epoch's zAddress."
+        },
+        {
+          "thing": "Epoch viewing key",
+          "kind": "secret",
+          "from": "Minted with the epoch zAddress",
+          "lives": "Only inside pouches on the server; in the clear only in device memory",
+          "does": "Opens every message and file of the epoch. The thing a pouch protects."
+        },
+        {
+          "thing": "Pouch",
+          "kind": "ciphertext",
+          "from": "Epoch viewing key sealed to one owner's zAddress (`verus_v1`)",
+          "lives": "Server: `vkCypher` + `vkEpk` + `ownerZAddress`, one row per owner",
+          "does": "Lets exactly that owner recover the epoch viewing key. The server cannot open it."
+        },
+        {
+          "thing": "One-time public key (epk)",
+          "kind": "public",
+          "from": "Fresh for every message, file and pouch",
+          "lives": "Server, next to the ciphertext it belongs to",
+          "does": "Together with the matching viewing key, recreates the symmetric key that sealed that one item."
+        },
+        {
+          "thing": "Symmetric key",
+          "kind": "secret",
+          "from": "Sapling key agreement: zAddress + one-time key (sender) or viewing key + epk (receiver)",
+          "lives": "Device memory for the length of one encrypt or decrypt; never stored or sent",
+          "does": "The ChaCha20-Poly1305 key for one message or one file."
+        },
+        {
+          "thing": "Message / file ciphertext",
+          "kind": "ciphertext",
+          "from": "Plain text + symmetric key + random nonce",
+          "lives": "Server (message body, or the uploaded file blob)",
+          "does": "Useless without the epoch viewing key and its epk."
+        }
+      ]
+    }
+  }
+}
