@@ -109,8 +109,10 @@ payload: {
 }
 ```
 
-* Every proof is accepted once, and only within ±60 seconds of server time: create a new proof for every
-  request, including retries.
+* Every proof is accepted once: create a new proof for every request, including retries.
+* When the server uses nonces, a proof with a valid server nonce is accepted whatever its `iat`, so a device with a
+  wrong clock still works (it gets `use_dpop_nonce` first and retries with the nonce). Without nonces, `iat` must be
+  within ±60 seconds of server time.
 * `htu` is the public URL of the request, as the client sees it (scheme, host, path).
 
 #### Login
@@ -156,7 +158,7 @@ Cache the latest `DPoP-Nonce` response header and put it into next proofs.
 | Response | Meaning | Client action |
 |---|---|---|
 | `401`, `WWW-Authenticate: DPoP error="use_dpop_nonce"` | Server requires a fresh nonce | Retry **once** with a new proof containing `DPoP-Nonce` of the response |
-| `401`, `WWW-Authenticate: DPoP error="invalid_dpop_proof"` | Proof is missing, invalid, replayed, or signed by another key | Check device clock and `htu`; if the key is lost, log in again |
+| `401`, `WWW-Authenticate: DPoP error="invalid_dpop_proof"` | Proof is missing, invalid, replayed, or signed by another key | Check `htu` (and device clock, if the server doesn't use nonces); if the key is lost, log in again |
 | `503` | Server can't verify proof uniqueness | Retry later with a new proof |
 
 **Refresh the nonce before every WebSocket upgrade.** A nonce is valid for at least 5 minutes after it

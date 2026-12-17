@@ -79,6 +79,7 @@
 - [Verus API](verus.md)
 - [Verus partner API](partner_verus.md)
 - [Videochat API](videochat.md)
+- [Videochat groups API](videochat_group.md)
 - [Videochat handshake API](videochat_handshake.md)
 - [WebUI Server](webui.md)
 - [Websocket API](websocket.md)

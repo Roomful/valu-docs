@@ -484,8 +484,8 @@ Content types could be combination of:
         "thumbnailUrl": string
         "downloadUrl": string
         "directory": { <a href="#resource-data-directory">resource data directory structure</a> }
-        "googleDrive": { <a href="#google-drive">google drive structure</a> }
         "channel": { <a href="#channel-data">channel data structure</a> }
+        "googleDrive": { <a href="#google-drive">google drive structure</a> }
         "enrichment": { <a href="#enrichment-data">enrichment data structure</a> }
     }
     "customParams": map[string]{ custom structure } <span color="#1b1ef7"> // client defined parameters</span>
@@ -733,20 +733,6 @@ Content types could be combination of:
 
 <br>
 
-<a name="google-drive"></a>
-
-#### Google Drive
-
-<pre>
-{
-    "fileId": string
-    "name": string
-    "mimeType": string
-}
-</pre>
-
-<br>
-
 <a name="channel-data"></a>
 
 #### Channel Data
@@ -757,6 +743,20 @@ Content types could be combination of:
     "channelId": string
     "subChannelId": string
     "messageId": string
+}
+</pre>
+
+<br>
+
+<a name="google-drive"></a>
+
+#### Google Drive
+
+<pre>
+{
+    "fileId": string
+    "name": string
+    "mimeType": string
 }
 </pre>
 

@@ -231,8 +231,8 @@ Resource field ```metadata.contentType``` will be one of: ```roomful#url```, ```
         "thumbnailUrl": string
         "downloadUrl": string
         "directory": { <a href="#resource-data-directory">resource data directory structure</a> }
-        "googleDrive": { <a href="#google-drive">google drive structure</a> }
         "channel": { <a href="#channel-data">channel data structure</a> }
+        "googleDrive": { <a href="#google-drive">google drive structure</a> }
         "enrichment": { <a href="#enrichment-data">enrichment data structure</a> }
     }
     "customParams": map[string]{ custom structure } <span color="#1b1ef7"> // client defined parameters</span>
@@ -319,8 +319,8 @@ Resource field ```metadata.contentType``` will be one of: ```roomful#url```, ```
         "thumbnailUrl": string
         "downloadUrl": string
         "directory": { <a href="#resource-data-directory">resource data directory structure</a> }
-        "googleDrive": { <a href="#google-drive">google drive structure</a> }
         "channel": { <a href="#channel-data">channel data structure</a> }
+        "googleDrive": { <a href="#google-drive">google drive structure</a> }
         "enrichment": { <a href="#enrichment-data">enrichment data structure</a> }
     }
     "customParams": map[string]{ custom structure } <span color="#1b1ef7"> // client defined parameters</span>
@@ -865,20 +865,6 @@ Complete with [direct upload acknowledgment](#complete-direct-upload-of-thumbnai
 
 <br>
 
-<a name="google-drive"></a>
-
-#### Google Drive
-
-<pre>
-{
-    "fileId": string
-    "name": string
-    "mimeType": string
-}
-</pre>
-
-<br>
-
 <a name="channel-data"></a>
 
 #### Channel Data
@@ -889,6 +875,20 @@ Complete with [direct upload acknowledgment](#complete-direct-upload-of-thumbnai
     "channelId": string
     "subChannelId": string
     "messageId": string
+}
+</pre>
+
+<br>
+
+<a name="google-drive"></a>
+
+#### Google Drive
+
+<pre>
+{
+    "fileId": string
+    "name": string
+    "mimeType": string
 }
 </pre>
 
@@ -1017,8 +1017,8 @@ Complete with [direct upload acknowledgment](#complete-direct-upload-of-thumbnai
         "thumbnailUrl": string
         "downloadUrl": string
         "directory": { <a href="#resource-data-directory">resource data directory structure</a> }
-        "googleDrive": { <a href="#google-drive">google drive structure</a> }
         "channel": { <a href="#channel-data">channel data structure</a> }
+        "googleDrive": { <a href="#google-drive">google drive structure</a> }
         "enrichment": { <a href="#enrichment-data">enrichment data structure</a> }
     }
     "customParams": map[string]{ custom structure } <span color="#1b1ef7"> // client defined parameters</span>
