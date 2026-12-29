@@ -115,7 +115,8 @@ The user must have joined the community and be allowed to post in the channel.
 **With files:** upload them to the same channel first, then pass their ids, up to 16. For a post in a sub-channel, upload them with the id of the sub-channel as `channelId`.
 
 ```javascript
-const { resolved } = await valu.data.CMS.resourceUpload({ communityId, channelId, files: fileList });
+const { resolved, failed } = await valu.data.CMS.resourceUpload({ communityId, channelId, files: fileList });
+if (failed.length) throw new Error(`${failed[0].fileName}: ${failed[0].error}`);
 
 await valu.data.Community.createPost({
   communityId,
@@ -125,7 +126,11 @@ await valu.data.Community.createPost({
 });
 ```
 
-The upload needs the scope `cms:write`. More about files: [CMS Service API](/cms-service).
+A file that could not be uploaded comes back in `failed`. Check it before you publish, or the post goes out without the file. The upload needs the scope `cms:write`. More about files: [CMS Service API](/cms-service).
+
+Use each file in one post only. When a post is deleted, its files go to the community's trash, also when another post uses them.
+
+> Files that a user picks in a browser need valu-api 2.19.1, in your app and on the Valu site. With an older version they come back in `failed` as "is empty".
 
 > Each call publishes a new post, and valu-api never repeats it for you. If a call times out, look for the post with `getPosts` before you call again.
 
@@ -178,7 +183,6 @@ The user must have joined the community. Members can comment in every channel, a
 | `11007` | There is no such post or comment. |
 | `400` | A required value is missing or empty, or `channelId` is not a community channel. |
 | `801` | A file in `resourceIds` was not uploaded to this channel. |
-| `16020` | A file in `resourceIds` is already in another post. |
 
 ```javascript
 import { ERROR_CODES } from "@arkeytyp/valu-api";
