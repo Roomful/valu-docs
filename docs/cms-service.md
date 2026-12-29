@@ -75,6 +75,8 @@ const result = await valu.data.CMS.resourceUpload({
 });
 ```
 
+To publish the files with a new post, pass their ids to [`Community.createPost`](/community-service#publish-a-post-create-post).
+
 **To a community channel using directory ID:**
 
 ```javascript

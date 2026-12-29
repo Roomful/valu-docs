@@ -42,6 +42,7 @@ const page = await valu.data.CMS.fileSearch({ query: 'Chanukah', networkId: valu
 Every function, with its parameters, answer and scope, is listed in [Valu API Functions](/valu-api-functions). In short, an app can:
 
 - read the signed-in user, the network, rooms, communities, groups and events
+- publish posts and comments in the communities the user has joined ([Community](/community-service))
 - read and send chat messages
 - search, read, upload and share files (CMS, Resources)
 - sell through the shared cart, and check what a user owns (Commerce)
@@ -57,7 +58,7 @@ Every function has one scope, `<service>:<read|write>`. Each scope has a tier:
 | Tier | What it means | Examples |
 |---|---|---|
 | `basic` | Any signed-in user. Nobody is asked. | `users:read`, `networks:read`, `profile:read`, `resources:read`, `applicationstorage:read`, `valuguru:read` |
-| `consent` | The user is asked once per app. The answer is kept until they revoke it. | `rooms:read`, `textchat:write`, `cms:read`, `cms:search`, `commerce:read`, `resources:write` |
+| `consent` | The user is asked once per app. The answer is kept until they revoke it. | `rooms:read`, `textchat:write`, `community:read`, `community:write`, `cms:read`, `cms:search`, `commerce:read`, `resources:write` |
 | `forbidden` | Never allowed. Nobody is asked. | `cbac:write`, `veruswallet:read`, `developer:read` |
 
 ### Declaring them: `valu-permissions.json`
